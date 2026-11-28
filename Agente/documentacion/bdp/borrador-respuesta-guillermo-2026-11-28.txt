@@ -14,9 +14,9 @@ Hola Guillermo. Voy por puntos.
 
 *Conciliación de los cambios del TPV.* La opción existe: la web detecta el cambio, marca la venta para revisar y no la reescribe sola; se acepta el estado del TPV con un botón, y solo si la persona escribe la confirmación con el número de comanda. Nadie entra en BDP ni depende de mí. Falta probarlo con un cambio real, no simulado.
 
-*Configuración del restaurante.* El diagnóstico está desplegado, es de solo lectura y no escribe nada. Son diecinueve comprobaciones que cubren tus seis bloques, y cada código se valida contra el TPV: si no existe, lo dice en vez de inventarlo. Contra el TPV de pruebas sale entero en verde; contra el vuestro no he llegado porque el PC del restaurante no contestaba. Mira que esté encendido, con WebLink REST corriendo y en la misma red; en cuanto responda te mando la salida tal cual.
+*Configuración del restaurante.* El diagnóstico está desplegado, es de solo lectura y no escribe nada. Son diecinueve comprobaciones que cubren tus seis bloques, y cada código se valida contra el TPV: si no existe, lo dice en vez de inventarlo. Contra el TPV de pruebas sale entero en verde; contra el vuestro no he llegado porque el PC del restaurante no contestaba; en cuanto responda te mando la salida tal cual.
 
-*Tres límites que conviene saber.* La comprobación de formas de pago sale en verde sin ninguna asignada —una comanda abierta sin cobro es válida—, pero sin ellas la venta cobrada no se factura sola; ya lo dice el mensaje. Los canales de pedido no los publica BDP, así que solo se comprueba que el número sea válido; mesa 1 y barra 0 se confirman con una comanda real de cada canal. Y un control en rojo no impide encender las escrituras: hay freno general y diez interruptores a mano; si quieres que un diagnóstico en rojo las bloquee, dímelo y lo añado.
+*Tres límites que conviene saber.* La comprobación de formas de pago sale en verde sin ninguna asignada —una comanda abierta sin cobro es válida—, pero sin ellas la venta cobrada no se factura sola; el propio aviso lo dice. Los canales de pedido no los publica BDP, así que solo se comprueba que el número sea válido; mesa 1 y barra 0 se confirman con una comanda real de cada canal. Y un control en rojo no impide encender las escrituras: hay freno general y diez interruptores a mano; si quieres que un diagnóstico en rojo las bloquee, dímelo y lo añado.
 
 *Devoluciones y domicilio.* Con la factura emitida, la API no deja tocar cobros ni devolver: eso es de caja en el TPV. El pago negativo solo valdría sobre comanda abierta y BDP no lo ha contestado; no lo desarrollo hasta que haga falta. El domicilio ya no es incógnita técnica: son dos aplicaciones, hay que instalar Servicio a Domicilio y liberar Hostelería, BDP reasigna y los datos se trasladan. Es decisión del restaurante, y sigue desactivado.
 
@@ -26,15 +26,13 @@ Te dejo el piloto y lo que necesito del restaurante en el mensaje siguiente, par
 MENSAJE 2 — el piloto y lo que falta del restaurante
 ════════════════════════════════════════════════════════════════════════
 
-El piloto, y lo que falta, lo separo para que se lea mejor.
-
 *El piloto.* Cuando BDP responda, una sola sesión fuera del horario de servicio, como acordamos. Nueve pasos, cada uno con lo que se enciende, lo que se hace y cuándo se da por superado, y se para en seco ante una comanda duplicada, un cambio perdido o un cobro dudoso. El descuento se prueba en el paso de modificación. En cobros, uno, dos y tres; el cuarto también, porque BDP dice que su manual está obsoleto, pero hay que verlo en un TPV antes de darlo por bueno.
 
-*Lo que falta antes.* Tres cosas: que el PC del restaurante responda (encendido y conectado el tailscale); los nombres de las formas de pago tal como salen en su BDP, que son los que rellenan el mapa y dejan empezar el paso de cobros; y aclarar si se van a usar stock, cocina, llamada al camarero e inventarios, porque se dio por hecho que sí y el propietario contestó que no entendía esas funciones. Eso decide si esa etapa se prepara o se anota como desactivada.
+*Lo que falta antes.* Tres cosas: que el PC del restaurante responda (encendido y conectado el tailscale); los nombres de las formas de pago tal como salen en su BDP, que son los que rellenan el mapa y dejan empezar el paso de cobros; y saber si se van a usar stock, cocina, llamada al camarero e inventarios, porque se dio por hecho que sí y el propietario contestó que no entendía esas funciones. Eso decide si esa etapa se prepara o se anota como desactivada.
 
 *El manual.* Lo he actualizado pensando en esto. Lleva el estado real de la configuración, dato por dato: puesto está la conexión con el terminal —caja, empleado y perfil— y los 562 artículos del catálogo; falta lo que hay que traducir a los números de vuestro terminal: formas de cobro, canales, tipos de IVA, cliente por defecto y permisos. Cada pantalla dice qué se hace y qué pasa si se deja sin rellenar. No cambia el orden de los nueve pasos.
 
-*El trabajo adicional.* Lo he ido anotando todo por fechas, con lo que se hizo y los resultados, para cuando quieras hacer el pago. Lo recomendable es hacerlo cuando tengamos la respuesta de BDP, y te dejo un PDF por si quieres revisar lo que va hasta ahora.
+*El trabajo adicional.* Lo he ido anotando todo por fechas, con lo que se hizo y los resultados, para cuando quieras hacer el pago. Lo recomendable es hacerlo cuando tengamos la respuesta de BDP, y te dejo un PDF con lo que va hasta ahora por si quieres revisarlo.
 
 
 
