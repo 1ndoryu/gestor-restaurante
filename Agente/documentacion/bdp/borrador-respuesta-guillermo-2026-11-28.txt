@@ -30,7 +30,7 @@ MENSAJE 2 — el piloto y lo que falta del restaurante
 
 *Lo que falta antes.* Solo que el PC del restaurante responda: las formas de pago y los tipos de IVA los saco yo del terminal, no hay que preguntarlos. Stock, cocina, llamada al camarero e inventarios quedan desactivados por defecto, ya que el propietario dijo que no los entiende; se pueden activar y configurar cuando los quiera.
 
-*El manual.* Lo he actualizado pensando en esto. Lleva el estado real de la configuración, dato por dato: puesto está la conexión con el terminal —caja, empleado y perfil— y los 562 artículos del catálogo; falta lo que hay que traducir a los números de vuestro terminal: formas de cobro, canales, tipos de IVA, cliente por defecto y permisos. Cada pantalla dice qué se hace y qué pasa si se deja sin rellenar. No cambia el orden de los nueve pasos.
+*El manual.* Lo he actualizado y lo he ordenado mejor: sigue los pasos en el orden en que hay que hacerlos, dice qué está puesto y qué falta, y cada pantalla explica qué se hace y qué pasa si se deja sin rellenar.
 
 *El trabajo adicional.* Lo he ido anotando todo por fechas, con lo que se hizo y los resultados, para cuando quieras hacer el pago. Lo recomendable es hacerlo cuando tengamos la respuesta de BDP, y te dejo un PDF con lo que va hasta ahora por si quieres revisarlo.
 

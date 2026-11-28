@@ -334,6 +334,8 @@
 
 <p class="table-note"><strong>C&oacute;mo leer la tabla.</strong> Los seis primeros son las etapas de la puesta en marcha y se encienden en este orden. Los cuatro &uacute;ltimos son escrituras de cat&aacute;logo y de back office: se encienden solo si se van a usar, y no forman parte del orden.</p>
 
+<p class="nec"><strong>Decidido el 28 de noviembre.</strong> Los cuatro &uacute;ltimos quedan <strong>apagados por defecto</strong>: el propietario dijo que no entiende stock, cocina, llamada al camarero e inventarios, as&iacute; que no se configuran ahora ni se dan por supuestos. La aplicaci&oacute;n ya funciona sin ellos. Si m&aacute;s adelante los quiere, se encienden y se rellenan en su sitio (ajustes de la secci&oacute;n 13 para el stock; el servidor de mensajes de la secci&oacute;n 20, para cocina y llamada al camarero) sin tocar nada de lo anterior.</p>
+
 <table class="permisos">
 <thead><tr><th>Etapa</th><th>Interruptor</th><th>Qu&eacute; permite y cu&aacute;ndo encenderlo</th></tr></thead>
 <tbody>
@@ -345,8 +347,8 @@
 <tr><td>6</td><td>Tickets y facturas</td><td>Emitir el documento de venta. Se enciende cuando el anterior funciona.</td></tr>
 <tr><td>&mdash;</td><td>Art&iacute;culos, departamentos, familias y clientes</td><td>Crear y modificar art&iacute;culos, precios, departamentos, familias y clientes en el terminal. Solo si se va a gestionar el cat&aacute;logo desde la web.</td></tr>
 <tr><td>&mdash;</td><td>Propinas y puntos</td><td>A&ntilde;adir propina y sumar puntos.</td></tr>
-<tr><td>&mdash;</td><td>Stock (regularizaci&oacute;n, traspasos e inventario)</td><td>Regularizar, traspasar y hacer inventario. Solo si el restaurante lleva stock en el terminal.</td></tr>
-<tr><td>&mdash;</td><td>Llamadas al camarero</td><td>Enviar el aviso de llamada al camarero. Necesita el servidor de mensajes del terminal (secci&oacute;n 20).</td></tr>
+<tr><td>&mdash;</td><td>Stock (regularizaci&oacute;n, traspasos e inventario)</td><td>Regularizar, traspasar y hacer inventario. Apagado; solo se enciende si alg&uacute;n d&iacute;a se lleva stock en el terminal.</td></tr>
+<tr><td>&mdash;</td><td>Llamadas al camarero</td><td>Enviar el aviso de llamada al camarero. Apagado; necesita el servidor de mensajes del terminal (secci&oacute;n 20).</td></tr>
 </tbody>
 </table>
 
@@ -376,7 +378,7 @@
 </tbody>
 </table>
 
-<p>Si el restaurante no lleva stock en el terminal, los dos &uacute;ltimos campos y el interruptor de stock de la secci&oacute;n 12 no hacen falta y no deben rellenarse a ciegas. Conviene decidirlo antes de empezar, porque cambia lo que hay que configurar.</p>
+<p>Estos dos &uacute;ltimos campos solo se usan si se enciende el interruptor de stock de la secci&oacute;n 12. Ese interruptor queda apagado (secci&oacute;n 12), as&iacute; que hoy no hay que tocarlos: est&aacute;n puestos con valores por defecto y solo se revisan el d&iacute;a en que se active el stock.</p>
 
 <h2>14. Art&iacute;culo y cliente por defecto</h2>
 
