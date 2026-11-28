@@ -8,7 +8,7 @@ MENSAJE 1 — respuesta a tu plan
 
 Hola Guillermo. Voy por puntos. 
 
-*Esperar a BDP.* Hecho, no toco nada más de tu lista. BDP contestó el 27 y hoy les he mandado con copia tuya el endpoint y el JSON entero de una comanda de barra, con lo que nos devuelve y dónde está la duda. De ellos solo queda la barra.
+*Esperar a BDP.* Hecho, no toco nada más de tu lista. BDP contestó el 27 y hoy les he mandado con copia tuya el endpoint y el JSON entero de una comanda de barra, con lo que nos devuelve y dónde está la duda.
 
 *Si contestan que la API no lo permite.* Ya está montado así. La modificación de barra no se fuerza: cuando BDP acepta y no aplica, la web deshace la edición y dice que se hace en el TPV, con el motivo. Y hay una tabla de operaciones que la API no expone —devoluciones, retirar un pago, cambiar mesa, dividir cuentas, caja, rectificaciones— con quién la hace y cómo; la web no las ofrece.
 
@@ -28,7 +28,7 @@ MENSAJE 2 — el piloto y lo que falta del restaurante
 
 *El piloto.* Cuando BDP responda, una sola sesión fuera del horario de servicio, como acordamos. Nueve pasos, cada uno con lo que se enciende, lo que se hace y cuándo se da por superado, y se para en seco ante una comanda duplicada, un cambio perdido o un cobro dudoso. El descuento se prueba en el paso de modificación. En cobros, uno, dos y tres; el cuarto también, porque BDP dice que su manual está obsoleto, pero hay que verlo en un TPV antes de darlo por bueno.
 
-*Lo que falta antes.* Tres cosas: que el PC del restaurante responda (encendido y conectado el tailscale); los nombres de las formas de pago tal como salen en su BDP, que son los que rellenan el mapa y dejan empezar el paso de cobros; y saber si se van a usar stock, cocina, llamada al camarero e inventarios, porque se dio por hecho que sí y el propietario contestó que no entendía esas funciones. Eso decide si esa etapa se prepara o se anota como desactivada.
+*Lo que falta antes.* Me di cuenta de que las formas de pago y los tipos de IVA no hace falta pedírselos al propietario: los saco yo del propio terminal en cuanto el PC responda (encendido y conectado el tailscale), y te paso la lista. Así que en realidad falta una sola cosa que no puedo sacar de ahí: saber si se van a usar stock, cocina, llamada al camarero e inventarios, porque se dio por hecho que sí y el propietario contestó que no entendía esas funciones. Eso decide si esa etapa se prepara o se anota como desactivada.
 
 *El manual.* Lo he actualizado pensando en esto. Lleva el estado real de la configuración, dato por dato: puesto está la conexión con el terminal —caja, empleado y perfil— y los 562 artículos del catálogo; falta lo que hay que traducir a los números de vuestro terminal: formas de cobro, canales, tipos de IVA, cliente por defecto y permisos. Cada pantalla dice qué se hace y qué pasa si se deja sin rellenar. No cambia el orden de los nueve pasos.
 
