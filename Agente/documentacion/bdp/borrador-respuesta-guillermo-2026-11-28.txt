@@ -1,26 +1,35 @@
-BORRADOR — WhatsApp a Guillermo, 28/11/2026. Sustituye al del 27/11 (no llegó a enviarse).
-
-Responde a SU mensaje del 26/11 12:31 y añade lo de los dos días siguientes. Un párrafo por
+BORRADOR — WhatsApp a Guillermo, 28/11/2026. Dos mensajes seguidos; el primero es la respuesta
+a su plan del 26/11 12:31, el segundo el piloto y lo que falta del restaurante. Un párrafo por
 línea, sin saltos dentro del párrafo, para pegar en WhatsApp tal cual.
 
----
+════════════════════════════════════════════════════════════════════════
+MENSAJE 1 — respuesta a tu plan
+════════════════════════════════════════════════════════════════════════
 
-Hola Guillermo: sin problema por lo de barra, no pasa nada. Estoy de acuerdo con tu plan tal como lo planteas. Te cuento cómo está cada bloque.
+Hola Guillermo: sin problema por lo de barra, no pasa nada. Estoy de acuerdo con tu plan tal como lo planteas.
 
 *Esperar a BDP.* Hecho, no toco nada más de tu lista. BDP contestó el 27 y hoy les he mandado con copia tuya el endpoint y el JSON entero de una comanda de barra, con lo que nos devuelve y dónde está la duda. De ellos solo queda la barra.
 
 *Si contestan que la API no lo permite.* Ya está montado así. La modificación de barra no se fuerza: cuando BDP acepta y no aplica, la web deshace la edición y dice que se hace en el TPV, con el motivo. Y hay una tabla de operaciones que la API no expone —devoluciones, retirar un pago, cambiar mesa, dividir cuentas, caja, rectificaciones— con quién la hace y cómo; la web no las ofrece.
 
-*Conciliación de los cambios del TPV.* La opción existe: la web detecta el cambio, marca la venta para revisar y no la reescribe sola; se acepta el estado del TPV con un botón, y solo si la persona escribe la confirmación con el número de comanda. Nadie entra en BDP ni depende de mí. Falta probarlo con un cambio real, no simulado: es el paso 5.
+*Conciliación de los cambios del TPV.* La opción existe: la web detecta el cambio, marca la venta para revisar y no la reescribe sola; se acepta el estado del TPV con un botón, y solo si la persona escribe la confirmación con el número de comanda. Nadie entra en BDP ni depende de mí. Falta probarlo con un cambio real, no simulado.
 
 *Configuración del restaurante.* El diagnóstico está desplegado, es de solo lectura y no escribe nada. Son diecinueve comprobaciones que cubren tus seis bloques, y cada código se valida contra el TPV: si no existe, lo dice en vez de inventarlo. Contra el TPV de pruebas sale entero en verde; contra el vuestro no he llegado porque el PC del restaurante no contestaba. Mira que esté encendido, con WebLink REST corriendo y en la misma red; en cuanto responda te mando la salida tal cual.
 
 *Tres límites que conviene saber.* La comprobación de formas de pago sale en verde sin ninguna asignada —una comanda abierta sin cobro es válida—, pero sin ellas la venta cobrada no se factura sola; ya lo dice el mensaje. Los canales de pedido no los publica BDP, así que solo se comprueba que el número sea válido; mesa 1 y barra 0 se confirman con una comanda real de cada canal. Y un control en rojo no impide encender las escrituras: hay freno general y diez interruptores a mano; si quieres que un diagnóstico en rojo las bloquee, dímelo y lo añado.
 
-*Piloto.* De acuerdo con el orden, fuera de horario y en la franja que digas. Los nueve pasos están escritos con su criterio de superado y con parada en seco ante comanda duplicada, cambio perdido o cobro dudoso. El descuento viaja dentro de la comanda y tiene su propio interruptor, así que se prueba en el paso de modificación. En cobros, uno, dos y tres; el cuarto también, solo porque BDP dice que el manual está obsoleto, y hay que verlo en un TPV antes de darlo por bueno.
-
 *Devoluciones y domicilio.* Con la factura emitida, la API no deja tocar cobros ni devolver: eso es de caja en el TPV. El pago negativo solo valdría sobre comanda abierta y BDP no lo ha contestado; no lo desarrollo hasta que haga falta. El domicilio ya no es incógnita técnica: son dos aplicaciones, hay que instalar Servicio a Domicilio y liberar Hostelería, BDP reasigna y los datos se trasladan. Es decisión del restaurante, y sigue desactivado.
 
-*Lo que falta del restaurante.* Dos cosas: los nombres de las formas de pago como aparecen en su BDP —el propietario dijo que no los conocía—, que es lo que desbloquea el paso de cobros; y aclarar stock, cocina, llamada al camarero e inventarios, porque tú me dijiste el 5 que sí y él contestó que no entiende esas funciones. Lo segundo decide si esa etapa se prepara o se anota como desactivada.
+Te dejo el piloto y lo que necesito del restaurante en el mensaje siguiente, para no mezclarlo con esto.
+
+════════════════════════════════════════════════════════════════════════
+MENSAJE 2 — el piloto y lo que falta del restaurante
+════════════════════════════════════════════════════════════════════════
+
+Guillermo, lo separo para que se lea mejor.
+
+*El piloto.* Cuando BDP responda y acordemos fecha, una sola sesión fuera del horario de servicio. Son nueve pasos, cada uno con lo que se enciende, lo que se hace y cuándo se da por superado, y se para en seco ante una comanda duplicada, un cambio perdido o un cobro dudoso. El descuento viaja dentro de la comanda y tiene su propio interruptor, así que se prueba en el paso de modificación. En cobros, uno, dos y tres; el cuarto también, porque BDP dice que el manual está obsoleto, pero hay que verlo en un TPV antes de darlo por bueno.
+
+*Lo que hace falta antes de esa sesión.* Tres cosas. Que el PC del restaurante responda, que ahora no contesta. Los nombres de las formas de pago tal como aparecen en su BDP: los necesito para rellenar el mapa, y son lo que permite empezar el paso de cobros. Y aclarar si se van a usar stock, cocina, llamada al camarero e inventarios: en su momento se dio por hecho que sí, y la respuesta del propietario fue que no entendía esas funciones. Eso decide si esa etapa se prepara o se anota como desactivada.
 
 Nada de escrituras automáticas en el BDP del restaurante. Delivery sigue desactivado. Estoy atenta a cualquier otra cosa.
