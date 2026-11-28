@@ -26,13 +26,13 @@ Te dejo el piloto y lo que necesito del restaurante en el mensaje siguiente, par
 MENSAJE 2 — el piloto y lo que falta del restaurante
 ════════════════════════════════════════════════════════════════════════
 
-*El piloto.* Cuando BDP responda, una sola sesión fuera del horario de servicio, como acordamos. Nueve pasos, cada uno con lo que se enciende, lo que se hace y cuándo se da por superado, y se para en seco ante una comanda duplicada, un cambio perdido o un cobro dudoso. El descuento se prueba en el paso de modificación. En cobros, uno, dos y tres; el cuarto también, porque BDP dice que su manual está obsoleto, pero hay que verlo en un TPV antes de darlo por bueno.
+*El piloto.* Una sola sesión fuera del horario de servicio, como acordamos. No hace falta esperar a BDP: lo que queda de ellos solo afecta a modificar comandas de barra, que la web ya no ofrece; todo lo demás se prueba entero. Nueve pasos, cada uno con lo que se enciende, lo que se hace y cuándo se da por superado, y se para en seco ante una comanda duplicada, un cambio perdido o un cobro dudoso. El descuento se prueba en el paso de modificación. En cobros, uno, dos y tres; el cuarto también, porque BDP dice que su manual está obsoleto, pero hay que verlo en un TPV antes de darlo por bueno.
 
 *Lo que falta antes.* Solo que el PC del restaurante responda: las formas de pago y los tipos de IVA los saco yo del terminal, no hay que preguntarlos. Stock, cocina, llamada al camarero e inventarios quedan desactivados por defecto, ya que el propietario dijo que no los entiende; se pueden activar y configurar cuando los quiera.
 
 *El manual.* Lo he actualizado y lo he ordenado mejor: sigue los pasos en el orden en que hay que hacerlos, dice qué está puesto y qué falta, y cada pantalla explica qué se hace y qué pasa si se deja sin rellenar.
 
-*El trabajo adicional.* Lo he ido anotando todo por fechas, con lo que se hizo y los resultados, para cuando quieras hacer el pago. Lo recomendable es hacerlo cuando tengamos la respuesta de BDP, y te dejo un PDF con lo que va hasta ahora por si quieres revisarlo.
+*El trabajo adicional.* Lo he ido anotando todo por fechas, con lo que se hizo y los resultados, para cuando quieras hacer el pago. Lo recomendable es hacerlo cuando esté hecho el piloto; te dejo un PDF con lo que va hasta ahora por si quieres revisarlo.
 
 
 
