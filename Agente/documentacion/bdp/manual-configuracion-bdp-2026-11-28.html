@@ -77,7 +77,7 @@
 <tbody>
 <tr><td>1</td><td>Qué es este manual y qué decide el restaurante</td><td>Qué falta y por qué no es programa.</td></tr>
 <tr><td>2</td><td>Lo que hay que reunir antes de empezar</td><td>La lista de lo que falta, con quién lo da. <strong>Empieza aquí.</strong></td></tr>
-<tr><td>3</td><td>Qué está ya hecho y qué falta</td><td>Terminal de pruebas frente al del restaurante.</td></tr>
+<tr><td>3</td><td>Qué está ya hecho y qué falta</td><td>El estado de la configuración, dato por dato.</td></tr>
 <tr><td>4</td><td>Dónde está cada cosa y cómo se guarda</td><td>Dónde vivir la configuración y el botón «Guardar».</td></tr>
 <tr><td>5</td><td>Orden de trabajo</td><td>El orden y qué pasa si se deja para después.</td></tr>
 <tr><td>6</td><td>Datos de conexión</td><td>Imprescindible. Los cuatro primeros los da la instalación de BDP.</td></tr>
@@ -98,13 +98,13 @@
 <p class="table-note"><strong>Cómo leer el índice.</strong> Si vienes a saber <em>qué falta</em>, la sección 2 y la 3 lo dicen en dos tablas. Si vienes a <em>rellenar</em>, sigue el orden de la sección 5 y usa el índice para saltar. Las secciones 6 y 7 son las dos únicas sin las cuales no se puede operar; las demás se pueden dejar para después con la consecuencia que cada una anota.</p>
 
 <h2 class="nueva">1. Qué es este manual y qué decide el restaurante</h2>
-<p>La aplicación web ya funciona contra un terminal BDP de pruebas: crea comandas, cobra, factura, anula y mueve stock, y lo que el terminal contesta vuelve a la web. Lo que falta no es programa: son <strong>datos del TPV del restaurante</strong>, que la aplicación no puede adivinar. Cada BDP numera sus formas de pago, sus canales de pedido, sus tipos de IVA y sus perfiles a su manera; el número 1 puede ser «Efectivo» en un restaurante y «Tarjeta» en otro. Los del terminal de pruebas no sirven para el vuestro.</p>
+<p>La aplicación web ya está puesta y funciona: crea comandas, cobra, factura, anula y mueve stock, y lo que el terminal contesta vuelve a la web. Lo que falta no es programa: son <strong>datos del TPV del restaurante</strong>, que la aplicación no puede adivinar. Cada BDP numera sus formas de pago, sus canales de pedido, sus tipos de IVA y sus perfiles a su manera; el número 1 puede ser «Efectivo» en un restaurante y «Tarjeta» en otro.</p>
 <p>Este manual hace dos cosas. La sección 2 reúne <strong>todo lo que hay que tener a mano</strong>, con quién lo da y dónde se usa: es la que responde a «¿qué nos falta?». De la sección 6 en adelante está cada pantalla explicada, una por una.</p>
 <p><strong>La regla que resuelve casi todo:</strong> donde haya un botón de <em>consultar</em>, <em>comprobar</em> o <em>leer</em>, púlsalo primero. La aplicación pregunta al TPV y enseña lo que hay; después solo se elige de esa lista. Ninguno de esos botones escribe nada en el terminal: solo leen.</p>
 <p>Nada de este manual requiere conocimientos técnicos. Se trata de emparejar nombres con números, y casi todos los números los enseña la propia aplicación.</p>
 
 <h2>2. Lo que hay que reunir antes de empezar</h2>
-<p class="table-note"><strong>Cómo leer la tabla.</strong> De arriba abajo. Las tres primeras filas las tiene que dar quien instaló BDP: no se inventan ni se sacan de la web. Todas las demás se leen del propio terminal con un botón de la aplicación, o son una decisión del restaurante. La columna de la derecha dice en qué sección se usa.</p>
+<p class="table-note"><strong>Cómo leer la tabla.</strong> De arriba abajo. Las tres primeras filas las tiene que dar quien instaló BDP: no se inventan ni se sacan de la web. Todas las demás se leen del propio terminal con un botón de la aplicación, o son una decisión del restaurante. La columna de la derecha dice en qué sección se usa. <strong>Las tres primeras ya están puestas</strong>; se listan para que se vea de dónde salieron.</p>
 <table class="reunir">
 <thead><tr><th>Qué hace falta</th><th>De dónde sale</th><th>Sección</th></tr></thead>
 <tbody>
@@ -121,24 +121,29 @@
 <tr><td>Quién atiende en el TPV lo que la web no puede hacer</td><td>Decisión del restaurante: un nombre y un procedimiento por operación.</td><td>14</td></tr>
 </tbody>
 </table>
-<p><strong>Qué significa esto en la práctica.</strong> De las once cosas, solo tres dependen de BDP y su instalador: la dirección, el usuario con su contraseña y el código integrador. Todo lo demás lo puede sacar el restaurante sin ayuda, porque la aplicación lee el terminal y le enseña los números. Por eso este manual se puede empezar hoy mismo salvo por esas tres.</p>
+<p><strong>Qué significa esto en la práctica.</strong> De las once cosas, solo tres dependen de BDP y su instalador: la dirección, el usuario con su contraseña y el código integrador. Esas tres ya están puestas y comprobadas. Todo lo demás lo puede sacar el restaurante sin ayuda, porque la aplicación lee el terminal y le enseña los números. Por eso de esta lista solo queda trabajo del restaurante.</p>
 <p><strong>Antes de empezar hace falta una cosa más, que no es un dato:</strong> el ordenador del restaurante tiene que estar encendido y el servicio del terminal en marcha, en la misma red. Si el terminal no responde, no hay nada que rellenar: los botones de consulta devuelven error y no se puede comprobar ningún número.</p>
 
 <h2>3. Qué está ya hecho y qué falta</h2>
+<p class="table-note"><strong>Cómo leer la tabla.</strong> La columna «Cómo está hoy» es lo que la aplicación tiene guardado ahora mismo para este restaurante. La columna «Qué falta» es el trabajo de este manual. Nada de la primera columna hay que rehacerlo.</p>
 <table class="quien">
-<thead><tr><th>Dato</th><th>Terminal de pruebas (ya hecho)</th><th>Terminal del restaurante (lo de este manual)</th></tr></thead>
+<thead><tr><th>Dato</th><th>Cómo está hoy</th><th>Qué falta</th></tr></thead>
 <tbody>
-<tr><td>Conexión con el TPV</td><td>Puesta y respondiendo: caja, empleado y perfil leídos del terminal.</td><td>Se rellena con los datos de la instalación (sección 6).</td></tr>
-<tr><td>Modo de escritura</td><td>Automático, con las diez categorías de permiso encendidas.</td><td>Se elige uno y se encienden sus permisos por etapas (sección 7).</td></tr>
-<tr><td>Formas de pago</td><td>Dos emparejadas, leídas del terminal de pruebas.</td><td>Consultar el vuestro y emparejar las que uséis (sección 8).</td></tr>
-<tr><td>Canales de pedido</td><td>Cuatro puestos: barra, comedor, terraza y domicilio.</td><td>Confirmar que los números significan lo mismo en vuestro terminal (sección 9).</td></tr>
-<tr><td>IVA</td><td>Tres tipos emparejados.</td><td>Mirar los códigos en un artículo de vuestro TPV (sección 10).</td></tr>
-<tr><td>Artículo y cliente por defecto</td><td>Artículo de ejemplo puesto; cliente genérico sin poner.</td><td>Elegir un artículo neutro real y un cliente vuestros (sección 11).</td></tr>
-<tr><td>Documentos de venta</td><td>Perfil de exportación puesto; lectura automática apagada.</td><td>Poner el perfil de vuestro terminal si facturáis (sección 12).</td></tr>
-<tr><td>Funciones avanzadas y permisos</td><td>Todo apagado salvo lo necesario para las pruebas.</td><td>Encender solo lo que vayáis a usar (secciones 7 y 13).</td></tr>
+<tr><td>Conexión con el TPV</td><td>Puesta: la web tiene la dirección del terminal y los números de caja, empleado y perfil de artículos.</td><td>Que el ordenador del restaurante responda al pulsar «Probar conexión» y que «Comprobar contra BDP» confirme los tres números (sección 6).</td></tr>
+<tr><td>Modo de escritura</td><td><strong>Solo lectura.</strong> La web consulta e importa; no escribe nada en el terminal.</td><td>Elegir Automático y encender los permisos por etapas, cuando toque (sección 7).</td></tr>
+<tr><td>Catálogo de artículos</td><td><strong>562 artículos importados</strong> del terminal, con su precio, su departamento y su IVA.</td><td>Nada. Solo volver a importar si cambia la carta.</td></tr>
+<tr><td>Formas de pago</td><td>El mapa está <strong>vacío</strong>: ninguna forma emparejada, y las formas del terminal aún no se han leído.</td><td>Consultar el terminal y emparejar las que uséis (sección 8).</td></tr>
+<tr><td>Canales de pedido</td><td>El mapa está <strong>vacío</strong>.</td><td>Decidir qué número es barra, mesa y domicilio, y confirmarlo con una comanda real (sección 9).</td></tr>
+<tr><td>IVA</td><td>El mapa está <strong>vacío</strong>. Los 562 artículos importados vienen todos al 10&nbsp;%, que es el tipo que el terminal devuelve en su catálogo.</td><td>Mirar los códigos de IVA de venta en un artículo del terminal y emparejarlos (sección 10).</td></tr>
+<tr><td>Artículo por defecto</td><td>Puesto: apunta al artículo <strong>«VARIOS»</strong> del terminal, a precio cero. Lo que no exista en el catálogo se factura ahí y no como un plato de la carta. El resto de la configuración de artículos (almacén, motivo de regularización, numeración) también está puesta.</td><td>Nada, salvo que el restaurante prefiera otro artículo neutro (sección 11).</td></tr>
+<tr><td>Cliente por defecto</td><td><strong>Sin poner.</strong></td><td>Elegir un cliente real del terminal (sección 11).</td></tr>
+<tr><td>Documentos de venta</td><td><strong>Perfil de exportación sin configurar.</strong> Lectura automática apagada.</td><td>Poner el perfil del terminal, solo si se van a leer facturas y tickets (sección 12).</td></tr>
+<tr><td>Copia completa del catálogo</td><td>La última es de hace más de un mes, así que ya no sirve para activar la escritura.</td><td>Crear una nueva desde «Avanzado» el día que se vaya a encender (sección 15).</td></tr>
+<tr><td>Permisos y funciones avanzadas</td><td>Todo <strong>apagado</strong>.</td><td>Encender solo lo que se vaya a usar, y probarlo antes (secciones 7 y 13).</td></tr>
+<tr><td>Operaciones sin API</td><td>Sin responsables asignados.</td><td>Un nombre y un procedimiento por operación (sección 14).</td></tr>
 </tbody>
 </table>
-<p class="table-note"><strong>Cómo leer la tabla.</strong> La columna del medio ya está resuelta y solo sirve de referencia: no hay que tocarla. Los números y códigos de la tercera columna <strong>no coinciden</strong> con los del terminal de pruebas, porque son dos terminales con catálogos distintos. Copiarlos sería justo el error que este manual intenta evitar.</p>
+<p><strong>Qué significa esto en la práctica.</strong> La conexión y el catálogo ya están: la aplicación conoce el terminal y tiene sus 562 artículos. Lo que falta es lo que traduce las decisiones del negocio a los números del terminal —formas de cobro, canales, IVA, un artículo neutro y un cliente— más los permisos. Hasta que eso esté, la aplicación <strong>lee pero no escribe</strong>, que es exactamente el estado en el que debe estar antes del piloto.</p>
 
 <h2>4. Dónde está cada cosa y cómo se guarda</h2>
 <p>Toda la configuración vive en <strong>Configuración</strong>, en la barra de pestañas de arriba, dentro de <strong>«A qué se conecta»</strong>. Algunas piezas de control están en la pestaña <strong>«Avanzado»</strong>, y este manual lo dice en cada caso.</p>
@@ -150,7 +155,7 @@
 <table class="orden">
 <thead><tr><th>N.º</th><th>Qué se configura</th><th>Para qué sirve</th><th>Sin esto</th><th>Prioridad</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>Datos de conexión</td><td>Que la web pueda entrar al terminal</td><td>No hay integración de ningún tipo</td><td>Impuesta</td></tr>
+<tr><td>1</td><td>Datos de conexión</td><td>Que la web pueda entrar al terminal</td><td>No hay integración de ningún tipo</td><td>Hecha</td></tr>
 <tr><td>2</td><td>Modo de operaciones</td><td>Decidir si la web solo lee o también escribe</td><td>Queda en solo lectura</td><td>Impuesta</td></tr>
 <tr><td>2 bis</td><td>Copia completa del catálogo</td><td>Requisito para activar cualquier escritura</td><td>La web se niega a activar la escritura</td><td>Impuesta</td></tr>
 <tr><td>3</td><td>Formas de pago</td><td>Traducir el método de cobro al código del terminal</td><td>El cobro se envía sin forma de pago</td><td>Alta</td></tr>
@@ -179,6 +184,7 @@
 </tbody>
 </table>
 <p class="nec"><strong>Los cuatro primeros los da la instalación de BDP; no los busques en la web.</strong> La tarjeta lo dice en su propio subtítulo: «los deja preparados la puesta en marcha» y «el cliente no debe inventar códigos ni identificadores». Si en la primera conexión salen vacíos, no es un fallo de la aplicación: es un dato que falta de la instalación del terminal.</p>
+<p class="nec"><strong>Los cuatro primeros y los tres números ya están puestos.</strong> Esta sección no hay que rellenarla: queda como referencia para saber qué es cada campo si algún día cambia la instalación del terminal o se cambia de caja. Lo único que conviene hacer aquí antes del piloto es pulsar <strong>«Comprobar contra BDP»</strong> una vez con el terminal del restaurante encendido, para confirmar que esos tres números siguen existiendo en ese terminal.</p>
 <p><strong>Los tres números no hace falta saberlos.</strong> Justo debajo hay un botón, <strong>«Comprobar contra BDP»</strong>, que lee del terminal las cajas, los empleados y los perfiles reales y los compara con lo escrito arriba. Cada fila sale con su nombre al lado —«Terminal POS → Caja 1»— o con el aviso <strong>«no existe en BDP»</strong> si el número no corresponde a nada. Al final aparece cuántos hay de cada cosa, para saber si falta alguno.</p>
 <p>Ese botón va acompañado de <strong>«Lectura automática»</strong>, con las opciones <em>«No se leen solas»</em>, 5, 15 y 30 minutos y 1 hora: cada cuánto la web vuelve a leer esos tres datos por su cuenta. <strong>Cada 15 minutos</strong> es el equilibrio razonable; cada minuto carga el terminal sin ganar nada. Se guarda con la barra flotante.</p>
 <p>Debajo hay tres tarjetas pequeñas con la misma cadencia para otros maestros: <strong>«Clientes, plano de sala y departamentos»</strong> (clientes, salones, zonas, mesas y familias del catálogo) y <strong>«Formas de pago y empleados»</strong>. Son de solo lectura y no sobrescriben vínculos ya hechos. La segunda se guarda al elegir la cadencia, sin botón, y muestra debajo la última lectura correcta —con cuántas formas hay activas e inactivas— o el último error con su mensaje.</p>
@@ -257,9 +263,10 @@
 <h2>11. Artículo y cliente por defecto (prioridad alta)</h2>
 <p>En el mismo desplegable de correspondencias, debajo de las dos tablas, hay cuatro campos que deciden qué ocurre cuando la web manda algo que el catálogo del terminal no tiene.</p>
 <p><strong>«Artículo BDP usado si no hay equivalencia»</strong> es el más delicado. Cuando un plato de la web no existe en el catálogo del terminal, la comanda se envía igual, pero con ese artículo en su lugar. Si el campo está mal puesto, el restaurante factura una cosa por otra: todos los platos sin equivalencia salen como el mismo producto, con su precio y su IVA. Por eso conviene un artículo neutro —uno creado para esto, del tipo «Varios» o «Venta aplicación web», a precio cero— y no un producto real de la carta. El campo de al lado, <strong>«Nombre visible de ese artículo»</strong>, es solo el texto que se muestra en la web mientras se configura.</p>
+<p class="nec"><strong>Este campo ya está puesto con el artículo «VARIOS» del catálogo, a precio cero</strong>, que es justo lo que hay que usar. Solo cambia si el restaurante prefiere otro artículo neutro suyo. Un aviso: el campo solo admite un <strong>código numérico</strong>; si el TPV tuviera dos artículos llamados «Varios», hay que asegurarse de que el código puesto es el que se quiere, porque el nombre no los distingue.</p>
 <p class="nec"><strong>El código se comprueba, no se recuerda.</strong> Un código elegido de memoria puede no existir en ese terminal, y el síntoma no es un error: es que todas las líneas acaban en un artículo que no es. Antes de guardarlo, ábrelo en el terminal o comprueba que la comanda de prueba sale con él.</p>
 <p><strong>«Código cliente BDP por defecto»</strong> hace lo mismo con el cliente: cuando una venta no lleva cliente con código en el terminal, se usa este. Es un número real, no el nombre «Consumidor final», y el campo lo advierte expresamente.</p>
-<p>El interruptor <strong>«Exigir cliente BDP confirmado»</strong>, activado, bloquea cualquier venta cuyo cliente no tenga código en el terminal, en lugar de usar el genérico. Es lo correcto si se factura con datos fiscales y no se quiere que se escape ninguna factura sin cliente identificado.
+<p>El interruptor <strong>«Exigir cliente BDP confirmado»</strong>, activado, bloquea cualquier venta cuyo cliente no tenga código en el terminal, en lugar de usar el genérico. Es lo correcto si se factura con datos fiscales y no se quiere que se escape ninguna factura sin cliente identificado.</p>
 
 <h2>12. Documentos de venta: leer facturas y tickets (prioridad media)</h2>
 <p>Tarjeta <strong>«Documentos de venta del BDP»</strong>. Trae a la web las facturas y tickets que ha emitido el terminal. <strong>Esta lectura no escribe nada.</strong></p>
@@ -351,7 +358,7 @@
 </table>
 <p class="table-note"><strong>Cómo leer la tabla.</strong> Si algo no aparece en ninguna pantalla de <em>Configuración</em>, es de la primera columna: no se ha perdido, simplemente no se configura desde la web. Cuando el restaurante tenga su propio hosting, esta lista se moverá entera de lado, pero el procedimiento para rellenar los datos del terminal será el mismo.</p>
 
-<p>Lo que queda de este lado y no depende del restaurante —la conexión con el terminal, las pruebas, la cola de envíos, la recuperación cuando el terminal se cae y la vuelta al estado correcto cuando vuelve— ya está hecho y probado. Lo de este manual es lo que solo el restaurante puede rellenar.</p>
+<p>Lo que queda de este lado y no depende del restaurante —la conexión con el terminal, la cola de envíos, la recuperación cuando el terminal se cae y la vuelta al estado correcto cuando vuelve— ya está hecho. Lo de este manual es lo que solo el restaurante puede rellenar.</p>
 
 </body>
 </html>
