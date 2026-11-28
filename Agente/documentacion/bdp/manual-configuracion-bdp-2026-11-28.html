@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<title>Puesta en marcha del TPV BDP: lo que falta por configurar</title>
 <style>
   @page {
     size: A4 portrait;
@@ -50,6 +51,9 @@
   table.reunir th:nth-child(1), table.reunir td:nth-child(1) { width: 33%; }
   table.reunir th:nth-child(2), table.reunir td:nth-child(2) { width: 52%; }
   table.reunir th:nth-child(3), table.reunir td:nth-child(3) { width: 15%; text-align: center; }
+  table.indice th:nth-child(1), table.indice td:nth-child(1) { width: 4%; text-align: center; }
+  table.indice th:nth-child(2), table.indice td:nth-child(2) { width: 33%; }
+  table.indice th:nth-child(3), table.indice td:nth-child(3) { width: 63%; }
   table.permisos th:nth-child(1), table.permisos td:nth-child(1) { width: 6%; text-align: center; }
   table.permisos th:nth-child(2), table.permisos td:nth-child(2) { width: 34%; }
   table.permisos th:nth-child(3), table.permisos td:nth-child(3) { width: 60%; }
@@ -67,7 +71,33 @@
 <h1>Puesta en marcha del TPV BDP: lo que falta por configurar</h1>
 <p class="sub"><strong>Aplicación web del restaurante · manual de puesta en marcha.</strong> 28 de noviembre de 2026.</p>
 
-<h2>1. Qué es este manual y qué decide el restaurante</h2>
+<h2>Índice</h2>
+<table class="indice">
+<thead><tr><th>§</th><th>Sección</th><th>Para qué se lee</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Qué es este manual y qué decide el restaurante</td><td>Qué falta y por qué no es programa.</td></tr>
+<tr><td>2</td><td>Lo que hay que reunir antes de empezar</td><td>La lista de lo que falta, con quién lo da. <strong>Empieza aquí.</strong></td></tr>
+<tr><td>3</td><td>Qué está ya hecho y qué falta</td><td>Terminal de pruebas frente al del restaurante.</td></tr>
+<tr><td>4</td><td>Dónde está cada cosa y cómo se guarda</td><td>Dónde vivir la configuración y el botón «Guardar».</td></tr>
+<tr><td>5</td><td>Orden de trabajo</td><td>El orden y qué pasa si se deja para después.</td></tr>
+<tr><td>6</td><td>Datos de conexión</td><td>Imprescindible. Los cuatro primeros los da la instalación de BDP.</td></tr>
+<tr><td>7</td><td>Modo de operaciones y permisos</td><td>Imprescindible. Leer, pedir permiso o escribir; las diez categorías.</td></tr>
+<tr><td>8</td><td>Formas de pago</td><td>Prioridad alta. Emparejar cada forma con su número.</td></tr>
+<tr><td>9</td><td>Canales de pedido</td><td>Prioridad alta. Barra, mesa y domicilio.</td></tr>
+<tr><td>10</td><td>Tipos de IVA y datos de artículos y stock</td><td>Prioridad alta. Sin IVA no se crean artículos.</td></tr>
+<tr><td>11</td><td>Artículo y cliente por defecto</td><td>Prioridad alta. Qué se envía si un plato no existe en el terminal.</td></tr>
+<tr><td>12</td><td>Documentos de venta</td><td>Prioridad media. Leer las facturas y tickets emitidos.</td></tr>
+<tr><td>13</td><td>Funciones avanzadas</td><td>Prioridad media. Qué capacidades se abren y cuáles no.</td></tr>
+<tr><td>14</td><td>Operaciones que solo se hacen en el TPV</td><td>Prioridad baja. Las quince y quién las atiende.</td></tr>
+<tr><td>15</td><td>Respaldos, avisos y stock pendiente</td><td>La pestaña «Avanzado»: copias, auditoría y libro de stock.</td></tr>
+<tr><td>16</td><td>Comprobación final</td><td>Las diez casillas, en orden, para dar la puesta en marcha por buena.</td></tr>
+<tr><td>17</td><td>Lo que no se configura desde la web</td><td>Para no buscar en vano: licencia, IVA, servidor de mensajes.</td></tr>
+<tr><td>18</td><td>Lo que no es del restaurante</td><td>Qué administra quien ha montado la integración.</td></tr>
+</tbody>
+</table>
+<p class="table-note"><strong>Cómo leer el índice.</strong> Si vienes a saber <em>qué falta</em>, la sección 2 y la 3 lo dicen en dos tablas. Si vienes a <em>rellenar</em>, sigue el orden de la sección 5 y usa el índice para saltar. Las secciones 6 y 7 son las dos únicas sin las cuales no se puede operar; las demás se pueden dejar para después con la consecuencia que cada una anota.</p>
+
+<h2 class="nueva">1. Qué es este manual y qué decide el restaurante</h2>
 <p>La aplicación web ya funciona contra un terminal BDP de pruebas: crea comandas, cobra, factura, anula y mueve stock, y lo que el terminal contesta vuelve a la web. Lo que falta no es programa: son <strong>datos del TPV del restaurante</strong>, que la aplicación no puede adivinar. Cada BDP numera sus formas de pago, sus canales de pedido, sus tipos de IVA y sus perfiles a su manera; el número 1 puede ser «Efectivo» en un restaurante y «Tarjeta» en otro. Los del terminal de pruebas no sirven para el vuestro.</p>
 <p>Este manual hace dos cosas. La sección 2 reúne <strong>todo lo que hay que tener a mano</strong>, con quién lo da y dónde se usa: es la que responde a «¿qué nos falta?». De la sección 6 en adelante está cada pantalla explicada, una por una.</p>
 <p><strong>La regla que resuelve casi todo:</strong> donde haya un botón de <em>consultar</em>, <em>comprobar</em> o <em>leer</em>, púlsalo primero. La aplicación pregunta al TPV y enseña lo que hay; después solo se elige de esa lista. Ninguno de esos botones escribe nada en el terminal: solo leen.</p>
