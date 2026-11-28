@@ -28,6 +28,9 @@ const CAMPOS_BDP = [
   'push_modalidad', 'bdp_tav_map', 'bdp_almacen_default', 'bdp_codreg_default',
   'bdp_articulo_rango_inicial', 'bdp_maestros_auto_segundos',
   'bdp_clientes_auto_segundos', 'bdp_plano_auto_segundos', 'bdp_departamentos_auto_segundos',
+  /* [D28-auto-R] Sin estos dos, tocar la tarjeta de documentos de venta no
+   * encendía «sin guardar» ni el botón: el cambio se perdía al salir. */
+  'bdp_documentos_auto_segundos', 'bdp_documentos_perfil',
 ] as const satisfies readonly (keyof EstadoConfiguracion)[];
 
 export const SECCIONES: readonly DefinicionSeccion[] = [
