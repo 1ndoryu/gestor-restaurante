@@ -9,7 +9,7 @@ cual.
 
 Hola Guillermo: sin problema por lo de barra, no pasa nada. Estoy de acuerdo con tu plan entero, tal como lo planteas. Te cuento cómo está cada bloque.
 
-*Esperar a BDP.* Hecho: no toco nada más de tu lista. BDP contestó el 27 y hoy les he mandado el correo con lo que pedían de la comanda de barra —el endpoint que usamos y el JSON entero de una, campo por campo, con lo que nos devuelve y dónde está nuestra duda—, con copia para ti. Siguen pendientes de ellos la modificación de barra y la vigencia de la licencia del demo.
+*Esperar a BDP.* Hecho: no toco nada más de tu lista. BDP contestó el 27 y hoy les he mandado el correo con lo que pedían de la comanda de barra —el endpoint que usamos y el JSON entero de una, campo por campo, con lo que nos devuelve y dónde está nuestra duda—, con copia para ti. De ellos solo queda pendiente la modificación de barra.
 
 *Y si contestan que la API no lo permite.* Eso ya está montado así. La modificación de barra no se fuerza: cuando BDP acepta y no aplica el cambio, la web deshace la edición y dice que esa operación se hace en el TPV, con el motivo, no con un error genérico. Y hay una tabla de operaciones que la API no expone —devoluciones, retirar un pago, cambiar una comanda de mesa, dividir cuentas, apertura y cierre de caja, rectificaciones—, cada una con quién la hace y cómo. La web no las ofrece.
 
@@ -23,6 +23,6 @@ Hola Guillermo: sin problema por lo de barra, no pasa nada. Estoy de acuerdo con
 
 *Devoluciones y domicilio.* Una vez emitida la factura, la API no deja ni añadir ni cambiar cobros ni tramitar la devolución: eso lo hace caja desde el TPV. El pago negativo solo tendría sentido sobre una comanda abierta, y de eso BDP no ha contestado; no lo desarrollo hasta que haga falta. El domicilio: BDP confirmó que son dos aplicaciones distintas y dio el procedimiento —instalar Servicio a Domicilio y liberar la suscripción en Hostelería, y luego ellos reasignan—, y que los datos se pueden trasladar. Ya no es una incógnita técnica, es una decisión del restaurante sobre cuándo y con qué licencia. Sigue desactivado.
 
-*Lo que sigue esperando.* De BDP, la barra y la licencia del demo. Del restaurante, dos cosas: los nombres de las formas de pago tal como aparecen en su BDP —el propietario dijo que no los conocía— y aclarar lo de stock, cocina, llamada al camarero e inventarios, porque tú me dijiste el 5 que sí los usarían y él contestó que no entiende esas funciones. Con los nombres de las formas de pago relleno el mapa y el paso de cobros puede empezar; lo otro decide si la etapa de stock se prepara o se anota como desactivada.
+*Lo que sigue esperando.* De BDP, la barra. Del restaurante, dos cosas: los nombres de las formas de pago tal como aparecen en su BDP —el propietario dijo que no los conocía— y aclarar lo de stock, cocina, llamada al camarero e inventarios, porque tú me dijiste el 5 que sí los usarían y él contestó que no entiende esas funciones. Con los nombres de las formas de pago relleno el mapa y el paso de cobros puede empezar; lo otro decide si la etapa de stock se prepara o se anota como desactivada.
 
 Nada de escrituras automáticas en el BDP del restaurante. Delivery sigue desactivado. Estoy atenta a cualquier otra cosa.
