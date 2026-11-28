@@ -32,4 +32,6 @@ Guillermo, lo separo para que se lea mejor.
 
 *Lo que hace falta antes.* Tres cosas. Que el PC del restaurante responda, que ahora no contesta. Los nombres de las formas de pago tal como aparecen en su BDP: los necesito para rellenar el mapa, y son lo que permite empezar el paso de cobros. Y aclarar si se van a usar stock, cocina, llamada al camarero e inventarios: en su momento se dio por hecho que sí, y la respuesta del propietario fue que no entendía esas funciones. Eso decide si esa etapa se prepara o se anota como desactivada.
 
+*El manual.* También lo he actualizado, pensando justo en estas cosas que faltan. Ahora empieza por una lista de lo que hay que tener a mano, con de dónde sale cada dato y quién lo tiene que dar, y debajo cada pantalla explicada con lo que se hace y con lo que pasa si se deja sin rellenar. Se lee de un vistazo qué depende de BDP, qué se saca del propio TPV con un botón y qué es una decisión del restaurante. No cambia el orden de los nueve pasos; es la misma puesta en marcha, más corta de entender. Te lo paso cuando digas.
+
 Nada de escrituras automáticas en el BDP del restaurante. Delivery sigue desactivado. Estoy atenta a cualquier otra cosa.
