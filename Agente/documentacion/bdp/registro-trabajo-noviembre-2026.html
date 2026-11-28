@@ -46,14 +46,14 @@
 <body>
 
 <h1>Registro de trabajo &#8212; Integraci&oacute;n web&#8211;TPV BDP</h1>
-<p class="sub"><strong>Del 21 al 28 de noviembre de 2026.</strong> Qu&eacute; se hizo cada d&iacute;a, c&oacute;mo se comprob&oacute; y qu&eacute; cambia para el restaurante.</p>
+<p class="sub"><strong>Del 21 al 28 de noviembre de 2026.</strong> Qu&eacute; se hizo cada d&iacute;a, c&oacute;mo se comprob&oacute; y qu&eacute; cambia para el restaurante.<br>&Uacute;ltima actualizaci&oacute;n: 28 de noviembre de 2026.</p>
 
 <h2>1. Qu&eacute; es este documento</h2>
 <p class="intro">Recoge, por orden de fecha, el trabajo realizado sobre la conexi&oacute;n entre la web del restaurante y su terminal de punto de venta (TPV BDP). Cada d&iacute;a se indica <strong>qu&eacute; se hizo</strong>, <strong>c&oacute;mo se comprob&oacute;</strong> y, cuando corresponde, <strong>qu&eacute; cambia en el d&iacute;a a d&iacute;a del restaurante</strong>. Es un registro de trabajo realizado, no un manual.</p>
 <p>Las pruebas se han hecho contra una instalaci&oacute;n real de BDP con licencia de demostraci&oacute;n: el mismo programa y las mismas tablas que el TPV del restaurante, instalados aparte y con su propia configuraci&oacute;n. La lectura del terminal del restaurante es la que sigue pendiente y se explica en la secci&oacute;n 5.</p>
 
 <h2>2. Resumen del per&iacute;odo</h2>
-<p>Siete d&iacute;as de trabajo (21, 23, 24, 25, 26, 27 y 28 de noviembre), en seis frentes:</p>
+<p>Siete d&iacute;as de trabajo (21, 23, 24, 25, 26, 27 y 28 de noviembre), en siete frentes:</p>
 <ul>
 <li><strong>La venta llega al TPV y se cobra entera.</strong> Crear la comanda, modificarla, cobrarla por partes, emitir el ticket y a&ntilde;adir comentarios por l&iacute;nea.</li>
 <li><strong>Lo que se hace en el TPV se sabe en la web.</strong> Las comandas creadas directamente en el terminal aparecen solas, y un cambio hecho en el TPV se detecta en vez de pisarse.</li>
@@ -61,6 +61,7 @@
 <li><strong>Los errores se explican.</strong> Un rechazo del TPV deja de aparecer como un mensaje gen&eacute;rico.</li>
 <li><strong>Nada se cobra dos veces y nada se queda colgado.</strong> Reintentos, TPV apagado, pagos a medias y operaciones a medias tienen salida.</li>
 <li><strong>Conversaci&oacute;n con BDP y con el distribuidor.</strong> Cuatro preguntas contestadas por BDP, el tope de tres pagos retirado y una pendiente: la modificaci&oacute;n de comandas de barra.</li>
+<li><strong>La puesta en marcha, documentada para el restaurante.</strong> Manual de configuraci&oacute;n rehecho en el orden en que se hace, guion del piloto en nueve pasos y tabla de evidencias que separa lo probado contra el terminal de demostraci&oacute;n de lo que falta en el del restaurante.</li>
 </ul>
 
 <h2>3. D&iacute;a por d&iacute;a</h2>
@@ -123,9 +124,17 @@
 <h3>28 de noviembre</h3>
 <ul>
 <li><strong>Revisi&oacute;n del correo a BDP y del mensaje al distribuidor contra las pruebas guardadas</strong>, antes de enviarlos. Se corrigieron cuatro afirmaciones que no se sosten&iacute;an con la evidencia disponible: nada de lo que sale hacia fuera afirma algo que no se pueda demostrar con lo medido.</li>
+<li><strong>El manual de configuraci&oacute;n, rehecho entero y en el orden correcto.</strong> El orden anterior mandaba sacar una copia del terminal y probar la conexi&oacute;n antes de encender el permiso de lectura, y sin &eacute;l esas dos cosas no funcionan: quien lo siguiera se atascaba en el primer paso. Ahora son veintiuna secciones en el orden real —datos del terminal, permiso de lectura, copia, modo de operaciones, formas de pago, canales, resto de permisos, impuestos y stock, art&iacute;culo y cliente por defecto, documentos, funciones avanzadas y operaciones que solo se hacen en el TPV&mdash;, cada una con lo que se hace y lo que pasa si se deja sin rellenar. Lleva la fecha de actualizaci&oacute;n y una tabla con el estado real, dato por dato.</li>
+<li><strong>Cuatro errores del manual corregidos al contrastarlo con la pantalla:</strong> dec&iacute;a diez casillas de comprobaci&oacute;n donde hay doce; daba por apagadas las funciones avanzadas teniendo la lectura de albaranes encendida; hablaba de dos excepciones al guardado donde hay tres; y situaba el contador de art&iacute;culos solo en las filas en rojo, cuando sale en todas. Faltaba adem&aacute;s explicar que cambiar cualquiera de los siete datos de conexi&oacute;n anula las copias guardadas.</li>
+<li><strong>La tarjeta de documentos de venta ya avisa de sus cambios.</strong> Se pod&iacute;a cambiar la cadencia o el perfil, salir de la pesta&ntilde;a y perderlo sin ning&uacute;n aviso. Ahora enciende el &laquo;sin guardar&raquo; y habilita el bot&oacute;n de guardar, como las dem&aacute;s.</li>
+<li><strong>La web puesta al d&iacute;a con lo que el manual describe.</strong> Mostraba siete categor&iacute;as de permiso en vez de diez, doce operaciones que solo se hacen en el TPV en vez de quince, y no ten&iacute;a el bot&oacute;n de volver a solo lectura. Ya coincide: las secciones del manual no describen pantallas que el restaurante no tenga.</li>
+<li><strong>Art&iacute;culo por defecto corregido.</strong> Apuntaba a un caf&eacute; de 5&nbsp;&euro;: cualquier plato de la web que no existiera en el terminal se habr&iacute;a facturado como un caf&eacute;. Ahora apunta al art&iacute;culo &laquo;VARIOS&raquo;, a cero.</li>
+<li><strong>El diagn&oacute;stico deja de dar una falsa tranquilidad con las formas de pago.</strong> Sal&iacute;a en verde con el mapa vac&iacute;o y solo dec&iacute;a que faltaba el dato. El verde es correcto —una comanda abierta sin cobro es v&aacute;lida—, pero sin ese mapa la venta cobrada no se factura sola: ahora el mensaje lo dice y se&ntilde;ala que hay que rellenarlo antes del piloto.</li>
+<li><strong>El terminal de pruebas ya arranca solo</strong> al iniciar el ordenador. Fallaba en silencio desde mediados de mes por dos motivos sumados, y ahora lo levanta una tarea programada que se prob&oacute; de punta a punta. El acceso pide contrase&ntilde;a en cada arranque: es un requisito conocido, no un fallo.</li>
+<li><strong>Guion del piloto y tabla de evidencias, por escrito.</strong> Los nueve pasos, cada uno con lo que se enciende, lo que se hace y cu&aacute;ndo se da por superado, m&aacute;s una tabla que dice qu&eacute; est&aacute; probado y <em>contra qu&eacute;</em>: casi todo, contra el terminal de demostraci&oacute;n, no contra el del restaurante. Las dos piezas se dijeron de palabra y no estaban en ning&uacute;n documento.</li>
 </ul>
 
-<h2 class="nueva">4. Qu&eacute; cambia para el restaurante</h2>
+<h2>4. Qu&eacute; cambia para el restaurante</h2>
 <table class="cambios">
 <thead><tr><th>Situaci&oacute;n</th><th>Antes</th><th>Ahora</th></tr></thead>
 <tbody>
@@ -139,12 +148,15 @@
 <tr><td>Un art&iacute;culo no se puede invitar</td><td>La marca no llegaba: el bloqueo no saltaba</td><td>El bloqueo funciona por art&iacute;culo</td></tr>
 <tr><td>La web rechaza una modificaci&oacute;n</td><td>&laquo;Error al actualizar la venta&raquo;</td><td>El motivo concreto, en pantalla</td></tr>
 <tr><td>Una operaci&oacute;n queda abierta con la comanda ya cerrada</td><td>Bloqueaba la venta para siempre</td><td>Se cierra con su motivo y no bloquea</td></tr>
+<tr><td>Se cambia el perfil o la cadencia de los documentos de venta</td><td>Se perd&iacute;a al cambiar de pesta&ntilde;a, sin aviso</td><td>Avisa de que hay cambios sin guardar y deja guardarlos</td></tr>
+<tr><td>Un plato de la web no existe en el terminal</td><td>Se facturaba como un caf&eacute; de 5&nbsp;&euro;</td><td>Se factura como &laquo;VARIOS&raquo;, a cero</td></tr>
+<tr><td>Se consulta el permiso de lectura y las formas de pago</td><td>La web mostraba siete categor&iacute;as y doce operaciones sin API</td><td>Diez categor&iacute;as y quince operaciones, las que el manual describe</td></tr>
 </tbody>
 </table>
 
 <h2>5. Lo que queda abierto</h2>
 <ol>
-<li><strong>Modificar comandas de barra.</strong> Las de mesa funcionan. En las de barra, el TPV contesta que acepta la modificaci&oacute;n y la comanda queda igual. BDP pidi&oacute; la direcci&oacute;n y un ejemplo para revisarlo; el correo est&aacute; preparado y a la espera de su respuesta. No se experimenta m&aacute;s contra el TPV hasta entonces.</li>
+<li><strong>Modificar comandas de barra.</strong> Las de mesa funcionan. En las de barra, el TPV contesta que acepta la modificaci&oacute;n y la comanda queda igual. BDP pidi&oacute; la direcci&oacute;n y un ejemplo para revisarlo; el correo sali&oacute; el 28 de noviembre con una comanda entera y estamos a la espera de su respuesta. No se experimenta m&aacute;s contra el TPV hasta entonces.</li>
 <li><strong>Lectura del TPV del restaurante.</strong> Pendiente de que su ordenador est&eacute; disponible. La web de producci&oacute;n responde con normalidad; es el terminal el que no contestaba ese d&iacute;a.</li>
 <li><strong>Vigencia de la licencia de demostraci&oacute;n.</strong> BDP no ha dicho hasta cu&aacute;ndo vale. El TPV sigue funcionando con el aviso en pantalla.</li>
 <li><strong>Reparto a domicilio.</strong> Exige instalar la aplicaci&oacute;n de Servicio a Domicilio de BDP y liberar la suscripci&oacute;n de hosteler&iacute;a; los datos se pueden trasladar. Sigue desactivado hasta que el restaurante decida cu&aacute;ndo.</li>
