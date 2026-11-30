@@ -74,7 +74,6 @@ class SimulatorState:
     customers: dict[int, dict[str, Any]] = field(default_factory=dict)
     orders: dict[int, dict[str, Any]] = field(default_factory=dict)
     market_index: dict[tuple[int, str], int] = field(default_factory=dict)
-    payment_index: dict[str, tuple[int, dict[str, Any]]] = field(default_factory=dict)
     history: list[dict[str, Any]] = field(default_factory=list)
     faults: dict[str, dict[str, Any]] = field(default_factory=dict)
     tokens: set[str] = field(default_factory=set)
@@ -99,7 +98,6 @@ class SimulatorState:
             self.customers = {int(item["Code"]): copy.deepcopy(item) for item in self.fixtures["customers"]}
             self.orders = {}
             self.market_index = {}
-            self.payment_index = {}
             self.history = []
             self.faults = {}
             self.tokens = set()
@@ -449,17 +447,17 @@ class SimulatorHandler(BaseHTTPRequestHandler):
             return {"ErrorMessage": "pago invalido"}
         if not payment_id or amount <= 0 or tender_id <= 0:
             return {"ErrorMessage": "PaymentId, TenderId y Amount validos son obligatorios"}
-        existing = state.payment_index.get(payment_id)
-        if existing:
-            if existing != (order["OrderId"], payment):
-                return {"ErrorMessage": "PaymentId repetido con payload diferente"}
-            return {"Order": self._public_order(order), "Duplicate": True, "ErrorMessage": ""}
+        # El BDP real (36.2) NO deduplica por PaymentId: el mismo id reenviado
+        # cobra dos veces. Aqui se replica: no hay indice de pagos y cobrar dos
+        # veces con la misma referencia es posible. Un simulador que deduplicara
+        # escondería el doble cobro y haría verde un test que en el TPV no lo es.
+        # La proteccion frente al reenvio la da el backend leyendo la comanda
+        # antes de reenviar, no el terminal.
         total = float(order.get("Total", sum(float(i.get("Total", float(i["Units"]) * float(i["Price"]))) for i in order["Items"])))
         paid = sum(float(item["Amount"]) for item in order["Payments"])
         if amount > round(total - paid, 2):
             return {"ErrorMessage": "importe superior al saldo pendiente"}
         order["Payments"].append(copy.deepcopy(payment))
-        state.payment_index[payment_id] = (order["OrderId"], copy.deepcopy(payment))
         return {"Order": self._public_order(order), "Balance": round(total - paid - amount, 2), "ErrorMessage": ""}
 
     def _invoice(self, payload: dict[str, Any]) -> dict[str, Any]:

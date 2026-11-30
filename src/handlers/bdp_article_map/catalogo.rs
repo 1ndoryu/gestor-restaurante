@@ -71,6 +71,10 @@ pub async fn crear_article_map(
         .await
         .map_err(AppError::Internal)?;
     } else {
+        /* [28AA-5] El mapeo de IVA solo se usa al dar de alta: sin él no se
+         * asigna código ni se encola nada. Antes el fallo llegaba como 500
+         * desde el armado del payload. */
+        crate::services::exigir_funcion(crate::services::FuncionBdp::AltaArticulo, &config)?;
         /* [198A-1/D3] Artículo local puro: asignar código del rango reservado
          * (configurable, default 90 000 000, M11/M22) y encolar el alta. */
         let codigo = BdpArticleMapRepository::siguiente_codigo_reservado(

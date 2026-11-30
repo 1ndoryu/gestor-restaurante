@@ -15,6 +15,7 @@ use serde::Deserialize;
 
 use crate::errors::AppError;
 use crate::middleware::AuthUser;
+use crate::services::FuncionBdp;
 use crate::services::{
     actividad_reciente, apagar_todas_las_etapas, categoria_automatica_valida, fijar_permiso,
     listar_permisos, PermisoCategoria,
@@ -37,6 +38,21 @@ pub fn routes() -> Router<AppState> {
 #[derive(Debug, Deserialize, utoipa::ToSchema)]
 pub struct CambiarPermiso {
     pub activo: bool,
+}
+
+/// [28AA-5] Funciones BDP que una categoría enciende. Las que no escriben
+/// (lectura, descuentos: viajan dentro de la comanda) o no tienen requisito
+/// propio (stock, camarero, artículos/clientes, propinas) devuelven vacío:
+/// su bloqueo es el permiso por categoría del envío, ya existente.
+fn funciones_de_categoria(categoria: &str) -> &'static [FuncionBdp] {
+    const NINGUNA: &[FuncionBdp] = &[];
+    const COMANDAS: &[FuncionBdp] = &[FuncionBdp::Comandas];
+    const COBROS: &[FuncionBdp] = &[FuncionBdp::Cobros, FuncionBdp::Facturas];
+    match categoria {
+        "comandas" | "modificaciones" => COMANDAS,
+        "pagos" | "facturas" => COBROS,
+        _ => NINGUNA,
+    }
 }
 
 /// Un cambio de interruptor, con su fecha. Es lo que se muestra como registro
@@ -96,6 +112,15 @@ pub async fn cambiar(
      * con un 500 poco claro. */
     if !categoria_automatica_valida(&categoria) {
         return Err(AppError::Validation("Categoría desconocida.".into()));
+    }
+    /* [28AA-5] Bloqueo por función: cada categoría que escribe exige su dato.
+     * Apagar nunca se bloquea; solo encender con la configuración incompleta. */
+    if req.activo {
+        let config =
+            crate::services::ConfiguracionService::obtener(&state.pool, auth.user_id).await?;
+        for funcion in funciones_de_categoria(&categoria) {
+            crate::services::exigir_funcion(*funcion, &config)?;
+        }
     }
     fijar_permiso(&state.pool, auth.user_id, &categoria, req.activo)
         .await

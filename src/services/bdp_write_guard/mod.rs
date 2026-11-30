@@ -1,6 +1,7 @@
 mod alcance;
 mod armado;
 mod autorizacion;
+pub mod bloqueos;
 mod consulta;
 pub mod permisos_automaticos;
 mod stock_venta;

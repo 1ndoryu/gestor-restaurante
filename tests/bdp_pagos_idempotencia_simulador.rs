@@ -7,7 +7,11 @@
  *  1. Dos solicitudes simultáneas del mismo pago → una sola `AddOrderPayment`.
  *  2. BDP cobra y la web pierde la respuesta → al reintentar se detecta por
  *     `GetOrder` y no se reenvía.
- *  3. Tope de tres pagos por comanda → el cuarto no sale.
+ *  3. No hay tope de número de pagos: lo que corta es el saldo (`el_cuarto_pago_se_registra`).
+ *
+ * El simulador NO deduplica por `PaymentId`, igual que el BDP 36.2: un cobro
+ * reenviado con la misma referencia cobra dos veces. Si dedujera, el test 2
+ * saldría verde aunque el backend reenviara a ciegas.
  *
  * Puerto propio (18767): `bdp_service_integration` y
  * `bdp_seguridad_escritura_simulador` ya comparten el 18766.

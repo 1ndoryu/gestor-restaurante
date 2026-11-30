@@ -200,6 +200,66 @@ fn validar_campos_bdp(req: &ActualizarConfiguracionRequest) -> Result<(), AppErr
     Ok(())
 }
 
+/// [28AA-5] Aplica el PATCH sobre una copia de lo guardado y comprueba que
+/// ninguna función **ya encendida** se quede sin su dato. Solo mira las etapas
+/// activas en la base: si nada está encendido, el PATCH pasa siempre y la
+/// persona puede rellenar la configuración en el orden que quiera.
+async fn validar_funciones_resultantes(
+    state: &AppState,
+    stored: &ConfiguracionRestaurante,
+    req: &ActualizarConfiguracionRequest,
+) -> Result<(), AppError> {
+    use crate::services::{exigir_funcion, FuncionBdp};
+
+    let mut final_ = stored.clone();
+    if let Some(map) = req.bdp_tender_map.as_ref() {
+        final_.bdp_tender_map = map.clone();
+    }
+    if let Some(map) = req.bdp_order_type_map.as_ref() {
+        final_.bdp_order_type_map = map.clone();
+    }
+    if let Some(map) = req.bdp_tav_map.as_ref() {
+        final_.bdp_tav_map = map.clone();
+    }
+    if let Some(id) = req.bdp_pos_id {
+        final_.bdp_pos_id = id;
+    }
+    if let Some(id) = req.bdp_employee_id {
+        final_.bdp_employee_id = id;
+    }
+    if let Some(id) = req.bdp_items_profile_id {
+        final_.bdp_items_profile_id = id;
+    }
+
+    let mut funciones = Vec::new();
+    let comandas = crate::services::etapa_activa(&state.pool, stored.user_id, "comandas")
+        .await
+        .map_err(AppError::Internal)?;
+    let modificaciones =
+        crate::services::etapa_activa(&state.pool, stored.user_id, "modificaciones")
+            .await
+            .map_err(AppError::Internal)?;
+    let pagos = crate::services::etapa_activa(&state.pool, stored.user_id, "pagos")
+        .await
+        .map_err(AppError::Internal)?;
+    let facturas = crate::services::etapa_activa(&state.pool, stored.user_id, "facturas")
+        .await
+        .map_err(AppError::Internal)?;
+    if comandas || modificaciones {
+        funciones.push(FuncionBdp::Comandas);
+    }
+    if pagos {
+        funciones.push(FuncionBdp::Cobros);
+    }
+    if pagos || facturas {
+        funciones.push(FuncionBdp::Facturas);
+    }
+    for funcion in funciones {
+        exigir_funcion(funcion, &final_)?;
+    }
+    Ok(())
+}
+
 /// Actualizar la configuración del restaurante (parcial)
 #[utoipa::path(
     patch,
@@ -278,6 +338,12 @@ pub async fn actualizar_configuracion(
     if encender_poll_con_automatico(&modalidad_final, req.bdp_poll_enabled) {
         req.bdp_poll_enabled = Some(true);
     }
+
+    /* [28AA-5] Bloqueo por función sobre el estado RESULTANTE (lo guardado
+     * pisado por el cambio), no solo sobre lo enviado: borrar el mapa de
+     * formas de pago o poner la caja a 0 con las etapas encendidas dejaría
+     * los cobros viajando sin forma de pago. */
+    validar_funciones_resultantes(&state, &stored, &req).await?;
 
     let mut config = ConfiguracionService::actualizar(&state.pool, auth.user_id, &req).await?;
     if invalida_armado_bdp {
@@ -715,6 +781,16 @@ async fn activar_automatico(
             "No se puede activar el modo automático: falta un snapshot completo de esta conexión BDP exacta, vigente y sin lecturas fallidas."
                 .into(),
         ));
+    }
+    /* [28AA-5] Base mínima para cualquier escritura: caja, empleado y perfil.
+     * Antes se podía encender el automático con los tres a 0 y el primer envío
+     * se perdía contra el TPV. */
+    for funcion in [
+        crate::services::FuncionBdp::Comandas,
+        crate::services::FuncionBdp::Cobros,
+        crate::services::FuncionBdp::Facturas,
+    ] {
+        crate::services::exigir_funcion(funcion, &actual)?;
     }
 
     /* Sin armados colgados: en automático no hay armado por operación. */

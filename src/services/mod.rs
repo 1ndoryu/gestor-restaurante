@@ -97,6 +97,7 @@ pub use bdp_weblink_catalog::{
     BdpExportArticlesRequest, BdpExportCustomersRequest, BdpGetPricesArticlesResponse,
     BdpGetRoomTablesResponse, BdpGetRoomsTablesResponse, BdpRoomData,
 };
+pub use bdp_write_guard::bloqueos::{exigir_funcion, FuncionBdp};
 pub use bdp_write_guard::permisos_automaticos::{
     actividad_reciente, apagar_todas_las_etapas, categoria_automatica_valida, categoria_de_scope,
     etapa_activa, fijar_permiso, listar_permisos, motivo_bloqueo, CambioActividad,
