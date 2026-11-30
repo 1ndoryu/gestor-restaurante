@@ -4,33 +4,39 @@ Dos mensajes, en este orden. Un párrafo por línea, sin saltos dentro del párr
 en WhatsApp tal cual.
 
 ════════════════════════════════════════════════════════════════════════
-MENSAJE 1 — tus ocho puntos, resueltos
+MENSAJE 1 — tus ocho puntos
 ════════════════════════════════════════════════════════════════════════
 
-Hola Guillermo, voy por tus puntos, y corto.
+Hola Guillermo, voy por tus puntos, en tu orden y corto.
 
-*Bloquear por función, no en global.* Hecho. Cada función exige su dato al encenderse y lo dice por escrito: cobros y facturas sin una forma de pago mapeada no se encienden (antes sí, y la venta cobrada se quedaba sin factura sin avisar); comandas sin canal tampoco, porque todo saldría como barra; ninguna escritura sin caja, empleado y perfil de artículos; el IVA solo bloquea el alta de artículos, nunca una comanda. Un diagnóstico en rojo no frena lo demás.
+*1. Bloquear por función.* Hecho. Cada función exige su dato al encenderse y lo dice por escrito: cobros y tickets sin una forma de pago mapeada no se encienden (antes sí, y la venta cobrada se quedaba sin factura sin avisar); comandas sin canal tampoco, porque todo saldría como barra; ninguna escritura sin terminal, empleado y perfil de artículos; el IVA solo bloquea el alta de artículos, nunca una comanda. Un aviso rojo no frena lo demás.
 
-*El pago.* Tenías razón y el registro lo decía mal: BDP no deduplica por la referencia, así que reenviar el mismo pago cobraría dos veces. La protección es nuestra: antes de reenviar se relee la comanda y, si el pago ya aparece, no se manda; si no se puede leer, no se reenvía a ciegas. Quité además la deduplicación que tenía el simulador, que podía darnos un falso verde. Los cuatro ensayos de pago pasan.
+*2. Pagos duplicados.* Confirmado y corregido: BDP no deduplica por la referencia, así que reenviar el mismo pago cobraría dos veces. La protección es nuestra: antes de reenviar se relee la comanda y, si el pago ya aparece, no se manda; si no se puede leer, no se reenvía a ciegas. Quité además la deduplicación que tenía el simulador, que podía darnos un falso verde, y la frase del registro está cambiada.
 
-*Los pagos parciales.* En el demo: tres parciales con el saldo comprobado después de cada uno, una sola factura al final, y el cuarto también entra porque BDP confirmó que el tope de tres del manual está obsoleto. En el TPV del restaurante ya se puede medir.
+*3. Más de tres pagos.* Tienes razón en el orden y no lo he llevado al restaurante. Lo que hay probado hoy en el demo son tres parciales con el saldo comprobado tras cada uno y una sola factura al final; el cuarto no se ha enviado a ningún terminal. Lo mido ahora en el demo, con el saldo tras cada pago y comprobando el ticket único, y te digo el resultado antes de tocar el restaurante.
 
-*El artículo por defecto.* Confirmado y corregido: una línea con código sin equivalencia se rechaza nombrando el producto y no se envía; solo la línea escrita a mano sin código va como «VARIOS» a cero. Una invitación sin equivalencia también se bloquea.
+*4. Artículo predeterminado.* El código ya funciona así y la frase del registro está corregida: una línea con código y sin equivalencia se bloquea nombrando el producto, no se envía; solo la línea escrita a mano sin código puede ir como «VARIOS» a cero. Una invitación sin equivalencia también se bloquea.
 
-*Las comandas de barra.* BDP dice que no hay servicio para modificarlas. Es cierto para lo que publican, pero no es una prueba: en mesa la misma orden las modifica de verdad; en barra el terminal contesta que sí y no la cambia. Mientras no digan otra cosa, la web las protege y avisa de que la edición se hace en el TPV.
+*5. Conexión permanente.* La caducidad de los dos extremos está desactivada, así que no vuelve a pasar en seis meses. Lo que no puedo dar por hecho todavía es el arranque con Windows y la reconexión tras reiniciar: eso se comprueba con un reinicio real del PC del restaurante, y prefiero decírtelo antes que darlo por bueno. El mecanismo de arranque ya lo tenemos probado en la máquina del TPV de pruebas.
 
-*El guion del piloto.* Existe: los nueve pasos con lo que se enciende, lo que se hace y cuándo se da por superado, más una tabla de evidencias. Te lo paso aparte. Stock, cocina, llamada al camarero, inventarios y devoluciones siguen apagados y no generan trabajo hasta que el restaurante diga que los quiere.
+*6. Configuración real y conciliación.* El diagnóstico del restaurante ya está hecho, solo lectura: diecinueve comprobaciones en verde, licencia y login correctos, versión 36, 562 artículos mapeados. De esa lista, los que el terminal publica los leo yo y los valido contra él —formas de pago, terminal, empleado y perfil de artículos—, y los canales siguen como te dije el 28: BDP no los publica, así que se confirman con una comanda real de cada canal. La modificación real hecha desde el TPV para aceptar su estado desde la web es la única prueba que sigue sin evidencia, ni siquiera del demo: la hago en el demo antes del piloto y es el paso 5 del guion.
+
+*7. Comandas de barra.* Como pediste, espero a BDP: les mandé el 28 el endpoint y el JSON de una comanda de barra con lo que devuelve y dónde está la duda. Siguen protegidas igual: la web no fuerza la edición y avisa de que se hace en el TPV.
+
+*8. Guion del piloto.* Existe y te lo paso aparte: los nueve pasos con lo que se enciende, lo que se hace y cuándo se da por superado, más la tabla de evidencias. No hay que redactar nada nuevo.
+
+Delivery, stock, cocina, inventarios y devoluciones siguen apagados y no generan trabajo.
 
 ════════════════════════════════════════════════════════════════════════
-MENSAJE 2 — el acceso, y el diagnóstico contra su TPV
+MENSAJE 2 — el acceso, los mapeos y qué necesito de ti
 ════════════════════════════════════════════════════════════════════════
 
-*El acceso: resuelto, y no era su TPV.* Lo que falló el 27 no fue el terminal del restaurante: las claves del acceso remoto de los dos extremos habían caducado (vence a los 180 días y se dieron de alta en mayo). Ya están las dos reconectadas y el TPV responde desde fuera. Les he desactivado la caducidad a las dos para que no vuelva a pasar dentro de seis meses.
+*El acceso no era su TPV.* Lo que falló el 27 fueron las claves del acceso remoto de los dos extremos, caducadas a los 180 días: se dieron de alta en mayo. Ya están las dos reconectadas y el terminal responde desde fuera.
 
-*Y ya lo he medido.* El TPV responde sano: licencia y login correctos, versión 36, 562 artículos mapeados, comanda de prueba aceptada, y los 19 checks del diagnóstico en verde. Lo único que sigue avisando es la tarifa del catálogo: BDP se niega a exportarlo con el error [200109] «alguno de los artículos contiene errores de validación», porque algún artículo del catálogo del terminal tiene datos inválidos. Eso no es de la web y ya no bloquea nada —ni comandas ni precios—, pero mientras siga ahí no puedo exportar el catálogo completo, y hay que localizar el artículo allí.
+*Los mapeos vacíos.* Son cinco, no fallan, pero bloquean su función y ahora ya no se pueden encender sin ellos: IVA (alta de artículos), formas de pago (los cobros saldrían sin forma y la venta cobrada no se facturaría sola), canales (todo saldría como barra), perfil de documentos (la lectura de documentos de venta sigue apagada) y cliente por defecto (las ventas sin cliente no envían cliente, y una venta con cliente sin código confirmado en BDP se rechaza). Las formas de pago no hace falta transcribirlas: el terminal las devuelve con su número al pulsar «Consultar BDP». Los canales y el perfil de documentos los tenéis que decidir vosotros; el IVA lo leo del terminal en la ficha de un artículo.
 
-*Cuatro mapeos vacíos.* No fallan, pero bloquean su función y ahora ya no se pueden encender sin ellos: IVA (alta de artículos), formas de pago (los cobros saldrían sin forma y la venta cobrada no se facturaría sola), canales (todo saldría como barra) y perfil de documentos (la lectura de documentos de venta está apagada). Las formas de pago no hace falta transcribirlas: el terminal las devuelve con su número al pulsar «Consultar BDP». Los canales y el perfil de documentos sí los tenéis que decidir vosotros.
+*Lo que me falta de ti:* el día del piloto, fuera del horario de servicio. El cuestionario ya lo contestó el propietario el 10 de noviembre —cinco formas de pago, cinco canales, ticket o factura simplificada, sin propinas ni cocina ni camareros en la web—, así que solo necesito saber a qué forma de pago y a qué canal del terminal corresponde cada cosa. Con eso arrancan las etapas 1 a 5 del guion.
 
-*Lo que me falta de tu parte:* darme el día del piloto, fuera del horario de servicio. El cuestionario ya lo contestó el propietario el 10 de noviembre —cinco formas de pago, cinco canales, ticket o factura simplificada, sin propinas ni cocina ni camareros en la web—, así que solo necesito que me digáis a qué forma de pago y a qué canal del terminal corresponde cada cosa. Las formas de pago y los IVA los saco yo del TPV con «Consultar BDP». El [200109] lo localiza quien tenga el terminal delante; mientras siga ahí no puedo exportar el catálogo completo, pero ya no bloquea ni las comandas ni los precios y el diagnóstico queda en verde con el aviso. Con eso arrancan las etapas 1 a 5 del guion.
+*Una cosa que localizáis allí.* El catálogo del terminal tiene algún artículo con datos inválidos: BDP se niega a exportarlo entero con el error [200109] «alguno de los artículos contiene errores de validación». Ya no bloquea nada —ni comandas ni precios, que se miden por otra vía—, pero mientras siga ahí no puedo exportar el catálogo completo. Hay que localizar el artículo en el terminal.
 
 *Una salvedad sobre el arranque:* si apagan el PC del restaurante, necesita a alguien delante la primera vez para el login del terminal. Eso no lo puedo resolver desde fuera sin guardar la contraseña del restaurante en el equipo, y eso es decisión suya.
