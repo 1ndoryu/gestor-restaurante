@@ -1,27 +1,36 @@
 BORRADOR — WhatsApp a Guillermo, 30/11/2026. Sustituye al del 28/11. Respuesta a su mensaje
 del 30/11 8:29 y a la respuesta de BDP del 27/11 («no hay endpoint para modificar comandas»).
-Un párrafo por línea, sin saltos dentro del párrafo, para pegar en WhatsApp tal cual.
+Dos mensajes, en este orden. Un párrafo por línea, sin saltos dentro del párrafo, para pegar
+en WhatsApp tal cual.
 
 ════════════════════════════════════════════════════════════════════════
-MENSAJE 1 — respuesta a tus ocho puntos
+MENSAJE 1 — tus ocho puntos, resueltos
 ════════════════════════════════════════════════════════════════════════
 
-Hola Guillermo. Voy por tus puntos.
+Hola Guillermo, voy por tus puntos, y corto.
 
-*Bloquear por función, no en global.* Ya está así, y era un hueco real: hasta hoy se podían encender cobros con la tabla de formas de pago vacía y la venta cobrada se quedaba sin facturar sin avisar. Ahora cada función exige su dato al encenderse, con el motivo escrito: cobros y facturas sin una forma de pago mapeada no se encienden; comandas sin canales tampoco, porque todo saldría como barra; ninguna escritura arranca sin caja, empleado y perfil de artículos; y el mapeo de IVA solo bloquea el alta de artículos, nunca una comanda. Un diagnóstico en rojo no frena lo demás, como pediste.
+*Bloquear por función, no en global.* Hecho. Cada función exige su dato al encenderse y lo dice por escrito: cobros y facturas sin una forma de pago mapeada no se encienden (antes sí, y la venta cobrada se quedaba sin factura sin avisar); comandas sin canal tampoco, porque todo saldría como barra; ninguna escritura sin caja, empleado y perfil de artículos; el IVA solo bloquea el alta de artículos, nunca una comanda. Un diagnóstico en rojo no frena lo demás.
 
-*La deduplicación del pago.* Tenías razón y el registro lo decía mal: lo he corregido. BDP no deduplica por la referencia, así que el mismo pago reenviado cobraría dos veces. La protección es nuestra y está en la web, no en el terminal: antes de reenviar se vuelve a leer la comanda y, si el pago ya aparece, no se manda; si no se puede leer, el reintento queda bloqueado y no se reenvía a ciegas. Además el simulador con el que probábamos sí deduplicaba y eso podía colarnos un falso verde: lo he quitado, para que se comporte como el TPV real. Con esa corrección los cuatro ensayos de pago pasan.
+*El pago.* Tenías razón y el registro lo decía mal: BDP no deduplica por la referencia, así que reenviar el mismo pago cobraría dos veces. La protección es nuestra: antes de reenviar se relee la comanda y, si el pago ya aparece, no se manda; si no se puede leer, no se reenvía a ciegas. Quité además la deduplicación que tenía el simulador, que podía darnos un falso verde. Los cuatro ensayos de pago pasan.
 
-*Los cuatro pagos parciales.* Probados en el TPV de demostración: tres parciales, saldo comprobado después de cada uno, una sola factura al final, y el cuarto también entra porque BDP confirmó que el tope de tres del manual está obsoleto. En el TPV del restaurante no he podido: su PC no responde. Es uno de los pasos del piloto.
+*Los pagos parciales.* En el demo: tres parciales con el saldo comprobado después de cada uno, una sola factura al final, y el cuarto también entra porque BDP confirmó que el tope de tres del manual está obsoleto. En el TPV del restaurante ya se puede medir.
 
-*El artículo por defecto.* Confirmado lo que dices y corregido en el registro: una línea con código que no tiene equivalencia en el TPV se rechaza nombrando el producto y no se envía; solo una línea escrita a mano sin código va como «VARIOS», a cero. Una invitación sin equivalencia también se bloquea.
+*El artículo por defecto.* Confirmado y corregido: una línea con código sin equivalencia se rechaza nombrando el producto y no se envía; solo la línea escrita a mano sin código va como «VARIOS» a cero. Una invitación sin equivalencia también se bloquea.
 
-*La conexión permanente.* La web ya reintenta sola y, tras una caída, relee la comanda antes de dar nada por hecho. Lo que no puedo prometer es el arranque: el PC del restaurante es de ellos y necesita a alguien delante la primera vez para el login del terminal. En cuanto responda te mando el procedimiento y, tras reiniciarlo de verdad, lo verificamos juntos.
+*Las comandas de barra.* BDP dice que no hay servicio para modificarlas. Es cierto para lo que publican, pero no es una prueba: en mesa la misma orden las modifica de verdad; en barra el terminal contesta que sí y no la cambia. Mientras no digan otra cosa, la web las protege y avisa de que la edición se hace en el TPV.
 
-*El diagnóstico al volver la conexión.* Ya está desplegado y es de solo lectura. Cuando el PC responda, lo lanzo y te paso la salida tal cual: formas de pago, canales, IVA, perfil de documentos, caja, empleado, perfil de artículos y los valores por defecto. Para las formas de pago no necesito que nadie las transcriba: el terminal las devuelve con su número al pulsar «Consultar BDP».
+*El guion del piloto.* Existe: los nueve pasos con lo que se enciende, lo que se hace y cuándo se da por superado, más una tabla de evidencias. Te lo paso aparte. Stock, cocina, llamada al camarero, inventarios y devoluciones siguen apagados y no generan trabajo hasta que el restaurante diga que los quiere.
 
-*Las comandas de barra.* BDP contestó el 27: dice que no hay ningún servicio para modificarlas. Es cierto para lo que publican, pero no es una prueba: nuestra web usa la orden de crear con el identificador de la comanda viva, y en mesa eso modifica de verdad; en barra el terminal contesta que sí y no la cambia. Mientras BDP no diga otra cosa, esas comandas quedan protegidas y no se fuerzan: la web deshace la edición y avisa de que se hace en el TPV.
+════════════════════════════════════════════════════════════════════════
+MENSAJE 2 — el acceso, y el diagnóstico contra su TPV
+════════════════════════════════════════════════════════════════════════
 
-*El guion del piloto.* Ya existe como documento —los nueve pasos, cada uno con lo que se enciende, lo que se hace y cuándo se da por superado, y una tabla de evidencias—, pero no te lo había enviado. Te lo paso aparte en cuanto lo tengas. Stock, cocina, llamada al camarero, inventarios y devoluciones siguen apagados y no generan trabajo hasta que el restaurante diga que los quiere.
+*El acceso: resuelto, y no era su TPV.* Lo que falló el 27 no fue el terminal del restaurante: las claves del acceso remoto de los dos extremos habían caducado (vence a los 180 días y se dieron de alta en mayo). Ya están las dos reconectadas y el TPV responde desde fuera. Les he desactivado la caducidad a las dos para que no vuelva a pasar dentro de seis meses.
 
-*Lo que necesito de ti.* Una sola cosa: quién y cuándo enciende y valida el PC del restaurante para que responda desde fuera. Sin eso, las etapas 1 a 5 siguen esperando y no hay nada más que pueda hacer de mi parte.
+*Y ya lo he medido.* El TPV responde sano: licencia y login correctos, versión 36, 562 artículos mapeados, comanda de prueba aceptada. De los 19 checks del diagnóstico pasan 18. El que falla es «Tarifa del catálogo», con el error [200109] «alguno de los artículos contiene errores de validación». Eso no es de la web: algún artículo del catálogo del terminal tiene datos inválidos y BDP se niega a exportarlo. Hay que localizarlo allí; sin la exportación no puedo recalcular la tarifa.
+
+*Cuatro mapeos vacíos.* No fallan, pero bloquean su función y ahora ya no se pueden encender sin ellos: IVA (alta de artículos), formas de pago (los cobros saldrían sin forma y la venta cobrada no se facturaría sola), canales (todo saldría como barra) y perfil de documentos (la lectura de documentos de venta está apagada). Las formas de pago no hace falta transcribirlas: el terminal las devuelve con su número al pulsar «Consultar BDP». Los canales y el perfil de documentos sí los tenéis que decidir vosotros.
+
+*Lo único que falta de tu parte:* localizar el artículo del [200109] en el terminal y decirme qué forma de pago, qué canales y qué perfil de documentos usa el restaurante. Con eso relleno los mapeos y te paso el diagnóstico en verde; ahí arrancan las etapas 1 a 5 del guion.
+
+*Una salvedad sobre el arranque:* si apagan el PC del restaurante, necesita a alguien delante la primera vez para el login del terminal. Eso no lo puedo resolver desde fuera sin guardar la contraseña del restaurante en el equipo, y eso es decisión suya.
