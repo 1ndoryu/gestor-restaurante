@@ -9,6 +9,8 @@ mod checks;
 mod configuracion;
 mod ejecucion;
 mod payload;
+/* [28AA-6] Tarifa del catalogo y su medida sobre el perfil de items. */
+mod tarifa;
 #[cfg(test)]
 mod tests;
 

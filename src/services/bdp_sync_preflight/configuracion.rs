@@ -11,8 +11,8 @@ use super::{BdpSyncDryRunCheck, BdpSyncDryRunResponse, BdpSyncPreflightService};
 use crate::models::ConfiguracionRestaurante;
 use crate::services::bdp_weblink::BdpWeblinkClient;
 use crate::services::bdp_weblink_catalog::{
-    BdpExportArticlesRequest, BdpExportCustomersRequest, BdpExportDocumentsRequest,
-    BdpGetPosArticlesRequest, BDP_ARTICLE_LIST_KEYS,
+    BdpExportCustomersRequest, BdpExportDocumentsRequest, BdpGetPosArticlesRequest,
+    BDP_ARTICLE_LIST_KEYS,
 };
 
 /// Paginas del perfil que se recorren buscando los IVA configurados. BDP
@@ -37,7 +37,7 @@ impl BdpSyncPreflightService {
         Self::check_documentos_perfil(config, client, response).await;
         Self::check_default_customer(config, client, response).await;
         Self::check_default_article(config, client, response).await;
-        Self::check_catalog_price_type(config, client, response).await;
+        super::tarifa::check_catalog_price_type(config, client, response).await;
     }
 
     /// [21AB-3] Articulo por defecto: es el que viaja en las lineas que no
@@ -371,79 +371,6 @@ impl BdpSyncPreflightService {
         response.checks.push(check);
     }
 
-    /// [21AB-4] Tarifa del catalogo (`TypePrice` 1-5 de `ExportArticles`). Se
-    /// comprueba que la tarifa configurada devuelve precios de verdad: una
-    /// tarifa sin precios deja el catalogo vacio sin dar error.
-    pub(super) async fn check_catalog_price_type(
-        config: &ConfiguracionRestaurante,
-        client: &BdpWeblinkClient<'_>,
-        response: &mut BdpSyncDryRunResponse,
-    ) {
-        const ENDPOINT: &str = "/API/Articles/Export";
-        let tarifa = config.bdp_catalog_price_type;
-        if !(1..=5).contains(&tarifa) {
-            response.checks.push(BdpSyncDryRunCheck::error(
-                "Tarifa del catalogo",
-                "bdp_catalog_price_type",
-                format!("TypePrice={tarifa}: BDP solo admite tarifas de 1 a 5"),
-            ));
-            return;
-        }
-
-        let check = match client
-            .export_articles(&BdpExportArticlesRequest::all_web_articles(tarifa))
-            .await
-        {
-            Ok(valor) => {
-                let articulos: Vec<Value> = value_array(&valor, BDP_ARTICLE_LIST_KEYS)
-                    .cloned()
-                    .unwrap_or_default();
-                /* `ExportArticles` devuelve la tarifa pedida en `Price`; las
-                 * variantes `Price1..Price5` se aceptan por si otra version las
-                 * manda con sufijo. Lo que importa es que haya precio > 0: una
-                 * tarifa vacia deja el catalogo sin precios y sin error. */
-                let campo = format!("Price{tarifa}");
-                let campos = ["Price", "Price1", campo.as_str()];
-                let con_precio = articulos
-                    .iter()
-                    .filter(|articulo| {
-                        number_f64(articulo, &campos).is_some_and(|precio| precio > 0.0)
-                    })
-                    .count();
-                if articulos.is_empty() {
-                    BdpSyncDryRunCheck::error(
-                        "Tarifa del catalogo",
-                        ENDPOINT,
-                        "La exportacion no devolvio articulos: el TPV no tiene articulos web",
-                    )
-                } else if con_precio == 0 {
-                    BdpSyncDryRunCheck::error(
-                        "Tarifa del catalogo",
-                        ENDPOINT,
-                        format!(
-                            "Ninguno de los {} articulos exportados trae precio: la tarifa {tarifa} no esta configurada",
-                            articulos.len()
-                        ),
-                    )
-                } else {
-                    BdpSyncDryRunCheck::ok(
-                        "Tarifa del catalogo",
-                        ENDPOINT,
-                        format!("{con_precio} articulos con precio en la tarifa {tarifa}"),
-                        Some(con_precio),
-                        Some(format!("tarifa {tarifa}")),
-                    )
-                }
-            }
-            Err(error) => BdpSyncDryRunCheck::error(
-                "Tarifa del catalogo",
-                ENDPOINT,
-                format!("No se pudo exportar el catalogo: {error}"),
-            ),
-        };
-        response.checks.push(check);
-    }
-
     /// Pares (`TAVCode`, `TAVPer`) de los articulos del perfil y cuantos se leyeron.
     /// Se para en la primera pagina corta, cuando se agotan las paginas o en
     /// cuanto aparecen todos los pares esperados: paginar de mas solo cuesta
@@ -504,6 +431,7 @@ mod tests {
     use wiremock::{Mock, MockServer, ResponseTemplate};
 
     use super::*;
+    use crate::services::bdp_sync_preflight::tarifa;
 
     /* [21AB-4] Cada check se prueba con su caso positivo y su caso negativo:
      * un codigo escrito en la configuracion solo vale si el TPV lo devuelve. */
@@ -774,14 +702,14 @@ mod tests {
         let client = BdpWeblinkClient::new(&config);
 
         let mut response = BdpSyncDryRunResponse::new(true);
-        BdpSyncPreflightService::check_catalog_price_type(&config, &client, &mut response).await;
+        tarifa::check_catalog_price_type(&config, &client, &mut response).await;
         assert!(response.checks.last().unwrap().ok, "{:?}", response.checks);
 
         let mut otro = config.clone();
         otro.bdp_catalog_price_type = 9;
         let client = BdpWeblinkClient::new(&otro);
         let mut response = BdpSyncDryRunResponse::new(true);
-        BdpSyncPreflightService::check_catalog_price_type(&otro, &client, &mut response).await;
+        tarifa::check_catalog_price_type(&otro, &client, &mut response).await;
         let check = response.checks.last().unwrap();
         assert!(!check.ok);
         assert!(check.mensaje.contains("1 a 5"), "{}", check.mensaje);
@@ -847,7 +775,7 @@ mod tests {
         let client = BdpWeblinkClient::new(&config);
         let mut response = BdpSyncDryRunResponse::new(true);
 
-        BdpSyncPreflightService::check_catalog_price_type(&config, &client, &mut response).await;
+        tarifa::check_catalog_price_type(&config, &client, &mut response).await;
         let check = response.checks.last().unwrap();
         assert!(!check.ok);
         assert!(
