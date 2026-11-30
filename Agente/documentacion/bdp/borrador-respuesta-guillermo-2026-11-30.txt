@@ -13,7 +13,7 @@ Hola Guillermo, voy por tus puntos, en tu orden y corto.
 
 *2. Pagos duplicados.* Confirmado y corregido: BDP no deduplica por la referencia, así que reenviar el mismo pago cobraría dos veces. La protección es nuestra: antes de reenviar se relee la comanda y, si el pago ya aparece, no se manda; si no se puede leer, no se reenvía a ciegas. Quité además la deduplicación que tenía el simulador, que podía darnos un falso verde, y la frase del registro está cambiada.
 
-*3. Más de tres pagos.* Tienes razón en el orden y no lo he llevado al restaurante. Lo que hay probado hoy en el demo son tres parciales con el saldo comprobado tras cada uno y una sola factura al final; el cuarto no se ha enviado a ningún terminal. Lo mido ahora en el demo, con el saldo tras cada pago y comprobando el ticket único, y te digo el resultado antes de tocar el restaurante.
+*3. Más de tres pagos.* Tienes razón en el orden y no lo he llevado al restaurante. Ya está medido en el demo: una comanda de 9,09 cobrada con cuatro parciales de 2,50, 2,50, 2,50 y 1,59; tras cada uno el terminal daba el pendiente correcto (6,59, 4,09, 1,59 y cero) y al final salió un solo ticket con los cuatro pagos dentro. Los cuatro los acepta el TPV sin protestar. En el restaurante lo pruebo en el paso 7 del guion, pero lo que dependía de BDP ya está respondido.
 
 *4. Artículo predeterminado.* El código ya funciona así y la frase del registro está corregida: una línea con código y sin equivalencia se bloquea nombrando el producto, no se envía; solo la línea escrita a mano sin código puede ir como «VARIOS» a cero. Una invitación sin equivalencia también se bloquea.
 
