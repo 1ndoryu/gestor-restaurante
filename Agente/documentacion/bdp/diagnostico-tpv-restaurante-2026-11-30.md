@@ -32,7 +32,7 @@ version          36 / aplicación 01
 mensaje          BDP WebLink REST API conectado correctamente
 ```
 
-## Los checks no son seis: son 19, y pasa 18
+## Los checks no son seis: son 19, y pasaban 18 (antes del arreglo)
 
 | Check | Resultado en el restaurante |
 |---|---|
@@ -45,7 +45,7 @@ mensaje          BDP WebLink REST API conectado correctamente
 | Formas de pago del POS (lectura) | responde |
 | Departamentos y artículos del perfil | responden |
 | CreateOrder OnlyCheck | el destino acepta `OnlyCheck` |
-| **Tarifa del catálogo** | **FALLA: `[200109]` «alguno de los artículos contiene errores de validación»** |
+| **Tarifa del catálogo** | **verde con aviso** desde el deploy de `2f160cf`: 552 de 556 artículos del perfil con precio en la tarifa 1, y el `[200109]` dentro del mensaje (ver abajo) |
 
 Los cinco vacíos **no fallan**, pero bloquean su función (y ahora los bloquea también
 `28AA-5` al encenderla):
@@ -62,11 +62,24 @@ Los cinco vacíos **no fallan**, pero bloquean su función (y ahora los bloquea 
 activar escrituras reales». `escritura_real: false`: la comanda de prueba viajó con
 `OnlyCheck`.
 
+## Segunda medida (30/11, tras desplegar `2f160cf`)
+
+El mismo dry-run, con el arreglo del `[200109]` ya en producción: **19 de 19 en verde** y
+`listo_para_sincronizar: true`. El check de tarifa pasa a verde y conserva el aviso: «552 de
+556 artículos del perfil con precio en la tarifa 1. ExportArticles falla con [200109] por
+artículos inválidos del catálogo web en el terminal; eso no bloquea comandas ni precios».
+
+Los cuatro vacíos (IVA, tenders, order types, perfil de documentos) siguen avisando dentro de
+su check en verde: no fallan, pero bloquearían su función si se encendiera sin ellos, y
+`28AA-5` ya lo impide.
+
 ## Lo que queda abierto, y de quién es
 
 1. **`[200109]` en la exportación del catálogo.** Es un dato del TPV, no de la web: BDP
    rechaza la exportación porque algún artículo de su catálogo tiene errores de validación.
-   Hay que localizarlo en el terminal. Sin la exportación no se puede recalcular la tarifa.
+   Hay que localizarlo en el terminal. Ya no bloquea el diagnóstico ni las comandas ni los
+   precios —la tarifa se mide sobre el perfil de items—, pero mientras siga ahí no se puede
+   exportar el catálogo completo ni recalcular la tarifa desde él.
 2. **Los cinco mapeos.** Se rellenan con «Consultar BDP» una vez decidido qué forma de pago,
    qué canal y qué perfil de documentos usa cada cosa.
 3. **La comanda `OnlyCheck`**: el check avisa de que el destino la aceptó, pero eso no prueba

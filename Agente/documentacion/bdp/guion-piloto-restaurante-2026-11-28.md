@@ -22,7 +22,7 @@ Reglas que valen para todos los pasos:
 
 | # | Paso | Qué se enciende | Qué se hace | Se supera si |
 |---|---|---|---|---|
-| 1 | Diagnóstico del restaurante | nada (solo lectura) | `GET /api/configuracion/bdp/sync-dry-run` contra el TPV del restaurante (19 checks; `/diagnostico` solo da health/login/licencia) | Los 19 en verde y la salida archivada; los cuatro mapeos vacíos ya impiden encender las etapas que los exigen (`28AA-5`) |
+| 1 | Diagnóstico del restaurante | nada (solo lectura) | `GET /api/configuracion/bdp/sync-dry-run` contra el TPV del restaurante (19 checks; `/diagnostico` solo da health/login/licencia) | Los 19 en verde y la salida archivada; los cuatro mapeos vacíos ya impiden encender las etapas que los exigen (`28AA-5`). **Dado por superado el 30/11**: 19 de 19 con `listo_para_sincronizar: true` tras desplegar `2f160cf` |
 | 2 | Lectura completa de un servicio | solo `lectura` | Comparar artículos, clientes, comandas conocidas y documentos durante un servicio entero | Web y TPV dan el mismo dato en todo lo comparado |
 | 3 | Comanda autorizada manualmente | `comandas` | Crear una comanda de mesa desde la web y anularla | Aparece en el TPV con el mismo identificador, líneas y total; la anulación también llega |
 | 4 | Modificación de esa comanda | `comandas` + `modificaciones` | Añadir línea, cambiar unidades, cambiar comentario, retirar línea | Cada cambio se ve en el TPV y la web relee lo que el TPV tiene, no lo que ella creía |
