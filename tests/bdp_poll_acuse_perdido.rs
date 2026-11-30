@@ -344,6 +344,18 @@ async fn si_bdp_dice_que_no_la_tiene_se_reenvia_una_vez(pool: PgPool) {
         .expect("releer configuración");
 
     let venta_id = venta_con_acuse_perdido(&pool, user_id).await;
+    /* [M21-b] El reenvío espera a que el envío deje de ser reciente: aquí se
+     * retrasa la marca como si el acuse se hubiera perdido hace un rato. */
+    sqlx::query(
+        "UPDATE bdp_audit_log SET created_at = NOW() - INTERVAL '2 minutes', \
+                updated_at = NOW() - INTERVAL '2 minutes' \
+         WHERE user_id = $1 AND target_entity_id = $2 AND operacion = 'create_order'",
+    )
+    .bind(user_id)
+    .bind(venta_id)
+    .execute(&pool)
+    .await
+    .expect("envejecer la auditoría del acuse perdido");
     let recuperadas =
         BdpOrderPollerService::poll_pending(&pool, user_id, &config, &ServicioModoOperacion::new())
             .await

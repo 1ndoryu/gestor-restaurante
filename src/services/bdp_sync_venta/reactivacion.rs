@@ -65,8 +65,22 @@ impl BdpSyncService {
                     }
                 }
                 EstadoComanda::NoExiste => {
-                    /* BDP la tiene por inexistente: se cierra la auditoría y se
-                     * reenvía una vez. `is_update = false`: es una creación. */
+                    /* Se cierra la auditoría y se reenvía una vez. `is_update = false`:
+                     * es una creación.
+                     * [M21-b] El reenvío ciego duplicó comandas: el 30/11 la venta
+                     * 567aac4e acabó con dos CreateOrder confirmados (231 y 232) y el
+                     * ticket colgando de la fantasma. Aquí la respuesta de BDP no
+                     * prueba nada todavía: el turno del poller puede coincidir con un
+                     * CreateOrder en vuelo (tarda 1-3 s) y BDP aún no la tiene. Solo
+                     * se reenvía si la marca local es más vieja que el margen. */
+                    if !Self::reenvio_seguro(pool, &venta).await {
+                        info!(
+                            "[M21] Comanda inexistente en BDP para venta {}, pero su envío es \
+                             reciente: no se reenvía aún",
+                            venta.id
+                        );
+                        continue;
+                    }
                     if Self::liberar_auditoria_abierta(pool, user_id, venta.id).await {
                         info!(
                             "[M21] Comanda inexistente en BDP para venta {}: se reenvía una vez",
@@ -85,6 +99,34 @@ impl BdpSyncService {
             }
         }
         resueltas
+    }
+
+    /* [M21-b] Margen mínimo desde que arranca un `create_order` hasta que se
+     * permite reenviarlo si BDP dice que no la tiene. Medido el 30/11 contra el
+     * TPV demo: un `CreateOrder` tarda 1-3 s; el poller puede coincidir con él en
+     * vuelo y recibir «no existe» con la comanda a medio crear. El margen lo cubre
+     * con holgura y no frena el caso legítimo (respuesta perdida): ese reenvío
+     * llega en el turno siguiente o el de después, no en el mismo instante. */
+    pub(crate) const MARGEN_REENVIO: chrono::Duration = chrono::Duration::seconds(60);
+
+    /// `false` si el último `create_order` de la venta arrancó hace menos de
+    /// [`Self::MARGEN_REENVIO`]. Sin marca local se permite (no hay nada que
+    /// esperar). Si la consulta falla, también se permite: bloquea la ruta que
+    /// ya existe hoy y el guard de escritura sigue siendo el último filtro.
+    async fn reenvio_seguro(pool: &PgPool, venta: &crate::models::Venta) -> bool {
+        let creado = sqlx::query_scalar::<_, Option<chrono::DateTime<chrono::Utc>>>(
+            "SELECT MAX(created_at) FROM bdp_audit_log \
+             WHERE user_id = $1 AND target_entity_type = 'venta' AND target_entity_id = $2 \
+               AND operacion = 'create_order'",
+        )
+        .bind(venta.user_id)
+        .bind(venta.id)
+        .fetch_optional(pool)
+        .await;
+        match creado {
+            Ok(Some(Some(creado))) => chrono::Utc::now() - creado >= Self::MARGEN_REENVIO,
+            _ => true,
+        }
     }
 
     /// Cierra comanda, venta, auditoría y mapeo en una transacción, igual que
@@ -259,5 +301,94 @@ impl BdpSyncService {
                 false
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use sqlx::PgPool;
+    use uuid::Uuid;
+
+    /* [M21-b] El reenvío no puede adelantarse a un `create_order` en vuelo. Se
+     * prueba con la marca local, que es de donde sale la decisión: la respuesta
+     * de BDP a un GetOrder dentro de esa ventana no demuestra nada. */
+
+    async fn venta_de_prueba(pool: &PgPool) -> crate::models::Venta {
+        let user_id = Uuid::new_v4();
+        sqlx::query("INSERT INTO users (id, email, password_hash) VALUES ($1, $2, $3)")
+            .bind(user_id)
+            .bind(format!("m21b-{user_id}@example.com"))
+            .bind("argon2_hash_placeholder")
+            .execute(pool)
+            .await
+            .expect("usuario de prueba");
+        let id = Uuid::new_v4();
+        sqlx::query(
+            /* `ventas` no guarda `importe_total`: el total se calcula como base + IVA. */
+            "INSERT INTO ventas (id, user_id, fecha, iva_porcentaje, turno, canal, metodo_pago, \
+                                 importe_base, importe_iva) \
+             VALUES ($1, $2, CURRENT_DATE, 10, 'mediodia', 'barra', 'transferencia', 9.09, 0.91)",
+        )
+        .bind(id)
+        .bind(user_id)
+        .execute(pool)
+        .await
+        .expect("venta de prueba");
+        crate::repositories::VentaRepository::find_by_id(pool, id, user_id)
+            .await
+            .expect("leer venta")
+            .expect("venta creada")
+    }
+
+    async fn marcar_create_order(
+        pool: &PgPool,
+        venta: &crate::models::Venta,
+        hace: chrono::Duration,
+    ) {
+        sqlx::query(
+            "INSERT INTO bdp_audit_log (user_id, operacion, direccion, datos_enviados, \
+                                        resultado, target_entity_type, target_entity_id, \
+                                        created_at, updated_at) \
+             VALUES ($1, 'create_order', 'glory_to_bdp', '{}', 'pendiente', 'venta', $2, \
+                     NOW() - $3::interval, NOW() - $3::interval)",
+        )
+        .bind(venta.user_id)
+        .bind(venta.id)
+        .bind(format!("{} seconds", hace.num_seconds()))
+        .execute(pool)
+        .await
+        .expect("auditoría de prueba");
+    }
+
+    #[sqlx::test(migrations = "./migrations")]
+    async fn no_reenvia_un_create_order_recien_lanzado(pool: PgPool) {
+        let venta = venta_de_prueba(&pool).await;
+        marcar_create_order(&pool, &venta, chrono::Duration::seconds(5)).await;
+        assert!(
+            !BdpSyncService::reenvio_seguro(&pool, &venta).await,
+            "un envío de hace 5 s no puede reenviarse: BDP aún puede no tenerlo"
+        );
+    }
+
+    #[sqlx::test(migrations = "./migrations")]
+    async fn reenvia_cuando_la_marca_ya_es_vieja(pool: PgPool) {
+        let venta = venta_de_prueba(&pool).await;
+        marcar_create_order(
+            &pool,
+            &venta,
+            BdpSyncService::MARGEN_REENVIO + chrono::Duration::seconds(5),
+        )
+        .await;
+        assert!(
+            BdpSyncService::reenvio_seguro(&pool, &venta).await,
+            "pasado el margen, la respuesta perdida sí se reenvía"
+        );
+    }
+
+    #[sqlx::test(migrations = "./migrations")]
+    async fn sin_marca_local_no_bloquea_el_reenvio(pool: PgPool) {
+        let venta = venta_de_prueba(&pool).await;
+        assert!(BdpSyncService::reenvio_seguro(&pool, &venta).await);
     }
 }
