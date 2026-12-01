@@ -21,6 +21,9 @@ const CAMPOS_BDP = [
   'bdp_base_url', 'bdp_login', 'bdp_password', 'bdp_integrator_code', 'bdp_sync_enabled',
   'bdp_pos_id', 'bdp_employee_id', 'bdp_items_profile_id', 'bdp_default_article_code',
   'bdp_default_article_name', 'bdp_tender_map', 'bdp_order_type_map', 'bdp_default_customer_code',
+  /* [28AA-8] Sin este campo en la sección, la marca del piloto no encendía
+   * «sin guardar» y el cambio se perdía al salir de Configuración. */
+  'bdp_etiqueta_prueba',
   'bdp_poll_interval_secs', 'bdp_poll_enabled', 'bdp_auto_sync_customers', 'bdp_sync_mode',
   'bdp_backup_retention_days', 'bdp_auto_backup_before_write',
   'ff_bdp_auto_arm', 'ff_bdp_partial_payments', 'ff_bdp_cancel_order',

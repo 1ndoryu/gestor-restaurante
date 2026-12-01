@@ -14,6 +14,7 @@ mod bdp_lecturas;
 mod bdp_maestros;
 mod bdp_menu_local;
 mod bdp_permisos;
+mod bdp_piloto;
 mod bdp_purchase_note;
 mod bdp_push;
 mod bdp_stock_revision;
@@ -55,6 +56,8 @@ pub use bdp_avisos::{
     ListarQuery as ListarAvisosQuery, RespuestaAviso,
 };
 pub use bdp_push::{flush_manual, listar_pendientes as listar_pendientes_push, reintentar_fila};
+/* [28AA-8] Informe de las ventas del piloto — exposición para tests. */
+pub use bdp_piloto::{informe as informe_piloto, InformePiloto, InformeQuery};
 /* [208A-2/C5] Normalización standalone+sync (H5) — exposición para tests. */
 pub use configuracion::actualizar_configuracion;
 pub use ventas::anular_venta;

@@ -16,6 +16,7 @@ import type { EstadoConfiguracion } from '../hooks/useConfiguracion';
 import type { BdpDiagnosticoResponse } from '../api/generated/gestionRestauranteAPI.schemas';
 import { BotonModoAutomatico, ControlesTarjetaModo } from './config-bdp/ControlesModoBdp';
 import ConexionBdpCard from './config-bdp/ConexionBdpCard';
+import EtiquetaPruebaBdpCard from './config-bdp/EtiquetaPruebaBdpCard';
 import FormasPagoBdpCard from './config-bdp/FormasPagoBdpCard';
 import FuncionesBdpCard from './config-bdp/FuncionesBdpCard';
 import ParametrosEscrituraBdpCard from './config-bdp/ParametrosEscrituraBdpCard';
@@ -149,6 +150,9 @@ function ConfigBdp({ config, cambiarCampo }: ConfigBdpProps) {
 
     {/* [D24-m] Formas de pago reales del BDP frente al mapeo configurado. */}
     <FormasPagoBdpCard mapa={config.bdp_tender_map} />
+
+    {/* [28AA-8] Marca de las ventas de prueba del piloto. */}
+    <EtiquetaPruebaBdpCard config={config} cambiarCampo={cambiarCampo} />
 
     </>
   );

@@ -97,6 +97,10 @@ pub struct ConfiguracionRestaurante {
     pub bdp_default_customer_code: String,
     /* [F6.d] OrderEndType del CreateOrder: 0 = normal (facturable tras pagar), 1 = pendiente. */
     pub bdp_order_end_type: i32,
+    /* [28AA-8] Marca que encabeza el comentario de cada comanda enviada al TPV.
+     * Vacía = ninguna. Se usa en el piloto para que los tickets de prueba se
+     * distingan de los reales sin serie aparte ni rectificación posterior. */
+    pub bdp_etiqueta_prueba: String,
     /* [D18d] Enviar BillingDetails (datos fiscales del cliente) en InvoiceOrder. */
     pub bdp_billing_details: bool,
     /* [D25] Permite Overwrite=true en CreateCustomer para clientes ya vinculados. Solo BDP local. */
@@ -252,6 +256,9 @@ pub struct ActualizarConfiguracionRequest {
     /* [F6.d] OrderEndType del CreateOrder: 0 o 1. */
     #[validate(range(min = 0, max = 1))]
     pub bdp_order_end_type: Option<i32>,
+    /* [28AA-8] Etiqueta del piloto; vacía la borra. `None` no la toca. */
+    #[validate(length(max = 80))]
+    pub bdp_etiqueta_prueba: Option<String>,
     /* [D18d] Activa BillingDetails en InvoiceOrder. */
     pub bdp_billing_details: Option<bool>,
     /* [D25] Activa Overwrite=true en CreateCustomer (solo BDP local). */

@@ -273,6 +273,7 @@ async fn test_configuracion_actualizar_haddock_fields(pool: PgPool) {
         bdp_clientes_auto_segundos: None,
         bdp_plano_auto_segundos: None,
         bdp_departamentos_auto_segundos: None,
+        bdp_etiqueta_prueba: None,
         google_review_url: None,
         telefono_restaurante: None,
         url_reservas: None,

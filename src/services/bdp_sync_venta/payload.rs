@@ -248,6 +248,16 @@ impl BdpSyncService {
             _ => (order_ctx.order_type, 0, 0),
         };
 
+        /* [28AA-8] Marca del piloto delante del comentario del pedido: es lo que
+         * el ticket imprime arriba y lo que distingue una prueba de una venta
+         * real. Vacía en producción, y entonces el comentario queda como siempre. */
+        let etiqueta = config.bdp_etiqueta_prueba.trim();
+        let comentario = if etiqueta.is_empty() {
+            format!("Glory venta {}", venta.id)
+        } else {
+            format!("{etiqueta} — Glory venta {}", venta.id)
+        };
+
         /* [F3.1-3.3] Construir order JSON con campos opcionales */
         let mut order = json!({
             "MarketplaceOrderId": &marketplace_order_id[..15.min(marketplace_order_id.len())],
@@ -266,7 +276,7 @@ impl BdpSyncService {
             "ExecutionTime": now,
             "Status": 0,
             "AlreadyInvoiced": false,
-            "Comments": format!("Glory venta {}", venta.id)
+            "Comments": comentario
         });
         /* [F3.2] TenderId — mapeo de método de pago */
         if let Some(tender_id) = order_ctx.tender_id {
@@ -349,6 +359,74 @@ mod tests {
             serde_json::json!([{"Id": 0, "Name": "SIN HIELO", "Units": 1}])
         );
         assert_eq!(items[1]["Comments"], serde_json::json!([]));
+    }
+
+    /* [28AA-8] La marca del piloto encabeza el comentario del pedido; vacía, el
+     * comentario queda como siempre para que producción no cambie. */
+    #[test]
+    fn la_etiqueta_de_prueba_encabeza_el_comentario() {
+        use chrono::NaiveDate;
+        let venta = Venta {
+            id: Uuid::nil(),
+            user_id: Uuid::nil(),
+            fecha: NaiveDate::from_ymd_opt(2026, 12, 1).unwrap(),
+            comensales: None,
+            descripcion: String::new(),
+            iva_porcentaje: Decimal::ZERO,
+            turno: "noche".into(),
+            canal: "comedor".into(),
+            metodo_pago: "efectivo".into(),
+            importe_base: Decimal::ONE,
+            importe_iva: Decimal::ZERO,
+            reserva_id: None,
+            cliente_id: None,
+            created_at: Utc::now(),
+            updated_at: Utc::now(),
+            haddock_synced: false,
+            haddock_synced_at: None,
+            haddock_sync_error: None,
+            bdp_synced: false,
+            bdp_synced_at: None,
+            bdp_sync_error: None,
+            bdp_order_id: None,
+            bdp_order_status: None,
+            bdp_invoiced: false,
+            anulada: false,
+            anulada_at: None,
+            anulacion_motivo: None,
+            anulacion_usuario: None,
+            facturada_local: false,
+            factura_numero: None,
+            factura_fecha: None,
+            propina: Decimal::ZERO,
+            num_mesa: None,
+            num_salon: None,
+            mesa_id: None,
+        };
+        let order_ctx = OrderContext {
+            tender_id: None,
+            order_type: 0,
+            customer_code: None,
+            customer_name: None,
+            customer_phone: None,
+        };
+
+        let mut config = ConfiguracionRestaurante::default();
+        let sin_marca = BdpSyncService::json_pedido(&config, &venta, &order_ctx, &[], 1.0, false);
+        assert_eq!(
+            sin_marca["Comments"],
+            serde_json::json!(format!("Glory venta {}", venta.id))
+        );
+
+        config.bdp_etiqueta_prueba = "  PRUEBA INTEGRACIÓN WEB–BDP – NO ES VENTA REAL  ".into();
+        let con_marca = BdpSyncService::json_pedido(&config, &venta, &order_ctx, &[], 1.0, false);
+        assert_eq!(
+            con_marca["Comments"],
+            serde_json::json!(format!(
+                "PRUEBA INTEGRACIÓN WEB–BDP – NO ES VENTA REAL — Glory venta {}",
+                venta.id
+            ))
+        );
     }
 
     /* [21AB-5] La etapa `descuentos` apagada solo corta lo que de verdad lleva

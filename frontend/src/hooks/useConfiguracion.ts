@@ -95,6 +95,9 @@ export function useConfiguracion() {
       bdp_tender_map: mapaNumerico(config.bdp_tender_map),
       bdp_order_type_map: mapaNumerico(config.bdp_order_type_map),
       bdp_default_customer_code: config.bdp_default_customer_code || undefined,
+      /* [28AA-8] Vacío se envía tal cual: es como se borra la marca al terminar
+       * el piloto, y `undefined` la dejaría puesta. */
+      bdp_etiqueta_prueba: config.bdp_etiqueta_prueba.trim(),
       bdp_poll_interval_secs: config.bdp_poll_interval_secs,
       bdp_poll_enabled: config.bdp_poll_enabled,
       bdp_auto_sync_customers: config.bdp_auto_sync_customers,

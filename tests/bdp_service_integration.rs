@@ -225,6 +225,7 @@ async fn seed_config(pool: &PgPool, user_id: Uuid) -> ConfiguracionRestaurante {
         bdp_plano_auto_segundos: 0,
         bdp_plano_ultima_lectura: None,
         bdp_departamentos_auto_segundos: 0,
+        bdp_etiqueta_prueba: String::new(),
         bdp_departamentos_ultima_lectura: None,
         bdp_default_article_code: "1001".into(),
         bdp_default_article_name: "Servicio".into(),

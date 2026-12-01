@@ -60,7 +60,8 @@ const UPDATE_CONFIG_SQL: &str = "UPDATE configuracion_restaurante SET \
     bdp_maestros_auto_segundos = COALESCE($68, bdp_maestros_auto_segundos), \
     bdp_clientes_auto_segundos = COALESCE($69, bdp_clientes_auto_segundos), \
     bdp_plano_auto_segundos = COALESCE($70, bdp_plano_auto_segundos), \
-    bdp_departamentos_auto_segundos = COALESCE($71, bdp_departamentos_auto_segundos), updated_at = NOW() \
+    bdp_departamentos_auto_segundos = COALESCE($71, bdp_departamentos_auto_segundos), \
+    bdp_etiqueta_prueba = COALESCE($72, bdp_etiqueta_prueba), updated_at = NOW() \
     WHERE user_id = $1 RETURNING *";
 
 pub struct ConfiguracionRepository;
@@ -180,6 +181,9 @@ impl ConfiguracionRepository {
             .bind(req.bdp_clientes_auto_segundos)
             .bind(req.bdp_plano_auto_segundos)
             .bind(req.bdp_departamentos_auto_segundos)
+            /* [28AA-8] Se guarda sin espacios de sobra: la marca va delante del
+             * comentario y un hueco de más se imprime en el ticket. */
+            .bind(req.bdp_etiqueta_prueba.as_deref().map(str::trim))
             .fetch_one(pool)
             .await
     }

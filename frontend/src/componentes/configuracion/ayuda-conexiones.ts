@@ -12,6 +12,7 @@ export type IdAyudaConexiones =
   | 'bdp-funciones'
   | 'bdp-formas-pago'
   | 'bdp-documentos'
+  | 'bdp-etiqueta-prueba'
   | 'bdp-operaciones-no-api'
   | 'marketing-smtp'
   | 'marketing-twilio'
@@ -108,6 +109,21 @@ export const AYUDA: Record<IdAyudaConexiones, AyudaDeTarjeta> = {
         titulo: 'Documentos de venta del BDP',
         queHace: 'Elige cada cuánto y con qué perfil de exportación se leen las facturas y tickets del TPV.',
         detalle: 'Esta lectura no escribe nada en el BDP. El perfil lo deja configurado el instalador del TPV.',
+      },
+    ],
+  },
+  'bdp-etiqueta-prueba': {
+    intro: 'La marca que distingue los tickets de las pruebas de los de venta real.',
+    bloques: [
+      {
+        titulo: 'Cómo llega al ticket',
+        queHace: 'Escribe el texto delante del comentario de cada comanda que se envía al TPV.',
+        detalle: 'El terminal imprime el comentario del pedido en el ticket, así que la marca sale impresa arriba. Una vez enviada la comanda, la marca no se puede cambiar: quitarla solo afecta a las siguientes.',
+      },
+      {
+        titulo: 'Cuándo se pone',
+        queHace: 'Solo durante el piloto, en la noche acordada con BDP.',
+        detalle: 'Puesta, la llevan todas las comandas, también las ventas reales; se borra al terminar. Con el campo vacío no se añade nada al comentario.',
       },
     ],
   },

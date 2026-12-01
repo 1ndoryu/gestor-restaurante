@@ -22,6 +22,8 @@ export type CuerpoConfiguracionLocal = ActualizarConfiguracionRequest & {
   bdp_clientes_auto_segundos?: number;
   bdp_plano_auto_segundos?: number;
   bdp_departamentos_auto_segundos?: number;
+  /** [28AA-8] Marca de las ventas de prueba del piloto; vacía la borra. */
+  bdp_etiqueta_prueba?: string;
 };
 
 export interface EstadoConfiguracion {
@@ -56,6 +58,8 @@ export interface EstadoConfiguracion {
   bdp_tender_map: string;
   bdp_order_type_map: string;
   bdp_default_customer_code: string;
+  /** [28AA-8] Marca que encabeza el comentario de cada comanda; vacía = ninguna. */
+  bdp_etiqueta_prueba: string;
   bdp_poll_interval_secs: number;
   bdp_poll_enabled: boolean;
   bdp_auto_sync_customers: boolean;
@@ -131,6 +135,7 @@ export const DEFAULTS: EstadoConfiguracion = {
   bdp_tender_map: '{}',
   bdp_order_type_map: '{}',
   bdp_default_customer_code: '',
+  bdp_etiqueta_prueba: '',
   bdp_poll_interval_secs: 60,
   bdp_poll_enabled: false,
   bdp_auto_sync_customers: false,

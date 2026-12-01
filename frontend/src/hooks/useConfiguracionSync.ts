@@ -55,6 +55,7 @@ export function useConfiguracionSync(datos: ConfigServerData | undefined) {
         ? JSON.stringify(d.bdp_order_type_map, null, 2)
         : String(d.bdp_order_type_map ?? '{}'),
       bdp_default_customer_code: String(d.bdp_default_customer_code ?? ''),
+      bdp_etiqueta_prueba: String(d.bdp_etiqueta_prueba ?? ''),
       bdp_poll_interval_secs: Number(d.bdp_poll_interval_secs ?? 60),
       bdp_poll_enabled: Boolean(d.bdp_poll_enabled ?? false),
       bdp_auto_sync_customers: Boolean(d.bdp_auto_sync_customers ?? false),

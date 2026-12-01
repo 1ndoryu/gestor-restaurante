@@ -274,6 +274,7 @@ mod tests {
             bdp_plano_auto_segundos: 0,
             bdp_plano_ultima_lectura: None,
             bdp_departamentos_auto_segundos: 0,
+            bdp_etiqueta_prueba: String::new(),
             bdp_departamentos_ultima_lectura: None,
             bdp_default_article_code: "GLORY".to_string(),
             bdp_default_article_name: "Servicio Glory".to_string(),
