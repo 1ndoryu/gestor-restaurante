@@ -62,8 +62,8 @@ están superados.
 
 ### El reinicio de Windows del paso 8
 
-Se asume que la cuenta de Windows no tiene contraseña: el equipo entra solo al arrancar y la
-tarea del terminal lo levanta. El reinicio se hace al final de la noche, sin nadie en el
+Se asume, sin comprobarlo, que la cuenta de Windows no tiene contraseña: en ese caso el equipo
+entra solo al arrancar y la tarea del terminal lo levanta. El reinicio se hace al final de la noche, sin nadie en el
 restaurante.
 
 ## Los tickets de prueba
