@@ -62,27 +62,15 @@ están superados.
 
 ### El reinicio de Windows del paso 8
 
-El PC no tiene contraseña de Windows. Lo que no vuelve solo tras el reinicio es la **sesión**:
-Tailscale instala un servicio que arranca con Windows y se conecta sin nadie, pero la tarea
-`bdp-tpv-arranque` corre **al iniciar sesión**, y en el demo su `TpvNet` abrió pidiendo la clave de
-usuario del TPV (`arranque-tpv-demo-2026-11-28.md:66-71`; medido sobre el demo, no sobre el
-terminal del restaurante). Si nadie inicia sesión, el PC vuelve encendido y conectado pero sin
-terminal, y desde fuera no se abre una sesión de escritorio que no existe. Para el paso 8 hay tres
-cosas que solo se saben allí: si Tailscale está como servicio en arranque automático, si la tarea
-del TPV llega a lanzar el terminal sin sesión, y si el terminal del restaurante pide clave o entra
-con el campo vacío.
+Va como última acción de la noche. Lo que el reinicio puede probar desde fuera es lo que vuelve
+**sin sesión iniciada**: que el PC reaparezca en Tailscale (si no reaparece, Tailscale no está como
+servicio y eso es el hallazgo) y que la lectura sigue viva. Esa parte se comprueba esa misma noche.
 
-Se hace en dos tiempos y no bloquea nada:
-
-1. **Durante la noche**, reinicio real de Windows y comprobación de lo que vuelve solo —los
-   servicios reales de Tailscale (`Tailscale` y `TailscaleUpdater`) y el resto de la cadena—.
-2. **A la mañana siguiente**, cuando alguien abra la sesión en el restaurante, se comprueba que
-   Tailscale y el terminal vuelven solos al iniciar sesión y que la lectura sigue viva. Si no
-   vuelven, es un hallazgo del piloto y se anota.
-
-Automatizar la entrada a Windows guarda la clave de esa máquina en el registro: lo decide el
-restaurante, no nosotros. Si el arranque sin sesión resulta ser un problema en el restaurante, la
-solución no es una clave en el registro, sino pedirle a BDP que el terminal arranque como servicio.
+El terminal no se puede probar con esto: se abre dentro de una sesión de Windows, y si a la mañana
+alguien inicia sesión y lo abre, eso no demuestra que vuelva solo. Queda como requisito conocido
+—el terminal se abre a mano al iniciar sesión—; automatizarlo exige guardar una clave de la máquina
+en el registro, y eso lo decide el restaurante, no nosotros. Si se quiere quitar, la vía correcta es
+que BDP haga que el terminal arranque como servicio.
 
 ## Los tickets de prueba
 
