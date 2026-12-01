@@ -2,7 +2,7 @@ Hola Guillermo:
 
 Los seis puntos me parecen bien, los damos por buenos. Al guion le hacemos estos cambios: el paso 3 queda crear → modificar → conflicto web/TPV → anular, con una comanda aparte solo para la anulación; el paso 2 pasa a ser una fase previa de solo lectura durante un servicio normal, sin nadie pendiente, y al día siguiente comparamos los datos; y el reinicio real de Windows entra en la prueba de caída y recuperación, comprobando que la conexión y la lectura vuelven solas, sin reinstalar ni renovar claves. El terminal se mira al inicio del servicio siguiente.
 
-Configuración: antes de activar escrituras estarán puestas y validadas las formas de pago reales y los canales de mesa y barra. El perfil de documentos lo miramos en su BDP; si no hay uno real que sirva, te lo decimos para pedírselo a Adrián.
+Sobre la configuración: las formas de pago y los canales de mesa y barra quedan puestos y validados antes de activar escrituras, y el IVA solo se exige para dar de alta artículos, como dices; el cliente predeterminado no lo usamos. El perfil de exportación de documentos lo miramos en su BDP; si no hay uno real que sirva, te lo decimos para pedírselo a Adrián.
 
 Tickets: ya está hecho. Cada comanda de prueba sale con «PRUEBA INTEGRACIÓN WEB–BDP – NO ES VENTA REAL» delante y al terminar te entregamos la lista con número de comanda, ticket, importe y forma de pago.
 
