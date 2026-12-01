@@ -7,19 +7,19 @@ en WhatsApp tal cual.
 MENSAJE 1 — tus ocho puntos
 ════════════════════════════════════════════════════════════════════════
 
-Hola Guillermo, voy por tus puntos, en tu orden y corto.
+Hola Guillermo, voy por tus puntos, en tu orden.
 
 *1. Bloquear por función.* Hecho. Cada función exige su dato al encenderse y lo dice por escrito: cobros y tickets sin una forma de pago mapeada no se encienden (antes sí, y la venta cobrada se quedaba sin factura sin avisar); comandas sin canal tampoco, porque todo saldría como barra; ninguna escritura sin terminal, empleado y perfil de artículos; el IVA solo bloquea el alta de artículos, nunca una comanda. Un aviso rojo no frena lo demás.
 
 *2. Pagos duplicados.* Confirmado y corregido: BDP no deduplica por la referencia, así que reenviar el mismo pago cobraría dos veces. La protección es nuestra: antes de reenviar se relee la comanda y, si el pago ya aparece, no se manda; si no se puede leer, no se reenvía a ciegas. Quité además la deduplicación que tenía el simulador, que podía darnos un falso verde, y la frase del registro está cambiada.
 
-*3. Más de tres pagos.* Tienes razón en el orden y no lo he llevado al restaurante. Ya está medido en el demo: una comanda de 9,09 cobrada con cuatro parciales de 2,50, 2,50, 2,50 y 1,59; tras cada uno el terminal daba el pendiente correcto (6,59, 4,09, 1,59 y cero) y al final salió un solo ticket con los cuatro pagos dentro. Los cuatro los acepta el TPV sin protestar. En el restaurante lo pruebo en el paso 7 del guion, pero lo que dependía de BDP ya está respondido.
+*3. Más de tres pagos.* Ya está medido en el demo: una comanda de 9,09 cobrada con cuatro parciales de 2,50, 2,50, 2,50 y 1,59; tras cada uno el terminal daba el pendiente correcto (6,59, 4,09, 1,59 y cero) y al final salió un solo ticket con los cuatro pagos dentro. Los cuatro los acepta el TPV sin protestar. En el restaurante lo pruebo en el paso 7 del guion, pero lo que dependía de BDP ya está respondido.
 
 *4. Artículo predeterminado.* El código ya funciona así y la frase del registro está corregida: una línea con código y sin equivalencia se bloquea nombrando el producto, no se envía; solo la línea escrita a mano sin código puede ir como «VARIOS» a cero. Una invitación sin equivalencia también se bloquea.
 
 *5. Conexión permanente.* La caducidad de los dos extremos está desactivada, así que no vuelve a pasar en seis meses. Lo que no puedo dar por hecho todavía es el arranque con Windows y la reconexión tras reiniciar: eso se comprueba con un reinicio real del PC del restaurante, y prefiero decírtelo antes que darlo por bueno. El mecanismo de arranque ya lo tenemos probado en la máquina del TPV de pruebas.
 
-*6. Configuración real y conciliación.* El diagnóstico del restaurante ya está hecho, solo lectura: diecinueve comprobaciones en verde, licencia y login correctos, versión 36, 562 artículos mapeados. De esa lista, los que el terminal publica los leo yo y los valido contra él —formas de pago, terminal, empleado y perfil de artículos—, y los canales siguen como te dije el 28: BDP no los publica, así que se confirman con una comanda real de cada canal. La modificación real hecha desde el TPV para aceptar su estado desde la web es la única prueba que sigue sin evidencia, ni siquiera del demo: la hago en el demo antes del piloto y es el paso 5 del guion.
+*6. Configuración real y conciliación.* El diagnóstico del restaurante ya está hecho, solo lectura: diecinueve comprobaciones en verde, licencia y login correctos, versión 36, 562 artículos mapeados. De esa lista, los que el terminal publica los leo yo y los valido contra él —formas de pago, terminal, empleado y perfil de artículos—, y los canales siguen como te dije el 28: BDP no los publica, así que se confirman con una comanda real de cada canal. La modificación real hecha desde el TPV para aceptar su estado desde la web es la única prueba que sigue sin evidencia, ni siquiera del demo. Iba a hacerla en el demo antes del piloto, pero su licencia se ha vencido (te lo explico abajo) y ahora depende de que BDP la renueve; si no llega, se hace en el restaurante, dentro del paso 5 del guion.
 
 *7. Comandas de barra.* Como pediste, espero a BDP: les mandé el 28 el endpoint y el JSON de una comanda de barra con lo que devuelve y dónde está la duda. Siguen protegidas igual: la web no fuerza la edición y avisa de que se hace en el TPV.
 
@@ -40,3 +40,5 @@ MENSAJE 2 — el acceso, los mapeos y qué necesito de ti
 *Una cosa que localizáis allí.* El catálogo del terminal tiene algún artículo con datos inválidos: BDP se niega a exportarlo entero con el error [200109] «alguno de los artículos contiene errores de validación». Ya no bloquea nada —ni comandas ni precios, que se miden por otra vía—, pero mientras siga ahí no puedo exportar el catálogo completo. Hay que localizar el artículo en el terminal.
 
 *Una salvedad sobre el arranque:* si apagan el PC del restaurante, necesita a alguien delante la primera vez para el login del terminal. Eso no lo puedo resolver desde fuera sin guardar la contraseña del restaurante en el equipo, y eso es decisión suya.
+
+*La licencia de demostración se ha vencido.* Todo lo que he medido hasta el 30 se hizo en la instalación de demostración, y esa licencia tenía fecha límite el 9 de noviembre. Siguió funcionando porque el terminal llevaba desde entonces abierto; hoy, al reiniciar el ordenador, ha comprobado la licencia y arranca sin ella. No es un fallo de la conexión ni algo que yo pueda resolver: hace falta que BDP la renueve. Si la renuevan, completo en el demo lo que quedaba por medir antes del piloto; si no, esas pruebas pasan al restaurante y las hacemos allí el día que fijemos. De momento no cambia nada de lo que ya está medido.
