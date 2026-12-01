@@ -62,16 +62,9 @@ están superados.
 
 ### El reinicio de Windows del paso 8
 
-Va como última acción de la noche, sin nadie en el restaurante. La cuenta de Windows no tiene
-contraseña, así que lo esperable es que el equipo entre solo al arrancar y que la tarea
-`bdp-tpv-arranque` levante el terminal; lo único que puede pedir clave es el propio `TpvNet`, y eso
-solo se sabe allí.
-
-Se comprueba desde fuera, en este orden: que el PC reaparezca en Tailscale (si no reaparece,
-Tailscale no está como servicio y es un hallazgo), que la lectura sigue viva, y si el terminal
-responde en su puerto. Si el terminal no aparece, el reinicio deja de ser el último paso: se
-reinicia la cadena en caliente desde fuera (servicio de Tailscale, `TpvNet` y la sincronización) y
-el reinicio de Windows se repite cuando haya alguien en el restaurante para iniciar sesión.
+Se asume que la cuenta de Windows no tiene contraseña: el equipo entra solo al arrancar y la
+tarea del terminal lo levanta. El reinicio se hace al final de la noche, sin nadie en el
+restaurante.
 
 ## Los tickets de prueba
 
