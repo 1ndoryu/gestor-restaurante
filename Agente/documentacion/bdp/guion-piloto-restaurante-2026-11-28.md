@@ -30,7 +30,7 @@ Reglas que valen para todos los pasos:
 | 6 | Comandas nacidas en el TPV | las mismas dos | Crear una comanda en el TPV sin tocar la web | Entra sola en el ciclo siguiente, con líneas e importe, aunque la web no conocía su identificador |
 | 7 | Cobros | `pagos` (`facturas` solo si se prueba la factura) | Pago parcial, segundo, tercero y un cuarto; doble clic; después uno de cada forma de pago que dijo el propietario (efectivo, tarjeta, transferencia, plataforma de reparto, invitación) | El TPV admite más de tres pagos sucesivos; un doble clic no cobra dos veces; ninguna factura sale duplicada |
 | 8 | Caída y recuperación | las del paso en curso | Cortar brevemente el proceso de sincronización, luego WebLinkRestAPI, luego BDP.NET; y una pérdida de respuesta a mitad de cobro | La cola y los vínculos se recuperan sin duplicar comandas, cobros ni facturas; la web consulta antes de reintentar |
-| 9 | Invitación y barra | `comandas` | Una invitación en un ticket real con el interruptor encendido un momento; y modificar una comanda de barra | La invitación sale a 0,00 en el ticket; la modificación de barra se aplica o, si no, se documenta cómo se comporta el TPV del restaurante frente al demo |
+| 9 | Invitación y barra | `comandas` | Una invitación en un ticket real con el interruptor encendido un momento; y modificar una comanda de barra | La invitación sale a 0,00 en el ticket; la modificación de barra **no se aplica** —BDP cerró el 30/11 que no hay endpoint— y se documenta cómo se comporta el TPV del restaurante frente al demo |
 
 Los pasos 1 y 2 son la **etapa 0** del plan. Los pasos 3 a 6 son las etapas **1 y 2**. El 7 es
 la etapa **4**. El stock es la etapa **3** y **no está en este guion**: el propietario dijo el 10/11

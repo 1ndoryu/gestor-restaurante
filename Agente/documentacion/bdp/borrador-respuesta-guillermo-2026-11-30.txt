@@ -1,5 +1,5 @@
-BORRADOR — WhatsApp a Guillermo, 30/11/2026. Sustituye al del 28/11. Respuesta a su mensaje
-del 30/11 8:29 y a la respuesta de BDP del 27/11 («no hay endpoint para modificar comandas»).
+BORRADOR — WhatsApp a Guillermo, 30/11/2026. Revisado el 1/12. Sustituye al del 28/11. Respuesta
+a su mensaje del 30/11 8:29, con lo que BDP contestó el 27/11 y el 30/11.
 Dos mensajes, en este orden. Un párrafo por línea, sin saltos dentro del párrafo, para pegar
 en WhatsApp tal cual.
 
@@ -21,7 +21,7 @@ Hola Guillermo, voy por tus puntos, en tu orden.
 
 *6. Configuración real y conciliación.* El diagnóstico del restaurante ya está hecho, solo lectura: diecinueve comprobaciones en verde, licencia y login correctos, versión 36, 562 artículos mapeados. De esa lista, los que el terminal publica los leo yo y los valido contra él —formas de pago, terminal, empleado y perfil de artículos—, y los canales siguen como te dije el 28: BDP no los publica, así que se confirman con una comanda real de cada canal. La modificación real hecha desde el TPV para aceptar su estado desde la web es la única prueba que sigue sin evidencia, ni siquiera del demo. Iba a hacerla en el demo antes del piloto, pero su licencia se ha vencido (te lo explico abajo) y ahora depende de que BDP la renueve; si no llega, se hace en el restaurante, dentro del paso 5 del guion.
 
-*7. Comandas de barra.* Como pediste, espero a BDP: les mandé el 28 el endpoint y el JSON de una comanda de barra con lo que devuelve y dónde está la duda. Siguen protegidas igual: la web no fuerza la edición y avisa de que se hace en el TPV.
+*7. Comandas de barra.* BDP contestó el 30 a lo que les mandé el 28: «actualmente no contamos con ningún endpoint disponible para gestionar la modificación de comandas». Es la confirmación definitiva, no una respuesta a medias: la modificación de barra no se puede hacer por la API con la aplicación de Hostelería. Se queda como está: la web no fuerza la edición, avisa de que se hace en el TPV y retira el cambio que el terminal aceptó sin aplicar. En el piloto (paso 9) se comprueba una vez en vuestro TPV para dejar documentado cómo se comporta allí.
 
 *8. Guion del piloto.* Existe y te lo paso aparte: los nueve pasos con lo que se enciende, lo que se hace y cuándo se da por superado, más la tabla de evidencias. No hay que redactar nada nuevo.
 
@@ -35,7 +35,9 @@ MENSAJE 2 — el acceso, los mapeos y qué necesito de ti
 
 *Los mapeos vacíos.* Son cinco, no fallan, pero bloquean su función y ahora ya no se pueden encender sin ellos: IVA (alta de artículos), formas de pago (los cobros saldrían sin forma y la venta cobrada no se facturaría sola), canales (todo saldría como barra), perfil de documentos (la lectura de documentos de venta sigue apagada) y cliente por defecto (las ventas sin cliente no envían cliente, y una venta con cliente sin código confirmado en BDP se rechaza). Las formas de pago no hace falta transcribirlas: el terminal las devuelve con su número al pulsar «Consultar BDP». Los canales y el perfil de documentos los tenéis que decidir vosotros; el IVA lo leo del terminal en la ficha de un artículo.
 
-*Lo que me falta de ti:* el día del piloto, fuera del horario de servicio. El cuestionario ya lo contestó el propietario el 10 de noviembre —cinco formas de pago, cinco canales, ticket o factura simplificada, sin propinas ni cocina ni camareros en la web—, así que solo necesito saber a qué forma de pago y a qué canal del terminal corresponde cada cosa. Con eso arrancan las etapas 1 a 5 del guion.
+*Lo que me falta de ti:* el día del piloto, fuera del horario de servicio. El cuestionario ya lo contestó el propietario el 10 de noviembre —cinco formas de pago, cinco canales, ticket o factura simplificada, sin propinas ni cocina ni camareros en la web—, así que solo necesito saber a qué forma de pago y a qué canal del terminal corresponde cada cosa. Con eso se cierran los mapeos y arranca el piloto.
+
+*Y una aclaración sobre lo que ya está hecho:* los nueve pasos del guion son lo que queda por hacer en vuestro TPV, no trabajo pendiente de mi lado antes de empezar. Todo lo que se podía probar sin el restaurante está probado contra el terminal de demostración —comandas, modificaciones, cobros, cuatro pagos y reinicios— y el diagnóstico contra el vuestro ya sale entero en verde. Lo que no se ha podido medir ni siquiera en el demo son tres cosas, y las tres son del día del piloto: un cambio real hecho desde vuestro TPV, la modificación de barra en vuestro terminal y el comportamiento con la licencia completa. No hay nada parado esperando a BDP salvo la renovación del demo, que es opcional.
 
 *Una cosa que localizáis allí.* El catálogo del terminal tiene algún artículo con datos inválidos: BDP se niega a exportarlo entero con el error [200109] «alguno de los artículos contiene errores de validación». Ya no bloquea nada —ni comandas ni precios, que se miden por otra vía—, pero mientras siga ahí no puedo exportar el catálogo completo. Hay que localizar el artículo en el terminal.
 

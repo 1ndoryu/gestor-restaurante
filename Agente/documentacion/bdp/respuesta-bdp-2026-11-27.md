@@ -53,3 +53,18 @@ que corresponde cuando no tenemos la traza.
 - `src/services/bdp_sync_pago/reglas.rs` y `bdp_sync_pago.rs`: fuera el tope de tres.
 - `tests/bdp_pagos_idempotencia_simulador.rs`, `tests/bdp_saldo_remoto_simulador.rs`:
   el cuarto pago se registra; lo que corta es el saldo.
+
+## Respuesta definitiva del 30/11: no hay endpoint
+
+Al correo del 28 con el endpoint y el JSON, BDP contestó el 30/11 con una sola frase, sin
+análisis: «actualmente no contamos con ningún endpoint disponible para gestionar la modificación
+de comandas». El texto íntegro lo aportó la usuaria; no hay correo archivado.
+
+Cierra el punto 1 de lo que quedaba abierto: la modificación por la API no existe para la
+aplicación de Hostelería y no era un límite de la licencia demo. Se mantiene lo ya montado —la
+web no fuerza la edición, avisa de que se hace en el TPV y retira el cambio que el terminal aceptó
+sin aplicar (`src/services/bdp_sync_venta/modificacion.rs:112-118`)— y queda un solo gesto en el
+piloto: comprobar una vez en el TPV del restaurante cómo se comporta (paso 9 del guion).
+
+Sigue sin respuesta la vigencia de la licencia demo (punto 3), resuelta de facto el 1/12 al
+caducar. El pago negativo sobre comanda abierta (punto 2) no hace falta: la web no lo ofrece.
