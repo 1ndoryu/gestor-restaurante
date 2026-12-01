@@ -1,23 +1,11 @@
 Hola Guillermo:
 
-Los seis puntos me parecen bien, los damos por buenos. Al guion le hacemos estos cambios: el
-paso 3 queda crear → modificar → conflicto web/TPV → anular, con una comanda aparte solo para
-la anulación; el paso 2 pasa a ser una fase previa de solo lectura durante un servicio normal,
-sin nadie pendiente, y luego comparamos; y el reinicio real de Windows entra en la prueba de
-caída y recuperación, comprobando que conexión, BDP y el resto vuelven solos, sin reinstalar ni
-renovar claves.
+Los seis puntos me parecen bien, los damos por buenos. Al guion le hacemos estos cambios: el paso 3 queda crear → modificar → conflicto web/TPV → anular, con una comanda aparte solo para la anulación; el paso 2 pasa a ser una fase previa de solo lectura durante un servicio normal, sin nadie pendiente, y luego comparamos; y el reinicio real de Windows entra en la prueba de caída y recuperación, comprobando que conexión, BDP y el resto vuelven solos, sin reinstalar ni renovar claves.
 
-Configuración: antes de activar escrituras estarán puestas y validadas las formas de pago reales
-y los canales de mesa y barra. El perfil de documentos lo miramos en su BDP; si no hay uno real
-que sirva, te lo decimos para pedírselo a Adrián.
+Configuración: antes de activar escrituras estarán puestas y validadas las formas de pago reales y los canales de mesa y barra. El perfil de documentos lo miramos en su BDP; si no hay uno real que sirva, te lo decimos para pedírselo a Adrián.
 
-Tickets: ya está hecho. Cada comanda de prueba sale con «PRUEBA INTEGRACIÓN WEB–BDP – NO ES VENTA
-REAL» delante y al terminar te entregamos la lista con número de comanda, ticket, importe y forma
-de pago.
+Tickets: ya está hecho. Cada comanda de prueba sale con «PRUEBA INTEGRACIÓN WEB–BDP – NO ES VENTA REAL» delante y al terminar te entregamos la lista con número de comanda, ticket, importe y forma de pago.
 
-De acuerdo también en no tocar más Delivery, stock, cocina, inventarios, devoluciones ni
-comandas de barra.
+De acuerdo también en no tocar más Delivery, stock, cocina, inventarios, devoluciones ni comandas de barra.
 
-Para seguir nos faltan dos fechas: qué servicio normal podemos usar para la lectura (solo lectura,
-sin escribir nada) y qué noche nos dejan el PC del restaurante encendido para el piloto. Todo lo
-demás lo tenemos preparado.
+Para seguir nos faltan dos fechas: qué servicio normal podemos usar para la lectura (solo lectura, sin escribir nada) y qué noche nos dejan el PC del restaurante encendido para el piloto. Todo lo demás lo tenemos preparado.
