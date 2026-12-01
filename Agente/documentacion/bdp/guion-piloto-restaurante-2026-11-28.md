@@ -62,15 +62,16 @@ están superados.
 
 ### El reinicio de Windows del paso 8
 
-Va como última acción de la noche. Lo que el reinicio puede probar desde fuera es lo que vuelve
-**sin sesión iniciada**: que el PC reaparezca en Tailscale (si no reaparece, Tailscale no está como
-servicio y eso es el hallazgo) y que la lectura sigue viva. Esa parte se comprueba esa misma noche.
+Va como última acción de la noche, sin nadie en el restaurante. La cuenta de Windows no tiene
+contraseña, así que lo esperable es que el equipo entre solo al arrancar y que la tarea
+`bdp-tpv-arranque` levante el terminal; lo único que puede pedir clave es el propio `TpvNet`, y eso
+solo se sabe allí.
 
-El terminal no se puede probar con esto: se abre dentro de una sesión de Windows, y si a la mañana
-alguien inicia sesión y lo abre, eso no demuestra que vuelva solo. Queda como requisito conocido
-—el terminal se abre a mano al iniciar sesión—; automatizarlo exige guardar una clave de la máquina
-en el registro, y eso lo decide el restaurante, no nosotros. Si se quiere quitar, la vía correcta es
-que BDP haga que el terminal arranque como servicio.
+Se comprueba desde fuera, en este orden: que el PC reaparezca en Tailscale (si no reaparece,
+Tailscale no está como servicio y es un hallazgo), que la lectura sigue viva, y si el terminal
+responde en su puerto. Si el terminal no aparece, el reinicio deja de ser el último paso: se
+reinicia la cadena en caliente desde fuera (servicio de Tailscale, `TpvNet` y la sincronización) y
+el reinicio de Windows se repite cuando haya alguien en el restaurante para iniciar sesión.
 
 ## Los tickets de prueba
 
