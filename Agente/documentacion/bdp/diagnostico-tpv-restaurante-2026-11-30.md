@@ -77,9 +77,16 @@ su check en verde: no fallan, pero bloquearían su función si se encendiera sin
 
 1. **`[200109]` en la exportación del catálogo.** Es un dato del TPV, no de la web: BDP
    rechaza la exportación porque algún artículo de su catálogo tiene errores de validación.
-   Hay que localizarlo en el terminal. Ya no bloquea el diagnóstico ni las comandas ni los
-   precios —la tarifa se mide sobre el perfil de items—, pero mientras siga ahí no se puede
-   exportar el catálogo completo ni recalcular la tarifa desde él.
+   **Es nuestro, no del restaurante.** Localizarlo es solo lectura: `ExportArticles` acepta
+   rangos de códigos (`dept1/dept2/art1/art2`, `src/services/bdp_weblink_catalog/articulos.rs:13`),
+   así que se bisecciona el rango hasta aislar el artículo —unas 20 peticiones para 562—. Hoy
+   ningún endpoint de la web expone ese rango, así que se hace llamando al WebLink del
+   restaurante con las credenciales del `.env`, la noche del piloto. Corregirlo (despublicarlo
+   o arreglar su dato) ya es escritura y tiene dos vías: la ventana del TPV por el escritorio
+   remoto, o `ModifyArticleAndUpdateProfile` con el `ArticleData` completo, que es lo que
+   funcionó el 15/09 con el `90000003`; esa segunda vía la autoriza la usuaria. Ya no bloquea
+   el diagnóstico ni las comandas ni los precios —la tarifa se mide sobre el perfil de items—;
+   solo impide exportar el catálogo completo y recalcular la tarifa desde él.
 2. **Los cinco mapeos.** Se rellenan con «Consultar BDP» una vez decidido qué forma de pago,
    qué canal y qué perfil de documentos usa cada cosa.
 3. **La comanda `OnlyCheck`**: el check avisa de que el destino la aceptó, pero eso no prueba
