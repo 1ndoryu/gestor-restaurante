@@ -49,14 +49,14 @@
 <body>
 
 <h1>Registro de trabajo &#8212; Integraci&oacute;n web&#8211;TPV BDP</h1>
-<p class="sub"><strong>El trabajo piloto de la conexi&oacute;n web&#8211;TPV, del 21 al 30 de noviembre de 2026.</strong> Qu&eacute; se hizo cada d&iacute;a, c&oacute;mo se comprob&oacute; y qu&eacute; cambia para el restaurante.<br>&Uacute;ltima actualizaci&oacute;n: 30 de noviembre de 2026.</p>
+<p class="sub"><strong>El trabajo piloto de la conexi&oacute;n web&#8211;TPV, del 21 de noviembre al 1 de diciembre de 2026.</strong> Qu&eacute; se hizo cada d&iacute;a, c&oacute;mo se comprob&oacute; y qu&eacute; cambia para el restaurante.<br>&Uacute;ltima actualizaci&oacute;n: 1 de diciembre de 2026.</p>
 
 <h2>1. Qu&eacute; es este documento</h2>
 <p class="intro">Recoge, por orden de fecha, el trabajo realizado sobre la conexi&oacute;n entre la web del restaurante y su terminal de punto de venta (TPV BDP). Cada d&iacute;a se indica <strong>qu&eacute; se hizo</strong>, <strong>c&oacute;mo se comprob&oacute;</strong> y, cuando corresponde, <strong>qu&eacute; cambia en el d&iacute;a a d&iacute;a del restaurante</strong>. Es un registro de trabajo realizado, no un manual.</p>
 <p>Las pruebas se han hecho contra una instalaci&oacute;n real de BDP con licencia de demostraci&oacute;n —el mismo programa y las mismas tablas que el TPV del restaurante, instalados aparte y con su propia configuraci&oacute;n— y, desde la conexi&oacute;n recuperada el 30 de noviembre, contra el propio terminal del restaurante en solo lectura (secci&oacute;n 3, d&iacute;a 30). Lo que sigue pendiente es el piloto en marcha con su personal, y se explica en la secci&oacute;n 5.</p>
 
 <h2>2. Resumen del per&iacute;odo</h2>
-<p>Ocho d&iacute;as de trabajo (21, 23, 24, 25, 26, 27, 28 y 30 de noviembre), en ocho frentes:</p>
+<p>Nueve d&iacute;as de trabajo (21, 23, 24, 25, 26, 27, 28 y 30 de noviembre, y 1 de diciembre), en ocho frentes:</p>
 <ul>
 <li><strong>La venta llega al TPV y se cobra entera.</strong> Crear la comanda, modificarla, cobrarla por partes, emitir el ticket y a&ntilde;adir comentarios por l&iacute;nea.</li>
 <li><strong>Lo que se hace en el TPV se sabe en la web.</strong> Las comandas creadas directamente en el terminal aparecen solas, y un cambio hecho en el TPV se detecta en vez de pisarse.</li>
@@ -150,6 +150,13 @@
 <li><strong>Respuesta al distribuidor, punto por punto y con lo medido</strong>, m&aacute;s lo que queda de su parte: confirmar a qu&eacute; forma de pago y a qu&eacute; canal del terminal corresponde cada cosa, y localizar en el terminal el art&iacute;culo que le impide exportar el cat&aacute;logo entero.</li>
 </ul>
 
+<h3>1 de diciembre</h3>
+<ul>
+<li><strong>Guion del piloto ajustado a las seis observaciones del distribuidor.</strong> El paso 3 queda crear, modificar, provocar y resolver el conflicto y anular al final, con una comanda aparte solo para la anulaci&oacute;n; el paso 2 se adelanta como fase de solo lectura durante un servicio normal, y la anulaci&oacute;n y el resto de escrituras se quedan en la noche. Se a&ntilde;ade el reinicio real de Windows al paso de ca&iacute;da y recuperaci&oacute;n.</li>
+<li><strong>Marca de prueba y lista del piloto, hechas.</strong> Cada comanda de prueba sale delante con &laquo;PRUEBA INTEGRACI&Oacute;N WEB&ndash;BDP &ndash; NO ES VENTA REAL&raquo;, configurable y vac&iacute;a en producci&oacute;n para que el comentario quede como siempre. Al terminar la noche se saca en un clic la lista de las pruebas con su comanda, su ticket, sus importes y sus formas de pago, que es lo que pide el distribuidor. Con pruebas propias y la puerta cerrada a quien no es administrador.</li>
+<li><strong>Respuesta al distribuidor preparada</strong>, con sus seis puntos aceptados, lo que ya est&aacute; hecho y las dos fechas que faltan: qu&eacute; servicio normal se usa para la lectura y qu&eacute; noche se deja el PC del restaurante encendido.</li>
+</ul>
+
 <h2 class="nueva">4. Qu&eacute; cambia para el restaurante</h2>
 <table class="cambios">
 <thead><tr><th>Situaci&oacute;n</th><th>Antes</th><th>Ahora</th></tr></thead>
@@ -184,7 +191,7 @@
 <p style="margin-top:12pt"><strong>Regla que se mantiene en todo el per&iacute;odo:</strong> ninguna escritura autom&aacute;tica contra el TPV del restaurante. Todo lo que se ha probado escribiendo contra un TPV se ha probado contra la instalaci&oacute;n de demostraci&oacute;n; contra el del restaurante solo se ha le&iacute;do.</p>
 
 <h2>6. Costo del trabajo realizado</h2>
-<p>El trabajo realizado y documentado en estas p&aacute;ginas, hasta el 30 de noviembre de 2026, asciende a un total de <strong>100&nbsp;$</strong>. Incluye todo lo descrito en las secciones anteriores, con sus pruebas y sus correcciones, y comprende el <strong>trabajo piloto completo</strong> y <strong>cuantas correcciones posteriores se deriven de &eacute;l</strong>: lo que aparezca al probar el recorrido con el terminal del restaurante y su personal se corrige dentro de este importe, sin cargo aparte.</p>
+<p>El trabajo realizado y documentado en estas p&aacute;ginas, hasta el 1 de diciembre de 2026, asciende a un total de <strong>120&nbsp;$</strong>. Incluye todo lo descrito en las secciones anteriores, con sus pruebas y sus correcciones, y comprende el <strong>trabajo piloto completo</strong> y <strong>cuantas correcciones posteriores se deriven de &eacute;l</strong>: lo que aparezca al probar el recorrido con el terminal del restaurante y su personal se corrige dentro de este importe, sin cargo aparte.</p>
 
 </body>
 </html>
