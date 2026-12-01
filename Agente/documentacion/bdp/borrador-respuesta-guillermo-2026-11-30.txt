@@ -37,6 +37,4 @@ MENSAJE 2 — el acceso, los mapeos y la noche del piloto
 
 *Lo que falta por hacer.* Una noche, fuera del horario de servicio, con el equipo del restaurante encendido: es cuando hacemos el piloto. Todo lo demás está preparado; los nueve pasos del guion son lo que se prueba esa noche, no trabajo pendiente de antes, y lo ya medido sigue valiendo igual. Basta con que el terminal esté abierto y con su sesión iniciada cuando empecemos.
 
-*El catálogo del terminal.* BDP tiene algún artículo que no puede validar y se niega a exportar el catálogo entero con el error [200109] «alguno de los artículos contiene errores de validación». No bloquea nada de lo que vamos a probar —comandas y precios se leen por otra vía—, pero mientras esté no puedo exportar el catálogo completo. Lo localizo yo esa misma noche desde la conexión y se corrige en el terminal en el momento; no es trabajo vuestro.
-
 *La licencia de demostración.* Se venció el 9 de noviembre y siguió funcionando porque el terminal llevaba abierto desde entonces; hoy, al reiniciar el ordenador, ha comprobado la licencia y arranca sin ella. Si BDP la renueva, completo en el demo lo que faltaba; si no, esas pruebas se hacen en el restaurante la misma noche del piloto. No cambia nada de lo ya medido.
