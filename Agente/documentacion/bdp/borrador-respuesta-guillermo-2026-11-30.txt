@@ -31,9 +31,11 @@ Delivery, stock, cocina, inventarios y devoluciones siguen apagados y no generan
 MENSAJE 2 — el acceso, los mapeos y la noche del piloto
 ════════════════════════════════════════════════════════════════════════
 
-*El acceso no era su TPV.* Lo que falló el 27 fueron las claves del acceso remoto de los dos extremos, caducadas a los 180 días: se dieron de alta en mayo. Ya están las dos reconectadas y el terminal responde desde fuera. No hace falta enviar nada al restaurante ni que alguien esté presente físicamente.
+Pasos siguientes. 
 
-*Los mapeos vacíos.* Son cinco —IVA, formas de pago, canales, perfil de documentos y cliente por defecto—. No fallan, pero cada uno bloquea su función y ahora no se puede encender sin él. El IVA y las formas de pago los leo yo del terminal. Los canales y el perfil de documentos son decisión vuestra: qué canal del terminal corresponde a mesa, barra, domicilio, web y plataformas. El cliente por defecto es el que se pone a las ventas sin cliente; si preferís que no se mande ninguno, se queda vacío.
+*El acceso no era su TPV.* Había mencionado anteriormente que hacia falta que alguien reactivara la conexión, lo que falló el 27 fueron las claves del acceso remoto de los dos extremos, caducadas a los 180 días: se dieron de alta en mayo. Ya están las dos reconectadas y el terminal responde desde fuera. No hace falta enviar nada al restaurante ni que alguien esté presente físicamente. 
+
+*Los mapeos vacíos.* Son cinco —IVA, formas de pago, canales, perfil de documentos y cliente por defecto—. No fallan, pero cada uno bloquea su función y ahora no se puede encender sin él. El IVA y las formas de pago los leo yo del terminal. Los canales y el perfil de documentos son decisión de ustedes: qué canal del terminal corresponde a mesa, barra, domicilio, web y plataformas. El cliente por defecto es el que se pone a las ventas sin cliente; si preferís que no se mande ninguno, se queda vacío.
 
 *Lo que falta por hacer.* Una noche, fuera del horario de servicio, con el equipo del restaurante encendido: es cuando hacemos el piloto. Todo lo demás está preparado; los nueve pasos del guion son lo que se prueba esa noche, no trabajo pendiente de antes, y lo ya medido sigue valiendo igual. Basta con que el terminal esté abierto y con su sesión iniciada cuando empecemos.
 
