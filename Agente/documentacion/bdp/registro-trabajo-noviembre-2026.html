@@ -49,14 +49,14 @@
 <body>
 
 <h1>Registro de trabajo &#8212; Integraci&oacute;n web&#8211;TPV BDP</h1>
-<p class="sub"><strong>Del 21 al 28 de noviembre de 2026.</strong> Qu&eacute; se hizo cada d&iacute;a, c&oacute;mo se comprob&oacute; y qu&eacute; cambia para el restaurante.<br>&Uacute;ltima actualizaci&oacute;n: 28 de noviembre de 2026.</p>
+<p class="sub"><strong>El trabajo piloto de la conexi&oacute;n web&#8211;TPV, del 21 al 30 de noviembre de 2026.</strong> Qu&eacute; se hizo cada d&iacute;a, c&oacute;mo se comprob&oacute; y qu&eacute; cambia para el restaurante.<br>&Uacute;ltima actualizaci&oacute;n: 30 de noviembre de 2026.</p>
 
 <h2>1. Qu&eacute; es este documento</h2>
 <p class="intro">Recoge, por orden de fecha, el trabajo realizado sobre la conexi&oacute;n entre la web del restaurante y su terminal de punto de venta (TPV BDP). Cada d&iacute;a se indica <strong>qu&eacute; se hizo</strong>, <strong>c&oacute;mo se comprob&oacute;</strong> y, cuando corresponde, <strong>qu&eacute; cambia en el d&iacute;a a d&iacute;a del restaurante</strong>. Es un registro de trabajo realizado, no un manual.</p>
-<p>Las pruebas se han hecho contra una instalaci&oacute;n real de BDP con licencia de demostraci&oacute;n: el mismo programa y las mismas tablas que el TPV del restaurante, instalados aparte y con su propia configuraci&oacute;n. La lectura del terminal del restaurante es la que sigue pendiente y se explica en la secci&oacute;n 5.</p>
+<p>Las pruebas se han hecho contra una instalaci&oacute;n real de BDP con licencia de demostraci&oacute;n —el mismo programa y las mismas tablas que el TPV del restaurante, instalados aparte y con su propia configuraci&oacute;n— y, desde la conexi&oacute;n recuperada el 30 de noviembre, contra el propio terminal del restaurante en solo lectura (secci&oacute;n 3, d&iacute;a 30). Lo que sigue pendiente es el piloto en marcha con su personal, y se explica en la secci&oacute;n 5.</p>
 
 <h2>2. Resumen del per&iacute;odo</h2>
-<p>Siete d&iacute;as de trabajo (21, 23, 24, 25, 26, 27 y 28 de noviembre), en siete frentes:</p>
+<p>Ocho d&iacute;as de trabajo (21, 23, 24, 25, 26, 27, 28 y 30 de noviembre), en ocho frentes:</p>
 <ul>
 <li><strong>La venta llega al TPV y se cobra entera.</strong> Crear la comanda, modificarla, cobrarla por partes, emitir el ticket y a&ntilde;adir comentarios por l&iacute;nea.</li>
 <li><strong>Lo que se hace en el TPV se sabe en la web.</strong> Las comandas creadas directamente en el terminal aparecen solas, y un cambio hecho en el TPV se detecta en vez de pisarse.</li>
@@ -64,7 +64,8 @@
 <li><strong>Los errores se explican.</strong> Un rechazo del TPV deja de aparecer como un mensaje gen&eacute;rico.</li>
 <li><strong>Nada se cobra dos veces y nada se queda colgado.</strong> Reintentos, TPV apagado, pagos a medias y operaciones a medias tienen salida.</li>
 <li><strong>Conversaci&oacute;n con BDP y con el distribuidor.</strong> Cuatro preguntas contestadas por BDP, el tope de tres pagos retirado y una pendiente: la modificaci&oacute;n de comandas de barra.</li>
-<li><strong>La puesta en marcha, documentada para el restaurante.</strong> Manual de configuraci&oacute;n rehecho en el orden en que se hace, guion del piloto en nueve pasos y tabla de evidencias que separa lo probado contra el terminal de demostraci&oacute;n de lo que falta en el del restaurante.</li>
+<li><strong>Cada funci&oacute;n exige su dato antes de encenderse.</strong> Ninguna escritura sale con una configuraci&oacute;n incompleta que la dejar&iacute;a a medias sin avisar.</li>
+<li><strong>La puesta en marcha, documentada para el restaurante.</strong> Manual de configuraci&oacute;n rehecho en el orden en que se hace, guion del piloto en nueve pasos y tabla de evidencias que separa lo probado contra el terminal de demostraci&oacute;n de lo que falta en el del restaurante. El terminal del restaurante ya se ley&oacute; entero desde la web.</li>
 </ul>
 
 <h2>3. D&iacute;a por d&iacute;a</h2>
@@ -137,14 +138,28 @@
 <li><strong>Guion del piloto y tabla de evidencias, por escrito.</strong> Los nueve pasos, cada uno con lo que se enciende, lo que se hace y cu&aacute;ndo se da por superado, m&aacute;s una tabla que dice qu&eacute; est&aacute; probado y <em>contra qu&eacute;</em>: casi todo, contra el terminal de demostraci&oacute;n, no contra el del restaurante. Las dos piezas se dijeron de palabra y no estaban en ning&uacute;n documento.</li>
 </ul>
 
-<h2>4. Qu&eacute; cambia para el restaurante</h2>
+<h3>30 de noviembre</h3>
+<ul>
+<li><strong>Se recuper&oacute; el acceso al terminal del restaurante.</strong> El d&iacute;a 27 no contestaba y se dio por una ca&iacute;da suya; el fallo estaba en las dos claves del acceso remoto, que caducan a los 180 d&iacute;as y se dieron de alta en mayo. Renovadas las dos, el terminal responde desde fuera.</li>
+<li><strong>Primera lectura del terminal del restaurante, solo lectura.</strong> Diecinueve comprobaciones: licencia y acceso en verde, versi&oacute;n 36, 562 art&iacute;culos mapeados. Dieciocho en verde y una en rojo por un art&iacute;culo del cat&aacute;logo que el propio terminal no valida; se explic&oacute; por qu&eacute; ese defecto solo afecta a la exportaci&oacute;n del cat&aacute;logo y no a las ventas, y la comprobaci&oacute;n pas&oacute; a medir la tarifa sobre el perfil de art&iacute;culos que las ventas usan de verdad. Con el cambio desplegado, la lectura queda en <strong>diecinueve de diecinueve</strong> y ense&ntilde;a el aviso del art&iacute;culo sin bloquear.</li>
+<li><strong>Cada funci&oacute;n se niega a escribir sin su dato.</strong> Antes se pod&iacute;a encender el cobro sin formas de pago mapeadas y la venta cobrada se quedaba sin ticket sin avisar; las comandas sin canales sal&iacute;an todas como barra. Ahora cada funci&oacute;n exige su dato al encenderse y lo dice por escrito. Encender una categor&iacute;a con el dato en falta no se permite; apagar, nunca se bloquea.</li>
+<li><strong>El simulador deja de deduplicar pagos.</strong> El terminal real no deduplica por la referencia del pago, y el simulador s&iacute;: un ensayo pod&iacute;a salir en verde aunque la web reenviara a ciegas. Se quit&oacute; esa deducci&oacute;n falsa y los cuatro ensayos siguen en verde con la protecci&oacute;n real, que es nuestra.</li>
+<li><strong>Cuatro cobros parciales en una misma comanda.</strong> Lo que BDP dej&oacute; por responder (m&aacute;s de tres pagos) ya est&aacute; medido: una comanda de 9,09 cobrada con cuatro pagos de 2,50, 2,50, 2,50 y 1,59. Tras cada uno, el terminal daba el pendiente correcto —6,59, 4,09, 1,59 y cero— y al final sali&oacute; <strong>un solo ticket con los cuatro pagos dentro</strong>.</li>
+<li><strong>Un defecto real encontrado y corregido: comandas duplicadas.</strong> Al preparar esa prueba apareci&oacute; una venta que acab&oacute; con dos comandas id&eacute;nticas en el terminal. La causa no era el terminal: si la web preguntaba por una comanda mientras el env&iacute;o original segu&iacute;a en camino, la respuesta &laquo;no existe&raquo; se tomaba como definitiva y se reenviaba. Ahora el reenv&iacute;o espera a que el env&iacute;o anterior haya dejado de ser reciente; pasado ese margen, la respuesta perdida se recupera como antes. Con tres pruebas nuevas que lo cubren.</li>
+<li><strong>El registro de trabajo, corregido en dos frases</strong> seg&uacute;n lo que BDP y las pruebas dejaron claro: la deduplicaci&oacute;n de pagos es nuestra y no del terminal, y el art&iacute;culo por defecto solo cubre l&iacute;neas escritas a mano, sin c&oacute;digo.</li>
+<li><strong>Respuesta al distribuidor, punto por punto y con lo medido</strong>, m&aacute;s lo que queda de su parte: confirmar a qu&eacute; forma de pago y a qu&eacute; canal del terminal corresponde cada cosa, y localizar en el terminal el art&iacute;culo que le impide exportar el cat&aacute;logo entero.</li>
+</ul>
+
+<h2 class="nueva">4. Qu&eacute; cambia para el restaurante</h2>
 <table class="cambios">
 <thead><tr><th>Situaci&oacute;n</th><th>Antes</th><th>Ahora</th></tr></thead>
 <tbody>
 <tr><td>Se crea una venta con el TPV apagado</td><td>Quedaba muerta y hab&iacute;a que rehacerla</td><td>Se env&iacute;a sola cuando el TPV vuelve</td></tr>
 <tr><td>Se reintenta un pago que no lleg&oacute;</td><td>Pod&iacute;a quedar bloqueado para siempre o cobrarse dos veces</td><td>Se permite el reintento solo si el TPV confirma que el pago no est&aacute;; nunca se cobra dos veces</td></tr>
 <tr><td>Se cobra por partes</td><td>Quedaban c&eacute;ntimos fantasma en el saldo</td><td>El saldo es el que dice el TPV, al c&eacute;ntimo</td></tr>
-<tr><td>M&aacute;s de tres pagos en una comanda</td><td>La web lo bloqueaba</td><td>Permitido; BDP confirm&oacute; que el l&iacute;mite del manual est&aacute; obsoleto</td></tr>
+<tr><td>M&aacute;s de tres pagos en una comanda</td><td>La web lo bloqueaba</td><td>Permitido y medido: cuatro pagos en una comanda, un solo ticket</td></tr>
+<tr><td>Se enciende una funci&oacute;n con su dato en falta</td><td>Se encend&iacute;a y la venta cobrada se quedaba sin ticket, sin aviso</td><td>No se enciende, y el aviso dice qu&eacute; dato falta</td></tr>
+<tr><td>Se pierde la respuesta al crear una comanda</td><td>La web pod&iacute;a reenviar y duplicar la comanda</td><td>Espera a que el env&iacute;o anterior deje de ser reciente</td></tr>
 <tr><td>Se crea una comanda en el TPV</td><td>La web no la ve&iacute;a nunca</td><td>Aparece sola en la web, con sus l&iacute;neas y su importe</td></tr>
 <tr><td>Se modifica una comanda desde el TPV</td><td>La web pod&iacute;a pisar el cambio</td><td>Avisa, no la reescribe sola y permite adoptar el estado del TPV con confirmaci&oacute;n escrita</td></tr>
 <tr><td>Un art&iacute;culo no tiene equivalencia en el TPV</td><td>Sal&iacute;a con otro producto y el ticket lo demostraba</td><td>La comanda no se env&iacute;a y el aviso nombra la l&iacute;nea</td></tr>
@@ -157,19 +172,19 @@
 </tbody>
 </table>
 
-<h2>5. Lo que queda abierto</h2>
+<h2 class="nueva">5. Lo que queda abierto</h2>
 <ol>
 <li><strong>Modificar comandas de barra.</strong> Las de mesa funcionan. En las de barra, el TPV contesta que acepta la modificaci&oacute;n y la comanda queda igual. BDP pidi&oacute; la direcci&oacute;n y un ejemplo para revisarlo; el correo sali&oacute; el 28 de noviembre con una comanda entera y estamos a la espera de su respuesta. No se experimenta m&aacute;s contra el TPV hasta entonces.</li>
-<li><strong>Lectura del TPV del restaurante.</strong> Pendiente de que su ordenador est&eacute; disponible. La web responde con normalidad; es el terminal el que no contestaba ese d&iacute;a.</li>
+<li><strong>Rellenar los cuatro datos que faltan en el terminal del restaurante</strong> —impuestos, formas de pago, canales y perfil de documentos—, que ahora se exigen para encender cada funci&oacute;n. Las formas de pago las lee la propia web del terminal; los canales y el perfil los tienen que decidir el restaurante y el distribuidor. Y localizar en el terminal el art&iacute;culo que impide exportar el cat&aacute;logo entero.</li>
 <li><strong>Vigencia de la licencia de demostraci&oacute;n.</strong> BDP no ha dicho hasta cu&aacute;ndo vale. El TPV sigue funcionando con el aviso en pantalla.</li>
 <li><strong>Reparto a domicilio.</strong> Exige instalar la aplicaci&oacute;n de Servicio a Domicilio de BDP y liberar la suscripci&oacute;n de hosteler&iacute;a; los datos se pueden trasladar. Sigue desactivado hasta que el restaurante decida cu&aacute;ndo.</li>
 <li><strong>Piloto en el restaurante.</strong> El orden de los nueve pasos est&aacute; acordado con el distribuidor y se har&aacute; fuera del horario de servicio. Incluye una ca&iacute;da breve del TPV y una invitaci&oacute;n en un ticket real.</li>
 </ol>
 
-<p style="margin-top:12pt"><strong>Regla que se mantiene en todo el per&iacute;odo:</strong> ninguna escritura autom&aacute;tica contra el TPV del restaurante. Todo lo que se ha probado contra un TPV se ha probado contra la instalaci&oacute;n de demostraci&oacute;n.</p>
+<p style="margin-top:12pt"><strong>Regla que se mantiene en todo el per&iacute;odo:</strong> ninguna escritura autom&aacute;tica contra el TPV del restaurante. Todo lo que se ha probado escribiendo contra un TPV se ha probado contra la instalaci&oacute;n de demostraci&oacute;n; contra el del restaurante solo se ha le&iacute;do.</p>
 
 <h2>6. Costo del trabajo realizado</h2>
-<p>El trabajo realizado y documentado en estas p&aacute;ginas, hasta el 28 de noviembre de 2026, asciende a un total de <strong>80&nbsp;$</strong>. Incluye todo lo descrito en las secciones anteriores, con sus pruebas y sus correcciones.</p>
+<p>El trabajo realizado y documentado en estas p&aacute;ginas, hasta el 30 de noviembre de 2026, asciende a un total de <strong>100&nbsp;$</strong>. Incluye todo lo descrito en las secciones anteriores, con sus pruebas y sus correcciones, y comprende el <strong>trabajo piloto completo</strong> y <strong>cuantas correcciones posteriores se deriven de &eacute;l</strong>: lo que aparezca al probar el recorrido con el terminal del restaurante y su personal se corrige dentro de este importe, sin cargo aparte.</p>
 
 </body>
 </html>
