@@ -1,6 +1,6 @@
-Hola Guillermo:
+Listo Guillermo:
 
-Los seis puntos me parecen bien, los damos por buenos. Al guion le hacemos estos cambios: el paso 3 queda crear → modificar → conflicto web/TPV → anular, con una comanda aparte solo para la anulación; el paso 2 pasa a ser una fase previa de solo lectura durante un servicio normal, sin nadie pendiente, y al día siguiente comparamos los datos; y el reinicio real de Windows entra en la prueba de caída y recuperación, comprobando que la conexión y la lectura vuelven solas, sin reinstalar ni renovar claves. El terminal se mira al inicio del servicio siguiente.
+Los seis puntos me parecen bien, los damos por buenos. Al guion le hacemos estos cambios: el paso 3 queda crear → modificar → conflicto web/TPV → anular, con una comanda aparte solo para la anulación; el paso 2 pasa a ser una fase previa de solo lectura durante un servicio normal, sin nadie pendiente, y al día siguiente comparamos los datos; y el reinicio real de Windows entra en la prueba de caída y recuperación, como última acción de la noche: comprobamos desde fuera que la conexión y la lectura vuelven solas, sin reinstalar nada ni renovar claves. El arranque del terminal no se puede probar así —se abre dentro de una sesión de Windows— y queda como requisito conocido: al iniciar sesión se abre a mano.
 
 Sobre la configuración: las formas de pago y los canales de mesa y barra quedan puestos y validados antes de activar escrituras, y el IVA solo se exige para dar de alta artículos, como dices; el cliente predeterminado no lo usamos. El perfil de exportación de documentos lo miramos en su BDP; si no hay uno real que sirva, te lo decimos para pedírselo a Adrián.
 
@@ -11,3 +11,5 @@ El demo vencido no nos estorba: si el piloto destapa un fallo que obligue a toca
 El orden que propones nos vale: primero la lectura de un servicio, después el piloto nocturno, y luego se enciende solo lo que haya pasado, con vuelta inmediata a solo lectura disponible durante el primer servicio real.
 
 Para seguir nos faltan dos fechas: qué servicio normal podemos usar para la lectura y qué noche nos dejan el PC del restaurante encendido para el piloto. Todo lo demás lo tenemos preparado.
+
+Estoy atenta a cualquier otra cosa.
