@@ -64,10 +64,13 @@ están superados.
 
 El PC no tiene contraseña de Windows. Lo que no vuelve solo tras el reinicio es la **sesión**:
 Tailscale instala un servicio que arranca con Windows y se conecta sin nadie, pero la tarea
-`bdp-tpv-arranque` corre **al iniciar sesión** y su `TpvNet` pide la clave de usuario del TPV. Si
-nadie inicia sesión, el PC vuelve encendido y conectado pero sin terminal, y desde fuera no se abre
-una sesión de escritorio que no existe. Queda por confirmar en ese PC si el servicio de Tailscale
-está activo y en arranque automático (en el portátil del taller no lo está instalado).
+`bdp-tpv-arranque` corre **al iniciar sesión**, y en el demo su `TpvNet` abrió pidiendo la clave de
+usuario del TPV (`arranque-tpv-demo-2026-11-28.md:66-71`; medido sobre el demo, no sobre el
+terminal del restaurante). Si nadie inicia sesión, el PC vuelve encendido y conectado pero sin
+terminal, y desde fuera no se abre una sesión de escritorio que no existe. Para el paso 8 hay tres
+cosas que solo se saben allí: si Tailscale está como servicio en arranque automático, si la tarea
+del TPV llega a lanzar el terminal sin sesión, y si el terminal del restaurante pide clave o entra
+con el campo vacío.
 
 Se hace en dos tiempos y no bloquea nada:
 
