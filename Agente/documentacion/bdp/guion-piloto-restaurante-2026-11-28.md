@@ -50,7 +50,7 @@ aguanta volumen, comandas abiertas y cambios hechos en el terminal a lo largo de
 | 5 | Anulación | `comandas` | Anular la comanda de los pasos 2–4 desde la web, ya sin más cambios; de reserva, una comanda nueva solo para esto | La anulación llega al TPV y la comanda queda cerrada allí; en la web no queda nada pendiente ni reintentándose |
 | 6 | Comandas nacidas en el TPV | `comandas` + `modificaciones` | Crear una comanda en el TPV sin tocar la web | Entra sola en el ciclo siguiente, con líneas e importe, aunque la web no conocía su identificador |
 | 7 | Cobros | `pagos` (`facturas` solo si se prueba la factura) | Pago parcial, segundo, tercero y un cuarto; doble clic; después uno de cada forma de pago que dijo el propietario (efectivo, tarjeta, transferencia, plataforma de reparto, invitación) | El TPV admite más de tres pagos sucesivos; un doble clic no cobra dos veces; ninguna factura sale duplicada |
-| 8 | Caída y recuperación | las del paso en curso | Cortar brevemente el proceso de sincronización, luego WebLinkRestAPI y luego BDP.NET; provocar una pérdida de respuesta a mitad de cobro; y **reiniciar Windows**, con alguien del restaurante delante para entrar en la sesión y abrir el terminal | Al volver, la cola y los vínculos se recuperan sin duplicar comandas, cobros ni facturas, la web consulta antes de reintentar, y tras el reinicio de Windows la conexión, el terminal y la lectura vuelven solos, sin reinstalar nada ni renovar claves |
+| 8 | Caída y recuperación | las del paso en curso | Cortar brevemente el proceso de sincronización, luego WebLinkRestAPI y luego BDP.NET; provocar una pérdida de respuesta a mitad de cobro; y **reiniciar Windows** sin nadie delante | Al volver, la cola y los vínculos se recuperan sin duplicar comandas, cobros ni facturas, la web consulta antes de reintentar, y tras el reinicio de Windows la conexión, el terminal y la lectura vuelven solos, sin reinstalar nada ni renovar claves |
 | 9 | Invitación y barra | `comandas` | Una invitación en un ticket real con el interruptor encendido un momento; y modificar una comanda de barra | La invitación sale a 0,00 en el ticket; la modificación de barra **no se aplica** —BDP cerró el 30/11 que no hay endpoint— y se documenta cómo se comporta el TPV del restaurante frente al demo |
 
 Los pasos 1 a 5 son las etapas **1 y 2** del plan de Guillermo; el 6 cierra la lectura de comandas
@@ -62,21 +62,24 @@ están superados.
 
 ### El reinicio de Windows del paso 8
 
-No se puede hacer a ciegas. Tailscale es un servicio y vuelve solo, pero el terminal no: la tarea
-`bdp-tpv-arranque` corre **al iniciar sesión** y cada arranque de `TpvNet` pide la clave del
-usuario del restaurante. Sin nadie delante, el PC vuelve encendido y conectado pero **sin TPV**,
-y desde fuera no se puede abrir una sesión de escritorio que no existe.
+El PC no tiene contraseña de Windows. Lo que no vuelve solo tras el reinicio es la **sesión**:
+Tailscale instala un servicio que arranca con Windows y se conecta sin nadie, pero la tarea
+`bdp-tpv-arranque` corre **al iniciar sesión** y su `TpvNet` pide la clave de usuario del TPV. Si
+nadie inicia sesión, el PC vuelve encendido y conectado pero sin terminal, y desde fuera no se abre
+una sesión de escritorio que no existe. Queda por confirmar en ese PC si el servicio de Tailscale
+está activo y en arranque automático (en el portátil del taller no lo está instalado).
 
-Dos formas de cubrirlo, la segunda preferible:
+Se hace en dos tiempos y no bloquea nada:
 
-1. **Reinicio de la cadena sin tocar Windows**, que sí se hace desde fuera: servicio de Tailscale,
-   `TpvNet` y el proceso de sincronización. Prueba lo mismo salvo el orden de arranque de Windows.
-2. **Reinicio de Windows al final de la noche, con alguien del restaurante delante**: entra en
-   Windows, abre el terminal con la clave, y desde fuera se comprueba que responde y que la
-   lectura vuelve sola. Cinco minutos y el punto queda cerrado del todo.
+1. **Durante la noche**, reinicio real de Windows y comprobación de lo que vuelve solo —los
+   servicios reales de Tailscale (`Tailscale` y `TailscaleUpdater`) y el resto de la cadena—.
+2. **A la mañana siguiente**, cuando alguien abra la sesión en el restaurante, se comprueba que
+   Tailscale y el terminal vuelven solos al iniciar sesión y que la lectura sigue viva. Si no
+   vuelven, es un hallazgo del piloto y se anota.
 
-Automatizarlo (entrada automática de Windows) guarda la clave de esa máquina en el registro: lo
-decide el restaurante, no nosotros.
+Automatizar la entrada a Windows guarda la clave de esa máquina en el registro: lo decide el
+restaurante, no nosotros. Si el arranque sin sesión resulta ser un problema en el restaurante, la
+solución no es una clave en el registro, sino pedirle a BDP que el terminal arranque como servicio.
 
 ## Los tickets de prueba
 
