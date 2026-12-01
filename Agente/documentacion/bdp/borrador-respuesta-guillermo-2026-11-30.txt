@@ -35,9 +35,7 @@ MENSAJE 2 — el acceso, los mapeos y la noche del piloto
 
 *Los mapeos vacíos.* Son cinco —IVA, formas de pago, canales, perfil de documentos y cliente por defecto—. No fallan, pero cada uno bloquea su función y ahora no se puede encender sin él. El IVA y las formas de pago los leo yo del terminal. Los canales y el perfil de documentos son decisión vuestra: qué canal del terminal corresponde a mesa, barra, domicilio, web y plataformas.
 
-*Lo que falta por hacer.* Una noche, fuera del horario de servicio, con el equipo del restaurante encendido: es cuando hacemos el piloto. Todo lo demás está preparado; los nueve pasos del guion son lo que se prueba esa noche, no trabajo pendiente de antes, y lo ya medido sigue valiendo igual.
-
-*Una salvedad para esa noche:* si el PC se ha apagado, el terminal pide el login una vez y hace falta que alguien esté delante. No lo puedo resolver desde fuera sin guardar la contraseña del restaurante en el equipo, y eso es decisión vuestra.
+*Lo que falta por hacer.* Una noche, fuera del horario de servicio, con el equipo del restaurante encendido: es cuando hacemos el piloto. Todo lo demás está preparado; los nueve pasos del guion son lo que se prueba esa noche, no trabajo pendiente de antes, y lo ya medido sigue valiendo igual. Basta con que el terminal esté abierto y con su sesión iniciada cuando empecemos.
 
 *Una cosa que localizáis allí.* El catálogo del terminal tiene algún artículo con datos inválidos: BDP se niega a exportarlo entero con el error [200109] «alguno de los artículos contiene errores de validación». Ya no bloquea nada —ni comandas ni precios, que se miden por otra vía—, pero mientras siga ahí no puedo exportar el catálogo completo. Hay que localizar el artículo en el terminal.
 
