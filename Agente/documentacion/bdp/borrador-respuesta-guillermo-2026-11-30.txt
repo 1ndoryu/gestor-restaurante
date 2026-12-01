@@ -23,7 +23,7 @@ Hola Guillermo, voy por tus puntos, en tu orden.
 
 *7. Comandas de barra.* BDP contestó el 30 a lo que les mandé el 28: «actualmente no contamos con ningún endpoint disponible para gestionar la modificación de comandas». Con eso queda cerrado: la modificación de barra no se puede hacer por la API con la aplicación de Hostelería. La web no fuerza la edición, avisa de que se hace en el TPV y retira el cambio que el terminal aceptó sin aplicar; en el paso 9 se comprueba una vez en vuestro terminal para dejarlo documentado.
 
-*8. Guion del piloto.* Ya está escrito y te lo paso aparte: los nueve pasos con lo que se enciende, lo que se hace y cuándo se da por superado, más la tabla de evidencias.
+*8. Guion del piloto.* Ya está escrito y te lo paso aparte: los nueve pasos con lo que se hace en cada uno y cuándo se da por superado.
 
 Delivery, stock, cocina, inventarios y devoluciones siguen apagados y no generan trabajo.
 
@@ -31,10 +31,10 @@ Delivery, stock, cocina, inventarios y devoluciones siguen apagados y no generan
 MENSAJE 2 — el acceso, los mapeos y la noche del piloto
 ════════════════════════════════════════════════════════════════════════
 
-*El acceso no era su TPV.* Lo que falló el 27 fueron las claves del acceso remoto de los dos extremos, caducadas a los 180 días: se dieron de alta en mayo. Ya están las dos reconectadas y el terminal responde desde fuera.
+*El acceso no era su TPV.* Lo que falló el 27 fueron las claves del acceso remoto de los dos extremos, caducadas a los 180 días: se dieron de alta en mayo. Ya están las dos reconectadas y el terminal responde desde fuera. No hace falta enviar nada al restaurante ni que alguien esté presente físicamente.
 
-*Los mapeos vacíos.* Son cinco —IVA, formas de pago, canales, perfil de documentos y cliente por defecto—. No fallan, pero cada uno bloquea su función y ahora no se puede encender sin él. El IVA y las formas de pago los leo yo del terminal. Los canales y el perfil de documentos son decisión vuestra: qué canal del terminal corresponde a mesa, barra, domicilio, web y plataformas.
+*Los mapeos vacíos.* Son cinco —IVA, formas de pago, canales, perfil de documentos y cliente por defecto—. No fallan, pero cada uno bloquea su función y ahora no se puede encender sin él. El IVA y las formas de pago los leo yo del terminal. Los canales y el perfil de documentos son decisión vuestra: qué canal del terminal corresponde a mesa, barra, domicilio, web y plataformas. El cliente por defecto es el que se pone a las ventas sin cliente; si preferís que no se mande ninguno, se queda vacío.
 
 *Lo que falta por hacer.* Una noche, fuera del horario de servicio, con el equipo del restaurante encendido: es cuando hacemos el piloto. Todo lo demás está preparado; los nueve pasos del guion son lo que se prueba esa noche, no trabajo pendiente de antes, y lo ya medido sigue valiendo igual. Basta con que el terminal esté abierto y con su sesión iniciada cuando empecemos.
 
-*La licencia de demostración.* Se venció el 9 de noviembre y siguió funcionando porque el terminal llevaba abierto desde entonces; hoy, al reiniciar el ordenador, ha comprobado la licencia y arranca sin ella. Si BDP la renueva, completo en el demo lo que faltaba; si no, esas pruebas se hacen en el restaurante la misma noche del piloto. No cambia nada de lo ya medido.
+*La licencia de demostración.* Se venció el 9 de noviembre y siguió funcionando porque el terminal llevaba abierto desde entonces; esta mañana, al reiniciar mi ordenador, ha comprobado la licencia y arranca sin ella, así que por ahora nos quedamos sin BDP de pruebas. No cambia nada de lo ya medido y todo puede terminarse en el BDP real. Solo si hacen falta más correcciones y pruebas habría que renovar la licencia del BDP demo.
