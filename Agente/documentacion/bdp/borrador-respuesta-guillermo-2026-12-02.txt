@@ -1,10 +1,12 @@
 Hola Guillermo:
 
-Los seis puntos, aceptados y en tu orden. Lo que era código ya está corregido; la configuración operativa avanza ya con datos reales y queda pendiente de lo que os toca decidir.
+Los seis puntos, aceptados y en tu orden. Lo que era código ya está corregido; la configuración operativa avanza ya con datos reales y queda pendiente de lo que les toca decidir.
 
 Cambiado desde ayer: la web rechaza el envío de una forma de pago o un canal sin equivalencia antes de llegar al TPV, con el motivo, y no solo al encender la función; una comanda de barra se crea, pero editarla desde la web se niega antes de enviar, avisando de que se modifica en el TPV, sin volver a mandar la modificación que BDP descarta; la invitación queda fuera de las formas de pago y se prueba aparte.
 
-En el piloto: mesa y barra con una comanda real de cada tipo; anulación en una comanda nueva y sin pagos; reinicio de Windows con las cinco comprobaciones antes, y superado solo si la lectura vuelve desde fuera sin intervención; marcador comprobado en el ticket que emite BDP, sin emitir más si no aparece, y al terminar te entrego la lista de las pruebas con comanda, ticket, importe y forma de pago. Las formas de pago ya están leídas de vuestro terminal, solo lectura: dieciocho, con su código y su nombre. El perfil de documentos lo he buscado y no existe: el 1 es otro perfil y del 2 al 25 no existen. Al no haber uno válido te lo digo ahora para que se lo pidamos a Adrián antes de la fase de lectura. Nos falta que nos digáis cuáles de esas formas de pago usáis y qué canal del terminal es mesa y cuál barra.
+En el piloto: mesa y barra con una comanda real de cada tipo; anulación en una comanda nueva y sin pagos; reinicio de Windows con las cinco comprobaciones antes, y superado solo si la lectura vuelve desde fuera sin intervención; marcador comprobado en el ticket que emite BDP, sin emitir más si no aparece, y al terminar te entrego la lista de las pruebas con comanda, ticket, importe y forma de pago.
+
+Las formas de pago ya están leídas de su terminal, solo lectura: dieciocho, con su código y su nombre. El perfil de documentos lo busqué y no existe: el 1 es otro perfil y del 2 al 25 no existen. Al no haber uno válido te lo digo ahora para que se lo pidamos a Adrián antes de la fase de lectura. Nos falta que nos digan cuáles de esas formas de pago usan y qué canal del terminal es mesa y cuál barra.
 
 Orden y exclusiones, los tuyos. Nos faltan las dos fechas: qué servicio usamos para la lectura y qué noche nos dejan el PC en marcha.
 
