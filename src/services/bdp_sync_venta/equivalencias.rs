@@ -67,8 +67,8 @@ impl BdpSyncService {
     ) -> Option<String> {
         /* Misma definición que el payload (`payload.rs:250`): con mesa real sale
          * `Type=1`; sin ella, el tipo que da el mapa. Solo `Type=0` es barra. */
-        let barra = venta.num_mesa.is_none()
-            && BdpSyncService::resolve_order_type(venta, config) == 0;
+        let barra =
+            venta.num_mesa.is_none() && BdpSyncService::resolve_order_type(venta, config) == 0;
         barra.then(|| {
             "Las comandas de barra no se pueden modificar desde la web: BDP no tiene esa operación para ellas. Termine o corrija la comanda en el TPV y vuelva a la web.".to_string()
         })
@@ -139,27 +139,44 @@ mod tests {
         let mut sin_mesa = venta("terraza", "efectivo");
         sin_mesa.num_mesa = None;
         sin_mesa.num_salon = None;
-        let motivo = BdpSyncService::rechazo_canal_sin_equivalencia(&sin_mesa, &c)
-            .expect("debe rechazar");
-        assert!(motivo.contains("terraza") && motivo.contains("barra"), "{motivo}");
-        assert!(BdpSyncService::rechazo_canal_sin_equivalencia(&venta("comedor", "efectivo"), &c).is_none());
-        assert!(BdpSyncService::rechazo_canal_sin_equivalencia(&venta("BARRA", "efectivo"), &c).is_none());
+        let motivo =
+            BdpSyncService::rechazo_canal_sin_equivalencia(&sin_mesa, &c).expect("debe rechazar");
+        assert!(
+            motivo.contains("terraza") && motivo.contains("barra"),
+            "{motivo}"
+        );
+        assert!(
+            BdpSyncService::rechazo_canal_sin_equivalencia(&venta("comedor", "efectivo"), &c)
+                .is_none()
+        );
+        assert!(
+            BdpSyncService::rechazo_canal_sin_equivalencia(&venta("BARRA", "efectivo"), &c)
+                .is_none()
+        );
         /* Con mesa real el payload sale como Type=1 con su mesa: el mapa no decide. */
-        assert!(BdpSyncService::rechazo_canal_sin_equivalencia(&venta("terraza", "efectivo"), &c).is_none());
+        assert!(
+            BdpSyncService::rechazo_canal_sin_equivalencia(&venta("terraza", "efectivo"), &c)
+                .is_none()
+        );
     }
 
     /* [02AB-8] Una forma de pago sin equivalencia dejaría la comanda sin cobro. */
     #[test]
     fn forma_pago_sin_equivalencia_se_rechaza() {
         let c = config();
-        let motivo = BdpSyncService::rechazo_forma_pago_no_soportada(&venta("comedor", "bizum"), &c)
-            .expect("debe rechazar");
-        assert!(motivo.contains("bizum") && motivo.contains("Configuración"), "{motivo}");
+        let motivo =
+            BdpSyncService::rechazo_forma_pago_no_soportada(&venta("comedor", "bizum"), &c)
+                .expect("debe rechazar");
+        assert!(
+            motivo.contains("bizum") && motivo.contains("Configuración"),
+            "{motivo}"
+        );
         let vacia = BdpSyncService::rechazo_forma_pago_no_soportada(&venta("comedor", "  "), &c)
             .expect("debe rechazar");
         assert!(vacia.contains("no tiene forma de pago"), "{vacia}");
         assert!(
-            BdpSyncService::rechazo_forma_pago_no_soportada(&venta("comedor", "Tarjeta"), &c).is_none()
+            BdpSyncService::rechazo_forma_pago_no_soportada(&venta("comedor", "Tarjeta"), &c)
+                .is_none()
         );
     }
 
@@ -170,9 +187,11 @@ mod tests {
         let mut v = venta("barra", "efectivo");
         v.num_mesa = None;
         v.num_salon = None;
-        let motivo =
-            BdpSyncService::rechazo_modificacion_barra(&v, &c).expect("debe rechazar");
-        assert!(motivo.contains("TPV") && motivo.contains("barra"), "{motivo}");
+        let motivo = BdpSyncService::rechazo_modificacion_barra(&v, &c).expect("debe rechazar");
+        assert!(
+            motivo.contains("TPV") && motivo.contains("barra"),
+            "{motivo}"
+        );
         /* Comedor sin mesa: el mapa lo manda como `Type=1`, no es barra. */
         let mut comedor = venta("comedor", "efectivo");
         comedor.num_mesa = None;
