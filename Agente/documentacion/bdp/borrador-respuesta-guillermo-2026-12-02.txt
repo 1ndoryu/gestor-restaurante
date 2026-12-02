@@ -6,6 +6,6 @@ Cambiado desde ayer: la web rechaza el envío de una forma de pago o un canal si
 
 En el piloto: formas de pago leídas del BDP real y validadas una a una; mesa y barra con una comanda real de cada tipo; anulación en una comanda nueva y sin pagos; reinicio de Windows con las cinco comprobaciones antes, y superado solo si la lectura vuelve desde fuera sin intervención; marcador comprobado en el ticket que emite BDP, sin emitir más si no aparece. El perfil de documentos lo busco antes de la fase de lectura; si no hay uno válido, te aviso.
 
-Orden y exclusiones, los tuyos. Nos faltan las dos fechas: qué servicio usamos para la lectura y qué noche nos dejan el PC en marcha. 
+Orden y exclusiones, los tuyos. Nos faltan las dos fechas: qué servicio usamos para la lectura y qué noche nos dejan el PC en marcha.
 
-Sigo atenta. 
+Sigo atenta.
