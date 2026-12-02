@@ -4,6 +4,8 @@
 
 mod articulos;
 mod contexto;
+/* [02AB-8] Canal y forma de pago se comprueban antes de enviar. */
+mod equivalencias;
 /* [21AB-12] Adoptar el estado que el TPV tiene ahora (conciliación desde la web). */
 mod convergencia;
 mod envio;

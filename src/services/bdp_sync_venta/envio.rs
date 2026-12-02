@@ -211,6 +211,14 @@ impl BdpSyncService {
         venta: &Venta,
         config: &ConfiguracionRestaurante,
     ) -> Result<i64, OrderSendFailure> {
+        /* [02AB-8] Antes de tocar la red: un canal sin equivalencia caería en
+         * barra y una forma de pago sin equivalencia dejaría la comanda sin
+         * cobrar y sin factura. Se rechaza aquí, con el motivo legible. */
+        if let Some(motivo) = Self::rechazo_canal_sin_equivalencia(venta, config)
+            .or_else(|| Self::rechazo_forma_pago_no_soportada(venta, config))
+        {
+            return Err(OrderSendFailure::Rejected(motivo));
+        }
         let client = BdpWeblinkClient::new(config);
         let article = Self::resolve_article(&client, pool, venta.user_id, config).await;
 

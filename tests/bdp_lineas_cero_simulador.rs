@@ -227,7 +227,7 @@ async fn cuenta(pool: &PgPool) -> (Uuid, ConfiguracionRestaurante) {
             bdp_default_article_code: Some("1001".to_string()),
             bdp_default_article_name: Some("Coca-Cola".to_string()),
             bdp_tender_map: Some(json!({"efectivo": "1", "tarjeta": "2"})),
-            bdp_order_type_map: Some(json!({"comedor": "0", "barra": "0"})),
+            bdp_order_type_map: Some(json!({"comedor": "1", "barra": "0"})),
             ..Default::default()
         },
     )

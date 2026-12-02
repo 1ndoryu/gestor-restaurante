@@ -216,6 +216,15 @@ impl BdpSyncService {
         despues: &[VentaLinea],
         config: &ConfiguracionRestaurante,
     ) -> Result<(), String> {
+        /* [02AB-8] Reglas duras antes de nada: un canal sin equivalencia no
+         * tiene a dónde ir, y una comanda de barra BDP la acepta sin aplicarla
+         * (demo, 30/11/2026), así que el fallo solo aparecía al releer. Una
+         * comanda de barra ya creada se modifica en el TPV, no desde la web. */
+        if let Some(motivo) = Self::rechazo_canal_sin_equivalencia(venta, config)
+            .or_else(|| Self::rechazo_modificacion_barra(venta, config))
+        {
+            return Err(motivo);
+        }
         let Some(order_id) = venta.bdp_order_id.filter(|id| *id > 0) else {
             return Err("La venta figura sincronizada pero no tiene OrderId de BDP; concilie la comanda antes de modificarla.".into());
         };

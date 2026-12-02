@@ -25,7 +25,7 @@ fn canal_es_domicilio(canal: &str) -> bool {
 
 /// Motivo por el que un pedido a domicilio no se envía a Hostelería, o `None`
 /// si el pedido puede salir. Pura para poder probarla sin TPV ni base de datos.
-fn rechazo_por_domicilio(canal: &str, order_type: i32) -> Option<String> {
+pub(crate) fn rechazo_por_domicilio(canal: &str, order_type: i32) -> Option<String> {
     if order_type != ORDER_TYPE_DOMICILIO && !canal_es_domicilio(canal) {
         return None;
     }
@@ -88,6 +88,23 @@ impl BdpSyncService {
         } else {
             None
         }
+    }
+
+    /// [02AB-8] ¿El canal de la venta tiene equivalencia explícita en el mapa?
+    /// Distinto de `resolve_order_type`, que devuelve el `Type=0` por defecto.
+    pub(crate) fn resolve_canal_mapeado(venta: &Venta, config: &ConfiguracionRestaurante) -> bool {
+        let Some(map) = config.bdp_order_type_map.as_object() else {
+            return false;
+        };
+        let key = venta.canal.trim().to_lowercase();
+        map.iter().any(|(clave, valor)| {
+            clave.trim().to_lowercase() == key
+                && valor
+                    .as_i64()
+                    .and_then(|id| i32::try_from(id).ok())
+                    .or_else(|| valor.as_str().and_then(|s| s.trim().parse::<i32>().ok()))
+                    .is_some_and(|t| t >= 0)
+        })
     }
 
     /// [F3.3] Resuelve el order type buscando venta.canal en `bdp_order_type_map`.

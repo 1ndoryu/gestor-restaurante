@@ -237,6 +237,10 @@ async fn cuenta(pool: &PgPool) -> (Uuid, ConfiguracionRestaurante) {
             bdp_employee_id: Some(1),
             bdp_items_profile_id: Some(1),
             bdp_default_article_code: Some("1001".to_string()),
+            /* [02AB-8] Sin equivalencias no se envía nada: un restaurante
+             * configurado las tiene, y el canal comedor va como mesa (Type 1). */
+            bdp_tender_map: Some(json!({"efectivo": "1", "tarjeta": "2"})),
+            bdp_order_type_map: Some(json!({"comedor": "1", "barra": "0"})),
             ..Default::default()
         },
     )
