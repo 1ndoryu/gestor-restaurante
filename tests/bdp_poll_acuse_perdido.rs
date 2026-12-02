@@ -570,8 +570,9 @@ async fn un_reenvio_rechazado_por_equivalencia_deja_el_motivo_en_la_venta(pool: 
             /* BDP no la tiene: el poller decide reenviar. */
             "/API/Orders/Get" => ResponseTemplate::new(200)
                 .set_body_json(serde_json::json!({ "ErrorMessage": "comanda inexistente" })),
-            _ => ResponseTemplate::new(200)
-                .set_body_json(serde_json::json!({ "ErrorMessage": "" })),
+            _ => {
+                ResponseTemplate::new(200).set_body_json(serde_json::json!({ "ErrorMessage": "" }))
+            }
         })
         .mount(&server)
         .await;
