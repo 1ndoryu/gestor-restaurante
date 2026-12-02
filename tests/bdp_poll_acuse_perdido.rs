@@ -38,12 +38,17 @@ async fn usuario_con_bdp_roto(pool: &PgPool) -> (Uuid, ConfiguracionRestaurante)
      * rellenas: son lo que `BdpWeblinkClient::ensure_configured` exige antes de
      * intentar el `Login`; vacías, el fallo sería de configuración y no de red,
      * y el test no probaría lo que dice probar. */
+    /* [02AB-8] Las equivalencias van como en un restaurante real: sin ellas el
+     * reenvío legítimo se rechaza antes del HTTP y este test dejaría de probar
+     * el acuse perdido. */
     sqlx::query(
         "UPDATE configuracion_restaurante \
          SET bdp_base_url = 'http://127.0.0.1:59999', \
              bdp_login = 'd23b', bdp_password = 'd23b', bdp_integrator_code = 'D23B', \
              modo_operacion = 'bdp', bdp_sync_mode = 'unidirectional', \
-             bdp_sync_enabled = TRUE, bdp_auto_backup_before_write = TRUE \
+             bdp_sync_enabled = TRUE, bdp_auto_backup_before_write = TRUE, \
+             bdp_tender_map = '{\"efectivo\": \"1\", \"tarjeta\": \"2\"}', \
+             bdp_order_type_map = '{\"comedor\": \"1\", \"barra\": \"0\"}' \
          WHERE user_id = $1",
     )
     .bind(user_id)
@@ -544,4 +549,86 @@ async fn el_sondeo_anula_la_venta_que_bdp_da_por_cancelada(pool: PgPool) {
         venta.anulacion_motivo.is_some(),
         "la anulación deja motivo legible"
     );
+}
+
+/// [02AB-8] El reenvío hereda las puertas de equivalencia: si BDP dice que no
+/// tiene la comanda pero la venta ya no se puede enviar (forma de pago sin
+/// equivalencia), el reenvío se rechaza **antes del HTTP**, y el rechazo queda
+/// anotado en la venta. El operador ve el motivo en vez de un limbo silencioso.
+#[sqlx::test(migrations = "./migrations")]
+async fn un_reenvio_rechazado_por_equivalencia_deja_el_motivo_en_la_venta(pool: PgPool) {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .respond_with(|request: &wiremock::Request| match request.url.path() {
+            "/Auth/Login" => ResponseTemplate::new(200).set_body_json(serde_json::json!({
+                "ErrorMessage": "",
+                "AuthSession": { "Token": "token-bdp", "ExpiresIn_InSecconds": 3540 }
+            })),
+            "/Service/Health" => {
+                ResponseTemplate::new(200).set_body_json(serde_json::json!({ "IsAlive": true }))
+            }
+            /* BDP no la tiene: el poller decide reenviar. */
+            "/API/Orders/Get" => ResponseTemplate::new(200)
+                .set_body_json(serde_json::json!({ "ErrorMessage": "comanda inexistente" })),
+            _ => ResponseTemplate::new(200)
+                .set_body_json(serde_json::json!({ "ErrorMessage": "" })),
+        })
+        .mount(&server)
+        .await;
+
+    let (user_id, _) = usuario_con_bdp_roto(&pool).await;
+    /* La venta es de `efectivo` y aquí el mapa solo conoce `tarjeta`: es el
+     * caso del restaurante que quitó una forma de pago de la equivalencia. */
+    sqlx::query(
+        "UPDATE configuracion_restaurante SET bdp_base_url = $2, bdp_sync_mode = 'automatic', \
+                bdp_tender_map = '{\"tarjeta\": \"2\"}' \
+         WHERE user_id = $1",
+    )
+    .bind(user_id)
+    .bind(server.uri())
+    .execute(&pool)
+    .await
+    .expect("apuntar al BDP disponible con el mapa recortado");
+    glory_backend::services::fijar_permiso(&pool, user_id, "comandas", true)
+        .await
+        .expect("encender la categoría de comandas");
+    let config = ConfiguracionRepository::obtener_o_crear(&pool, user_id)
+        .await
+        .expect("releer configuración");
+
+    let venta_id = venta_con_acuse_perdido(&pool, user_id).await;
+    sqlx::query(
+        "UPDATE bdp_audit_log SET created_at = NOW() - INTERVAL '2 minutes', \
+                updated_at = NOW() - INTERVAL '2 minutes' \
+         WHERE user_id = $1 AND target_entity_id = $2 AND operacion = 'create_order'",
+    )
+    .bind(user_id)
+    .bind(venta_id)
+    .execute(&pool)
+    .await
+    .expect("envejecer la auditoría del acuse perdido");
+
+    BdpOrderPollerService::poll_pending(&pool, user_id, &config, &ServicioModoOperacion::new())
+        .await
+        .expect("el polling no revienta");
+
+    let venta = VentaRepository::find_by_id(&pool, venta_id, user_id)
+        .await
+        .expect("leer venta")
+        .expect("la venta existe");
+    assert!(!venta.bdp_synced, "el reenvío rechazado no sincroniza nada");
+    let error = venta.bdp_sync_error.unwrap_or_default();
+    assert!(
+        error.contains("efectivo"),
+        "el motivo del rechazo queda en la venta con la forma de pago: {error}"
+    );
+
+    let envios = server
+        .received_requests()
+        .await
+        .iter()
+        .flatten()
+        .filter(|req| req.url.path() == "/API/Orders/Create")
+        .count();
+    assert_eq!(envios, 0, "se rechaza antes de tocar el CreateOrder");
 }
