@@ -1,10 +1,10 @@
 Hola Guillermo:
 
-Los seis puntos listos. Lo que era código ya está corregido; lo que queda es la configuración previa y la noche del piloto.
+Los seis puntos, aceptados y en tu orden. Lo que era código ya está corregido; la configuración operativa queda pendiente de las dos fechas.
 
 Cambiado desde ayer: la web rechaza el envío de una forma de pago o un canal sin equivalencia antes de llegar al TPV, con el motivo, y no solo al encender la función; una comanda de barra se crea, pero editarla desde la web se niega antes de enviar, avisando de que se modifica en el TPV, sin volver a mandar la modificación que BDP descarta; la invitación queda fuera de las formas de pago y se prueba aparte.
 
-En el piloto: formas de pago leídas del BDP real y validadas una a una; mesa y barra con una comanda real de cada tipo; anulación en una comanda nueva y sin pagos; reinicio de Windows con las cinco comprobaciones antes, y superado solo si la lectura vuelve desde fuera sin intervención; marcador comprobado en el ticket que emite BDP, sin emitir más si no aparece. El perfil de documentos lo busco antes de la fase de lectura; si no hay uno válido, te aviso.
+En el piloto: formas de pago leídas del BDP real y validadas una a una; mesa y barra con una comanda real de cada tipo; anulación en una comanda nueva y sin pagos; reinicio de Windows con las cinco comprobaciones antes, y superado solo si la lectura vuelve desde fuera sin intervención; marcador comprobado en el ticket que emite BDP, sin emitir más si no aparece, y al terminar te entrego la lista de las pruebas con comanda, ticket, importe y forma de pago. El perfil de documentos lo busco antes de la fase de lectura; si no hay uno válido, te aviso.
 
 Orden y exclusiones, los tuyos. Nos faltan las dos fechas: qué servicio usamos para la lectura y qué noche nos dejan el PC en marcha.
 
