@@ -49,7 +49,7 @@
 <body>
 
 <h1>Registro de trabajo &#8212; Integraci&oacute;n web&#8211;TPV BDP</h1>
-<p class="sub"><strong>El trabajo piloto de la conexi&oacute;n web&#8211;TPV, del 21 de noviembre al 1 de diciembre de 2026.</strong> Qu&eacute; se hizo cada d&iacute;a, c&oacute;mo se comprob&oacute; y qu&eacute; cambia para el restaurante.<br>&Uacute;ltima actualizaci&oacute;n: 1 de diciembre de 2026.</p>
+<p class="sub"><strong>El trabajo piloto de la conexi&oacute;n web&#8211;TPV, del 21 de noviembre al 1 de diciembre de 2026.</strong> Qu&eacute; se hizo cada d&iacute;a, c&oacute;mo se comprob&oacute; y qu&eacute; cambia para el restaurante.<br>&Uacute;ltima actualizaci&oacute;n: 2 de diciembre de 2026.</p>
 
 <h2>1. Qu&eacute; es este documento</h2>
 <p class="intro">Recoge, por orden de fecha, el trabajo realizado sobre la conexi&oacute;n entre la web del restaurante y su terminal de punto de venta (TPV BDP). Cada d&iacute;a se indica <strong>qu&eacute; se hizo</strong>, <strong>c&oacute;mo se comprob&oacute;</strong> y, cuando corresponde, <strong>qu&eacute; cambia en el d&iacute;a a d&iacute;a del restaurante</strong>. Es un registro de trabajo realizado, no un manual.</p>
@@ -157,6 +157,13 @@
 <li><strong>Respuesta al distribuidor preparada</strong>, con sus seis puntos aceptados, lo que ya est&aacute; hecho y las dos fechas que faltan: qu&eacute; servicio normal se usa para la lectura y qu&eacute; noche se deja el PC del restaurante encendido.</li>
 </ul>
 
+<h3>2 de diciembre</h3>
+<ul>
+<li><strong>Formas de pago le&iacute;das del terminal del restaurante.</strong> Son dieciocho y llegan con su c&oacute;digo y su nombre: Contado, SABADELL, La Caixa, BANKINTER, BANKIA, SANTANDER, EFECTIVO, Manual CashGuard, AMEX, TAKE WAY, JUST EAT, UMAPPI, EFECT. JUST EAT, EFECT. UBER EATS, CR&Eacute;DITO CLIENTE, IBERCAJA, GLOVO y UBER. Solo lectura: se encendi&oacute; el permiso de lectura para consultarlas y se volvi&oacute; a apagar al terminar. Queda decidir cu&aacute;les usa el restaurante para efectivo, tarjeta, transferencia y plataformas.</li>
+<li><strong>Perfil de documentos: no existe.</strong> Se ha probado la exportaci&oacute;n de documentos con los perfiles del 1 al 25 y el terminal rechaza todos: el 1 existe pero no es un perfil de documentos y del 2 al 25 no existen. Sin uno v&aacute;lido, la web no puede leer los tickets, as&iacute; que hay que ped&iacute;rselo a Adri&aacute;n antes de la fase de lectura, que es justo lo que el distribuidor pidi&oacute; avisar.</li>
+<li><strong>Resto de la lectura del terminal, en orden.</strong> 21 departamentos, 7 salones, 3 empleados y 5 clientes. El cat&aacute;logo sigue sin poder exportarse entero porque un art&iacute;culo lo hace fallar, y es lo que hay que localizar en el terminal.</li>
+</ul>
+
 <h2 class="nueva">4. Qu&eacute; cambia para el restaurante</h2>
 <table class="cambios">
 <thead><tr><th>Situaci&oacute;n</th><th>Antes</th><th>Ahora</th></tr></thead>
@@ -182,7 +189,7 @@
 <h2 class="nueva">5. Lo que queda abierto</h2>
 <ol>
 <li><strong>Modificar comandas de barra.</strong> Las de mesa funcionan. En las de barra, el TPV contesta que acepta la modificaci&oacute;n y la comanda queda igual. BDP pidi&oacute; la direcci&oacute;n y un ejemplo para revisarlo; se les envi&oacute; el 28 de noviembre y el 30 contestaron que <strong>no existe ning&uacute;n endpoint para modificar comandas</strong>. Queda cerrado por la v&iacute;a de la API: la web no fuerza la edici&oacute;n, avisa de que se hace en el TPV y retira el cambio aceptado sin aplicar. En el piloto no se vuelve a enviar la modificaci&oacute;n: el paso 9 solo crea la comanda de barra y comprueba el aviso que la web da al intentar editarla.</li>
-<li><strong>Rellenar los datos que faltan en el terminal del restaurante</strong> &mdash;formas de pago, canales y perfil de documentos&mdash;, que ahora se exigen para encender cada funci&oacute;n. Las formas de pago las lee la propia web del terminal; los canales y el perfil los tienen que decidir el restaurante y el distribuidor. El IVA solo se exige para dar de alta art&iacute;culos, no para comandas ni cobros; el cliente por defecto se queda vac&iacute;o. Y localizar en el terminal el art&iacute;culo que impide exportar el cat&aacute;logo entero.</li>
+<li><strong>Rellenar los datos que faltan en el terminal del restaurante</strong>, que ahora se exigen para encender cada funci&oacute;n. Las formas de pago ya est&aacute;n le&iacute;das del terminal real, con su c&oacute;digo y su nombre: dieciocho en total &mdash;siete tarjetas, cinco de efectivo, cinco plataformas de reparto y una de cr&eacute;dito de cliente&mdash;. Faltan dos decisiones: cu&aacute;les de ellas usa el restaurante para efectivo, tarjeta, transferencia y plataformas, y cu&aacute;l de sus canales hace de mesa y cu&aacute;l de barra. El <strong>perfil de documentos</strong> no existe: se han probado los perfiles del 1 al 25 por la funci&oacute;n de exportaci&oacute;n y ninguno responde; el 1 existe pero no es de documentos. Se lo tenemos que pedir a Adri&aacute;n antes de la fase de lectura. El IVA solo se exige para dar de alta art&iacute;culos, no para comandas ni cobros; el cliente por defecto se queda vac&iacute;o. Y sigue pendiente localizar en el terminal el art&iacute;culo que impide exportar el cat&aacute;logo entero.</li>
 <li><strong>Vigencia de la licencia de demostraci&oacute;n.</strong> Su fecha l&iacute;mite de uso era el 9 de noviembre y hasta el 30 sigui&oacute; funcionando porque el terminal llevaba abierto desde entonces. Al reiniciar el ordenador el 1 de diciembre, el terminal comprueba la licencia y arranca sin ella: contra el terminal de demostraci&oacute;n ya no se puede medir nada hasta que BDP la renueve. Las dos pruebas que quedaban para &eacute;l se har&iacute;an, si no llega la renovaci&oacute;n, en el restaurante el d&iacute;a del piloto.</li>
 <li><strong>Reparto a domicilio.</strong> Exige instalar la aplicaci&oacute;n de Servicio a Domicilio de BDP y liberar la suscripci&oacute;n de hosteler&iacute;a; los datos se pueden trasladar. Sigue desactivado hasta que el restaurante decida cu&aacute;ndo.</li>
 <li><strong>Piloto en el restaurante.</strong> El orden de los nueve pasos est&aacute; acordado con el distribuidor y se har&aacute; fuera del horario de servicio. Incluye una ca&iacute;da breve del TPV y una invitaci&oacute;n en un ticket real.</li>
@@ -191,7 +198,7 @@
 <p style="margin-top:12pt"><strong>Regla que se mantiene en todo el per&iacute;odo:</strong> ninguna escritura autom&aacute;tica contra el TPV del restaurante. Todo lo que se ha probado escribiendo contra un TPV se ha probado contra la instalaci&oacute;n de demostraci&oacute;n; contra el del restaurante solo se ha le&iacute;do.</p>
 
 <h2>6. Costo del trabajo realizado</h2>
-<p>El trabajo realizado y documentado en estas p&aacute;ginas, hasta el 1 de diciembre de 2026, asciende a un total de <strong>130&nbsp;$</strong>. Incluye todo lo descrito en las secciones anteriores, con sus pruebas y sus correcciones, y comprende el <strong>trabajo piloto completo</strong> y <strong>cuantas correcciones posteriores se deriven de &eacute;l</strong>: lo que aparezca al probar el recorrido con el terminal del restaurante y su personal se corrige dentro de este importe, sin cargo aparte.</p>
+<p>El trabajo realizado y documentado en estas p&aacute;ginas, hasta el 2 de diciembre de 2026, asciende a un total de <strong>130&nbsp;$</strong>. Incluye todo lo descrito en las secciones anteriores, con sus pruebas y sus correcciones, y comprende el <strong>trabajo piloto completo</strong> y <strong>cuantas correcciones posteriores se deriven de &eacute;l</strong>: lo que aparezca al probar el recorrido con el terminal del restaurante y su personal se corrige dentro de este importe, sin cargo aparte.</p>
 
 </body>
 </html>
