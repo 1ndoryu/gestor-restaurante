@@ -1,0 +1,21 @@
+Hola Guillermo:
+
+Los seis puntos, adoptados; no añadimos funciones nuevas. Lo que tocaba código ya está hecho; lo demás es la configuración previa y la noche del piloto.
+
+1. Configuración operativa. De acuerdo: conectar no es configurar. En vez de bloquear el encendido, la web rechaza el envío de una forma de pago o un canal sin equivalencia, con el motivo, antes de llegar al TPV: nada sale sin cobro ni como barra. Contra el BDP real consultamos las formas de pago que publica y mapeamos solo las que uséis —efectivo, tarjeta, transferencia y plataformas—, comprobando que cada código existe y está activo. Mesa y barra se validan con una comanda real de cada tipo en el piloto; domicilio no se configura. El perfil de documentos lo busco en vuestro BDP y, si no hay uno válido, te aviso antes de la fase de lectura para pedírselo a Adrián. Cliente predeterminado vacío; el IVA solo se exige para dar de alta artículos.
+
+2. Comandas de barra. Ya cambiado: la web crea la comanda de barra y, al intentar editarla, se niega antes de enviar explicando que se modifica en el TPV. En el piloto comprobamos que la creada aparece en BDP como barra, con las mismas líneas y total.
+
+3. Invitaciones. Tienes razón: no es una forma de pago y no entra en el mapa. Se prueba aparte: encendemos la función un momento, invitamos un artículo permitido, comprobamos que conserva el artículo y sale a 0,00 en el ticket, y la apagamos.
+
+4. Anulación. Comanda nueva y sin pagos, solo para esta prueba: comprobamos que existe en BDP, la anulamos desde la web y verificamos que allí queda cancelada o deja de estar disponible y que en la web no queda pendiente ni en error. No reutilizamos la de modificación y conflicto.
+
+5. Reinicio real de Windows. Antes de reiniciar comprobamos en el PC que Windows entra solo al escritorio, que BDP y WebLinkRestAPI arrancan solos, que la conexión con la web se inicia sola, que el acceso remoto vuelve y que la lectura regresa sin reinstalar nada ni renovar claves. Si algo no se puede comprobar, hay alguien localizable allí. Solo cuenta como superado si, tras reiniciar, BDP se lee desde fuera sin intervención manual.
+
+6. Tickets. «PRUEBA INTEGRACIÓN WEB–BDP – NO ES VENTA REAL» va delante de cada comanda. Con el primer ticket abrimos el documento que emite BDP y comprobamos a la vista que el texto sale allí, no solo en la web; si no sale, no emitimos más hasta colocarlo en un campo que BDP imprima. Anotamos comanda, ticket, importe y forma de pago, y al terminar te entregamos la lista.
+
+El orden es el tuyo: lectura de un servicio normal, comparación al día siguiente, piloto nocturno, encender solo lo que pase y vuelta inmediata a solo lectura disponible durante el primer servicio real. Delivery, stock, cocina, inventarios, devoluciones y modificación de comandas de barra siguen fuera.
+
+Nos faltan dos fechas: qué servicio usamos para la lectura y qué noche nos dejáis el PC del restaurante en marcha. Todo lo demás está preparado.
+
+Estoy atenta a cualquier otra cosa.
