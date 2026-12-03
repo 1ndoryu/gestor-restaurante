@@ -4,8 +4,8 @@ Sí: el desarrollo y las pruebas de escritura están terminados. Lo único que y
 
 Canales: anotado 0 barra, 1 mesa, 2 domicilio apagado. Las formas de pago quedan sin configurar hasta que el restaurante confirme.
 
-En el siguiente mensaje te paso las dos cosas que necesitas: la lista exacta de campos que la web necesita leer del ticket y el código y nombre del artículo que bloquea el catálogo.
+Voy a revisar para pasarte la cosas que necesitas pronto: la lista exacta de campos que la web necesita leer del ticket y el código y nombre del artículo que bloquea el catálogo.
 
-Y sí, todo lo que necesito de Adrián es el perfil y, si se puede, la autorización para crearlo en remoto. Con eso avanzo.
+Y sí, todo lo que necesito de Adrián es el perfil. Con eso avanzo.
 
 Sigo atenta.

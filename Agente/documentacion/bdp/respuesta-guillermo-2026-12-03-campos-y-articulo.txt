@@ -1,0 +1,33 @@
+Hola Guillermo:
+
+Aquí van las dos cosas.
+
+1. Perfil de exportación de documentos.
+
+Lo que la web necesita del perfil, en concreto:
+
+- La respuesta tiene que venir agrupada en «DocumentsLists» (un objeto por serie: «TB», «FA»…). También aceptamos una lista plana, pero lo que Adrián conoce seguro es la agrupada.
+- De cada documento, cinco campos:
+  · idWeblink — identificador único. Es obligatorio: sin él el documento se descarta y no se guarda.
+  · Fecha — fecha del documento (AAAA-MM-DD o DD/MM/AAAA).
+  · Serie — serie del documento.
+  · Numero — número del documento.
+  · Total_Documento — importe total.
+
+Hoy la web no lee ningún otro campo: guarda el documento entero tal cual y el resto se puede ver en el detalle, pero no se usa. No calcula base, IVA ni formas de pago por su cuenta.
+
+Si el perfil puede incluir además base imponible, cuota de IVA y las formas de pago de cada documento, mucho mejor: es lo que tú pides para comprobarlo con un ticket real y así se ve en la web sin cambiar nada. Añadirlos a la pantalla es un cambio pequeño y puedo hacerlo antes de la fase de lectura.
+
+La petición que hace la web es: código de perfil, fecha inicial, fecha final y «OnlyLastMovements» en falso (comprobado: en verdadero BDP devuelve vacío siempre).
+
+Y sí, ya no pruebo más números: probé del 1 al 25 en solo lectura y ninguno sirve. El 1 existe pero es de otra cosa; del 2 al 25 no existen.
+
+2. Artículo que bloquea la exportación del catálogo.
+
+Código 90000003, nombre «PRUEBA W1 2026-09-05». Es un artículo de prueba creado el 5 de septiembre al probar el alta de artículos desde la web, con la marca de artículo web, y es el único artículo web del terminal: el error [200109] empezó justo al crearlo, cuando antes la exportación devolvía lista vacía sin fallar. Es nuestro, no del restaurante.
+
+No se creó para venderse —se creó como prueba del alta—, y BDP no tiene forma de borrarlo por la API. La exportación del catálogo seguirá fallando mientras exista, pero no bloquea nada del piloto: ni comandas, ni precios, ni stock por perfil. Si Adrián puede quitarlo desde dentro del BDP, perfecto; si no, lo documentamos y seguimos.
+
+Sobre si pertenece al perfil activo de artículos: no lo he medido uno a uno hoy. Lo que sí sé es que se guardó en el mismo lote que los otros artículos, el 18 de septiembre, y que se creó con «todos los perfiles». Si necesitas la confirmación exacta, se saca con unas pocas lecturas por rango contra el terminal, sin escribir nada, y te la paso.
+
+Sigo atenta.
