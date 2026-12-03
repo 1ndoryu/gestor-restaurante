@@ -1,37 +1,44 @@
-Hola Guillermo:
+Hola Guillermo, buenos días:
 
 Aquí va lo que te dije que te pasaba: los campos y el artículo.
 
-1. Campos que la web necesita del perfil de documentos.
+*1. Campos que la web necesita del perfil de documentos*
 
-- La respuesta tiene que venir agrupada en «DocumentsLists» (un objeto por serie: «TB», «FA»…). También aceptamos una lista plana, pero lo que Adrián conoce seguro es la agrupada.
-- De cada documento, cinco campos:
-  · idWeblink — identificador único. Es obligatorio: sin él el documento se descarta y no se guarda.
-  · Fecha — fecha del documento (AAAA-MM-DD o DD/MM/AAAA).
-  · Serie — serie del documento.
-  · Numero — número del documento.
-  · Total_Documento — importe total.
+La respuesta tiene que venir agrupada en *DocumentsLists* (un objeto por serie: TB, FA…). También aceptamos una lista plana, pero lo que Adrián conoce seguro es la agrupada.
 
-Hoy la web no lee ningún otro campo: guarda el documento entero y el resto se puede ver en el detalle, pero no se usa; no calcula base, IVA ni formas de pago por su cuenta.
+De cada documento, cinco campos:
+• *idWeblink* — identificador único. Es obligatorio: sin él el documento se descarta y no se guarda.
+• *Fecha* — AAAA-MM-DD o DD/MM/AAAA.
+• *Serie* — serie del documento.
+• *Numero* — número del documento.
+• *Total_Documento* — importe total.
 
-Si el perfil puede incluir además base imponible, cuota de IVA y las formas de pago de cada documento, mucho mejor: es lo que tú pides para comprobarlo con un ticket real y así se ve en la web sin cambiar nada. Añadirlos a la pantalla es un cambio pequeño y lo hago antes de la fase de lectura.
+Hoy la web no lee ningún otro campo: guarda el documento entero y el resto se puede ver en el detalle, pero no se usa. No calcula base, IVA ni formas de pago por su cuenta.
 
-La petición que hace la web es: código de perfil, fecha inicial, fecha final y «OnlyLastMovements» en falso (comprobado: en verdadero BDP devuelve vacío siempre).
+Si el perfil puede incluir además *base imponible*, *cuota de IVA* y las *formas de pago* de cada documento, mucho mejor: es lo que tú pides para comprobarlo con un ticket real y así se ve en la web sin cambiar nada. Añadirlos a la pantalla es un cambio pequeño y lo hago antes de la fase de lectura.
 
-2. Artículo que bloquea la exportación del catálogo.
+La petición que hace la web es: código de perfil, fecha inicial, fecha final y *OnlyLastMovements en falso* (comprobado: en verdadero BDP devuelve vacío siempre).
 
-Código 90000003, nombre «PRUEBA W1 2026-09-05». Es un artículo de prueba, creado el 5 de septiembre al probar el alta de artículos desde la web, con la marca de artículo web, y es el único artículo web del terminal: el error [200109] empezó justo al crearlo, cuando antes la exportación devolvía lista vacía sin fallar. Es nuestro, no del restaurante.
+*2. Artículo que bloquea la exportación del catálogo*
 
-No se creó para venderse —se creó como prueba del alta— y BDP no tiene forma de borrarlo: no hay endpoint de borrado en la API. Hay que quitarlo desde dentro del BDP, o al menos quitarle la marca de artículo web. Mientras exista, la exportación del catálogo sigue fallando, pero no bloquea nada del piloto: ni comandas, ni precios, ni stock por perfil.
+Código *90000003*, nombre «PRUEBA W1 2026-09-05». Es un artículo de prueba, creado el 5 de septiembre al probar el alta de artículos desde la web, con la marca de artículo web. Es el único artículo web del terminal, y el error *[200109]* empezó justo al crearlo: antes la exportación devolvía lista vacía sin fallar. Es nuestro, no del restaurante.
+
+No se creó para venderse, se creó como prueba del alta, y BDP no tiene forma de borrarlo: no hay endpoint de borrado en la API. Habría que quitarlo desde dentro del BDP, o al menos quitarle la marca de artículo web.
+
+Mientras exista, la exportación del catálogo sigue fallando, pero no bloquea nada del piloto: ni comandas, ni precios, ni stock por perfil.
 
 Sobre si pertenece al perfil activo de artículos: no lo he medido uno a uno. Lo que sí sé es que se guardó en el mismo lote que los otros artículos, el 18 de septiembre, y que se creó con «todos los perfiles». Si necesitas la confirmación exacta, se saca con unas pocas lecturas por rango contra el terminal, sin escribir nada, y te la paso.
 
-3. Tus preguntas.
+*3. Tus preguntas*
 
-Todo lo que necesito de Adrián sigue siendo el perfil, como te dije. En cuanto exista, la lectura de documentos no necesita nada más de nadie: la leo yo desde fuera y del restaurante no hay que tocar nada. El único matiz es el marcador: comprobar que la frase de prueba sale en el ticket depende de poder leer ese ticket, así que esa comprobación sí espera al perfil. El resto de la lectura —artículos, clientes y comandas— no lo necesita, y ninguno de los pasos de escritura del piloto tampoco: mesa, barra, modificaciones, anulación, cobros y reinicio van sin él.
+Todo lo que necesito de Adrián sigue siendo el perfil, como te dije. En cuanto exista, la lectura de documentos no necesita nada más de nadie: la leo yo desde fuera y del restaurante no hay que tocar nada.
 
-Las formas de pago: sí, eso lo tiene que decir el restaurante. El terminal publica dieciocho y no puedo adivinar cuál es la que cobra de verdad en cada caso: dime cuáles usan para efectivo, tarjeta, transferencia y plataformas y configuro solo esas; cualquier otra queda bloqueada antes de enviarse.
+El único matiz es el *marcador*: comprobar que la frase de prueba sale en el ticket depende de poder leer ese ticket, así que esa comprobación sí espera al perfil. El resto de la lectura (artículos, clientes y comandas) no lo necesita, y ninguno de los pasos de escritura del piloto tampoco: mesa, barra, modificaciones, anulación, cobros y reinicio van sin él.
 
-Así que lo que queda por tu parte son tres cosas: el perfil de Adrián, las formas de pago y las dos fechas. Con lo primero empieza la lectura; con lo demás, el piloto.
+*Formas de pago*: sí, eso lo tiene que decir el restaurante. El terminal publica dieciocho y no puedo adivinar cuál es la que cobra de verdad en cada caso. Dime cuáles usan para efectivo, tarjeta, transferencia y plataformas, y configuro solo esas; cualquier otra queda bloqueada antes de enviarse.
 
-Sigo atenta.
+Así que lo que queda por tu parte son tres cosas: *el perfil de Adrián*, *las formas de pago* y *las dos fechas*. Con lo primero empieza la lectura; con lo demás, el piloto.
+
+Quedo atenta, y gracias por la ayuda con todo esto.
+
+Un saludo.
