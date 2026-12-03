@@ -1,6 +1,8 @@
 Hola Guillermo, gracias por moverlo tan rápido. El lunes por la noche seguimos adelante.
 
-*Reinicio del lunes*: las tres cosas no las puedo comprobar de antemano porque el equipo del restaurante solo lo alcanzo esa misma noche, cuando ya esté en la red privada de Tailscale. Pero no es un problema: en cuanto entre compruebo las tres en el propio PC en dos minutos —sesión automática de Windows, arranque de BDP y WebLink y arranque del acceso remoto— y, si están, el reinicio se hace al final de la noche como teníamos. Si alguna no está, lo dejamos para una noche con alguien allí y el resto del piloto no se toca. Así que el plan del lunes se mantiene.
+*Reinicio del lunes*: buena noticia, el equipo sí lo alcanzo desde fuera. Acabo de comprobarlo: el acceso remoto y el WebLink del BDP responden. Y el acceso remoto es un servicio de Windows, arranca solo con el sistema y funciona antes de que nadie inicie sesión, así que aunque el equipo se quedara en la pantalla de login podríamos entrar igual. Esa era la parte que te preocupaba.
+
+Lo que sí quiero ver esa misma noche, en el propio PC y antes de reiniciar, son los otros dos: que Windows entre solo al escritorio y que BDP y WebLink arranquen sin abrir nada. Son dos minutos. Si los dos están, el reinicio se hace al final de la noche como teníamos; y si alguno falla, lo que hago es arrancarlo yo por el acceso remoto, no se queda nada caído. Si aun así prefieres no tocar el reinicio, lo dejamos para una noche con alguien allí, pero el resto del piloto va igual.
 
 *Formas de pago*: perfecto, así lo dejo. Las 18 como opciones independientes, cada una con su código, sin agrupar bancos ni efectivos, y la invitación aparte. Preparadas y con las escrituras apagadas hasta el piloto, como pides.
 
