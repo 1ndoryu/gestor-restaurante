@@ -1,0 +1,11 @@
+Hola Guillermo:
+
+Sí: el desarrollo y las pruebas de escritura están terminados. Lo único que ya está hecho contra el BDP del restaurante es la lectura, y en solo lectura: diecinueve comprobaciones en verde, las dieciocho formas de pago con su código y su nombre, veintiún departamentos, siete salones, tres empleados y cinco clientes. La única lectura que falta es la de documentos, que es la que depende del perfil.
+
+Canales: anotado 0 barra, 1 mesa, 2 domicilio apagado. Las formas de pago quedan sin configurar hasta que el restaurante confirme.
+
+En el siguiente mensaje te paso las dos cosas que necesitas: la lista exacta de campos que la web necesita leer del ticket y el código y nombre del artículo que bloquea el catálogo.
+
+Y sí, todo lo que necesito de Adrián es el perfil y, si se puede, la autorización para crearlo en remoto. Con eso avanzo.
+
+Sigo atenta.
