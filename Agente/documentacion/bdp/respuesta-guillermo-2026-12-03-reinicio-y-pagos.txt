@@ -1,11 +1,9 @@
-Hola Guillermo, gracias por moverlo tan rápido.
+Hola Guillermo, gracias por moverlo tan rápido. El lunes por la noche seguimos adelante.
 
-*Sobre el reinicio del lunes*: no puedo garantizar las tres cosas antes, así que *no reinicio*. El equipo del restaurante no lo alcanzo desde aquí hasta la noche del piloto (entra por la red privada de Tailscale), y la sesión automática de Windows, el arranque del BDP y el del servicio de acceso remoto hay que verlos en el propio PC, con el equipo delante. En cuanto entre esa noche lo compruebo en dos minutos y, si las tres están, el reinicio se hace al final; si alguna falla, se queda para una noche con alguien allí. Tal como lo planteaste.
+*Reinicio del lunes*: las tres cosas no las puedo comprobar de antemano porque el equipo del restaurante solo lo alcanzo esa misma noche, cuando ya esté en la red privada de Tailscale. Pero no es un problema: en cuanto entre compruebo las tres en el propio PC en dos minutos —sesión automática de Windows, arranque de BDP y WebLink y arranque del acceso remoto— y, si están, el reinicio se hace al final de la noche como teníamos. Si alguna no está, lo dejamos para una noche con alguien allí y el resto del piloto no se toca. Así que el plan del lunes se mantiene.
 
-*Sobre las formas de pago*: perfecto, así lo dejo. Las 18 como opciones independientes, cada una con su código, sin agrupar bancos ni efectivos, y la invitación aparte. Preparadas pero con las escrituras apagadas hasta el piloto.
+*Formas de pago*: perfecto, así lo dejo. Las 18 como opciones independientes, cada una con su código, sin agrupar bancos ni efectivos, y la invitación aparte. Preparadas y con las escrituras apagadas hasta el piloto, como pides.
 
-*Sobre Senfaeco*: sin lo de Adrián el piloto se puede hacer casi entero, pero no del todo. Lo único que depende del perfil de documentos es leer los tickets emitidos y comprobar que la frase de prueba sale en el ticket de BDP. El resto —mesa, barra, modificaciones, anulación, cobros, artículos, clientes y comandas— va sin ello. Así que el lunes, si no ha llegado, mi recomendación es hacer el resto y dejar solo esa comprobación para cuando llegue, en vez de perder la noche.
+*Senfaeco*: yo también espero que Adrián conteste estos días. Y aun si no lo hace, el lunes no se pierde la noche: de todo el piloto, lo único que depende del perfil de documentos es leer los tickets emitidos y comprobar que la frase de prueba sale en el ticket de BDP. Mesa, barra, modificaciones, anulación, cobros, artículos, clientes y comandas van sin él. Si el lunes todavía no está, hacemos todo eso y esa comprobación queda para cuando llegue.
 
-Cualquier cosa te digo.
-
-Un saludo.
+Cualquier cosa te digo. Un saludo.
