@@ -30,4 +30,14 @@ No se creó para venderse —se creó como prueba del alta—, y BDP no tiene fo
 
 Sobre si pertenece al perfil activo de artículos: no lo he medido uno a uno hoy. Lo que sí sé es que se guardó en el mismo lote que los otros artículos, el 18 de septiembre, y que se creó con «todos los perfiles». Si necesitas la confirmación exacta, se saca con unas pocas lecturas por rango contra el terminal, sin escribir nada, y te la paso.
 
+3. Tus preguntas.
+
+Sí, el desarrollo está terminado y probado en mi entorno. Lo que ya está hecho contra el TPV del restaurante es la lectura, y en solo lectura: diecinueve comprobaciones en verde, las dieciocho formas de pago con su código y su nombre, veintiún departamentos, siete salones, tres empleados y cinco clientes. Nada escrito en su terminal.
+
+La lectura de documentos: en cuanto exista el perfil, no necesita nada más de nadie. La leo yo desde fuera, como el resto, y del restaurante no hace falta que toque nada. Aclaración sobre el marcador: comprobar que la frase de prueba sale en el ticket depende de poder leer ese ticket por el perfil de documentos, así que sí necesita el perfil. El resto de la fase de lectura —artículos, clientes y comandas— no lo necesita, y ninguno de los pasos de escritura del piloto tampoco: mesa, barra, modificaciones, anulación, cobros y reinicio van sin él.
+
+Las formas de pago: sí, eso lo tiene que decir el restaurante. El terminal publica dieciocho y no puedo adivinar cuál es la que cobra de verdad en cada caso: dame cuáles usa para efectivo, tarjeta, transferencia y plataformas y las configuro solo esas; cualquier otra queda bloqueada antes de enviarse. Los canales ya están resueltos con lo que me pasaste: 0 barra, 1 mesa, 2 domicilio apagado.
+
+Así que lo que queda por tu parte son tres cosas: el perfil de Adrián, la respuesta del restaurante sobre las formas de pago y las dos fechas. Con lo primero empieza la lectura; con lo segundo y tercero, el piloto.
+
 Sigo atenta.
