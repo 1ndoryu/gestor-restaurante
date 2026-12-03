@@ -27,7 +27,9 @@ No se creó para venderse, se creó como prueba del alta, y BDP no tiene forma d
 
 Mientras exista, la exportación del catálogo sigue fallando, pero no bloquea nada del piloto: ni comandas, ni precios, ni stock por perfil.
 
-Sobre si pertenece al perfil activo de artículos: no lo he medido uno a uno. Lo que sí sé es que se guardó en el mismo lote que los otros artículos, el 18 de septiembre, y que se creó con «todos los perfiles». Si necesitas la confirmación exacta, se saca con unas pocas lecturas por rango contra el terminal, sin escribir nada, y te la paso.
+Sobre si pertenece al perfil activo de artículos: *sí, pertenece*. El 22 de octubre leí el perfil completo del terminal (el perfil 1, el mismo que usa la web): 555 artículos, y *90000003 está entre ellos*, con su nombre y su precio. No está fuera del perfil: está en la misma lista que el resto.
+
+Ya probamos lo que se puede desde la API: enviar la modificación con la marca de web quitada. BDP la acepta sin error, pero la exportación sigue fallando, así que no surtió efecto. Por eso hace falta hacerlo desde dentro del BDP: quitar el artículo, o al menos quitarle la marca de artículo web. Mientras siga, la exportación del catálogo va a seguir fallando.
 
 *3. Tus preguntas*
 
