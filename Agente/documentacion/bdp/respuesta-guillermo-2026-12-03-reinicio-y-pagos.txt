@@ -1,8 +1,8 @@
 Hola Guillermo, gracias por moverlo tan rápido. El lunes por la noche seguimos adelante.
 
-*Reinicio del lunes*: buena noticia, el equipo sí lo alcanzo desde fuera. Acabo de comprobarlo: el acceso remoto y el WebLink del BDP responden. Y el acceso remoto es un servicio de Windows, arranca solo con el sistema y funciona antes de que nadie inicie sesión, así que aunque el equipo se quedara en la pantalla de login podríamos entrar igual. Esa era la parte que te preocupaba.
+*Reinicio del lunes*: sí puedo comprobar las tres cosas, y la primera ya está. El equipo responde desde fuera: acabo de ver que el acceso remoto y el WebLink del BDP están abiertos. Además el acceso remoto arranca como servicio de Windows, antes de que nadie inicie sesión, así que aunque el equipo se quedara en la pantalla de login podríamos entrar igual. Esa era la que más te preocupaba y queda cubierta.
 
-Lo que sí quiero ver esa misma noche, en el propio PC y antes de reiniciar, son los otros dos: que Windows entre solo al escritorio y que BDP y WebLink arranquen sin abrir nada. Son dos minutos. Si los dos están, el reinicio se hace al final de la noche como teníamos; y si alguno falla, lo que hago es arrancarlo yo por el acceso remoto, no se queda nada caído. Si aun así prefieres no tocar el reinicio, lo dejamos para una noche con alguien allí, pero el resto del piloto va igual.
+Las otras dos —que Windows entre solo al escritorio y que BDP y WebLink arranquen sin abrir nada— hay que verlas en el propio PC, y eso lo hago en cuanto entre esa noche, dos minutos antes de reiniciar. Si las dos están, el reinicio se hace al final como teníamos; si alguna falla, la arranco yo por el acceso remoto y no se queda nada caído. Y si aun así prefieres no tocar el reinicio, lo dejamos para una noche con alguien allí: el resto del piloto va igual.
 
 *Formas de pago*: perfecto, así lo dejo. Las 18 como opciones independientes, cada una con su código, sin agrupar bancos ni efectivos, y la invitación aparte. Preparadas y con las escrituras apagadas hasta el piloto, como pides.
 
